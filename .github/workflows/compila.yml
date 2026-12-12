@@ -10,8 +10,8 @@ jobs:
         os: [windows-latest, macos-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt -r requirements-dev.txt pyinstaller
       - run: python -m pytest -q
@@ -19,7 +19,7 @@ jobs:
       - run: pyinstaller --noconfirm build/umt.spec
       - if: runner.os == 'macOS'
         run: cd dist && ditto -c -k --keepParent UniversalMigrationTool.app UniversalMigrationTool-mac.zip && rm -rf UniversalMigrationTool UniversalMigrationTool.app
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: UniversalMigrationTool-${{ runner.os }}
           path: dist/*
