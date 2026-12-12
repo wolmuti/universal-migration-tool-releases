@@ -18,7 +18,7 @@ jobs:
         if: runner.os != 'Windows'   # i test usano collegamenti simbolici
       - run: pyinstaller --noconfirm build/umt.spec
       - if: runner.os == 'macOS'
-        run: cd dist && ditto -c -k --keepParent UniversalMigrationTool.app UniversalMigrationTool-mac.zip && rm -rf Universal Migration Tool UniversalMigrationTool.app
+        run: cd dist && ditto -c -k --keepParent UniversalMigrationTool.app UniversalMigrationTool-mac.zip && rm -rf UniversalMigrationTool UniversalMigrationTool.app
       - uses: actions/upload-artifact@v4
         with:
           name: UniversalMigrationTool-${{ runner.os }}

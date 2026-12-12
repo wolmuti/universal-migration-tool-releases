@@ -246,6 +246,8 @@ def test_linux_verso_windows_nomi(tmp_path):
     d = src.home / "Documents"
     scrivi(d / "Foto.jpg", "A")
     scrivi(d / "foto.jpg", "B")
+    # su macOS/Windows il disco del test non distingue maiuscole: non si può simulare Linux
+    fs_sensibile = len(list(d.iterdir())) == 2
     scrivi(d / "nota: importante?.txt", "C")
     scrivi(d / "CON.txt", "D")
     scrivi(d / "fine.", "E")
@@ -264,8 +266,9 @@ def test_linux_verso_windows_nomi(tmp_path):
     ctx, _ = importa_tutto(dst, pkg)
     out = dst.home / "Documents"
     nomi = sorted(p.name for p in out.iterdir())
-    assert "Foto.jpg" in nomi and "foto (2).jpg" in nomi
-    assert sorted([(out / "Foto.jpg").read_text(), (out / "foto (2).jpg").read_text()]) == ["A", "B"]
+    if fs_sensibile:
+        assert "Foto.jpg" in nomi and "foto (2).jpg" in nomi
+        assert sorted([(out / "Foto.jpg").read_text(), (out / "foto (2).jpg").read_text()]) == ["A", "B"]
     assert "nota_ importante_.txt" in nomi
     assert "_CON.txt" in nomi and "fine" in nomi
     assert (out / "Sito.url").read_text().startswith("[InternetShortcut]")
