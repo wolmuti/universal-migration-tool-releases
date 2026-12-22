@@ -3,7 +3,7 @@
 ## Italiano
 
 **Titolo**
-Passare a un nuovo computer senza perdere niente – Windows, Mac e Linux | Universal Migration Tool (gratis, BETA)
+Passare a un nuovo PC senza perdere niente: Windows, Mac, Linux | Universal Migration Tool BETA
 
 **Descrizione**
 Universal Migration Tool trasferisce i dati di un utente dal vecchio al nuovo computer, anche tra sistemi diversi: Windows ⇄ macOS ⇄ Linux, in tutte le direzioni. Gratuito e open source (GPL v3).
@@ -41,7 +41,7 @@ migrazione utente, trasferire dati nuovo pc, migrazione windows mac, migrazione 
 ## English
 
 **Title**
-Move to a new computer without losing anything – Windows, Mac and Linux | Universal Migration Tool (free, BETA)
+Move to a new PC without losing anything: Windows, Mac, Linux | Universal Migration Tool BETA
 
 **Description**
 Universal Migration Tool moves a user's data from the old computer to the new one, even across systems: Windows ⇄ macOS ⇄ Linux, in every direction. Free and open source (GPL v3).

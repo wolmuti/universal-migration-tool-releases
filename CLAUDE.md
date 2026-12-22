@@ -19,8 +19,11 @@ e utenti finali. Pubblicato su wolmuti.com.
 - `umt/i18n.py` + `umt/dati/en.json`: italiano automatico sui PC italiani, inglese altrove,
   menu «Lingua / Language». **Tutti i testi visibili vanno scritti in italiano dentro `_()`**
   e la traduzione inglese aggiunta in `umt/dati/en.json` (chiave = testo italiano, `{}` = valore).
-- `umt/statistiche.py`: statistiche anonime con consenso; si attivano mettendo l'URL di `ping.php`
-  in `umt/dati/statistiche.json` (il server PHP è in un repository separato).
+- `umt/wolmuti.py` + `umt/dati/wolmuti.json`: servizi di wolmuti.com (API `wolmuti/v1` del modulo
+  WordPress «Software wolmuti»): installazioni, uso giornaliero con consenso, nuove versioni, feedback.
+  `umt/gui_beta.py`: condizioni della beta (`umt/dati/legale/`) e finestra Assistenza e feedback.
+- `umt/offline.py`: lettura di un disco esterno (utenti, registro di Windows con regipy).
+- `umt/moduli/profilo_completo.py`: intero profilo Windows, poi associato in «Account e dominio».
 - `umt/dati/equivalenti.json`: catalogo dei programmi e degli equivalenti per ogni sistema.
 
 ## Regole
@@ -43,7 +46,14 @@ GitHub Actions (`.github/workflows/compila.yml`) esegue i test e compila Windows
 a ogni push: gli eseguibili sono negli «Artifacts» dell'esecuzione.
 
 ## Stato (dicembre 2026) e da fare
-- Versione 0.4.0. Test automatici verdi su Linux/macOS, compilazione verde sui 3 sistemi.
+- Versione 0.5.0-beta.1. Test verdi su Windows/macOS/Linux; `prove.yml` (macchine vere): migrazioni
+  incrociate cifrate verdi sui 3 sistemi. La prova del profilo Windows (`tests/e2e/profilo_windows.ps1`)
+  ha trovato e fatto correggere 3 problemi; l'ultima correzione (permessi espliciti su NTUSER.DAT) va
+  ancora verificata quando Actions riparte (minuti GitHub esauriti il 22/12).
+- Release: tag `v*` → `compila.yml` crea una bozza di release con i file; vanno copiati in
+  `wolmuti/universal-migration-tool-releases` nella cartella `v<versione>/` (wolmuti.com li scarica da lì).
+- Sito: voce «universal-migration-tool» in Bacheca › Software wolmuti › Impostazioni; pagine
+  /it/universal-migration-tool/ e /en/universal-migration-tool-en/ (shortcode `wolmuti_download`).
 - **Da provare su macchine reali**: parte dominio (su VM con dominio di prova), installazione
   programmi, migrazione completa Windows ↔ Mac ↔ Linux.
 - Idee: trasferimento diretto in rete senza disco, Wi-Fi e stampanti, firma digitale degli

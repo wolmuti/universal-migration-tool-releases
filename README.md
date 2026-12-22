@@ -8,6 +8,10 @@ Universal Migration Tool porta i dati di una persona dal vecchio computer al nuo
 cambia il sistema operativo: tutte le combinazioni Windows ⇄ Mac ⇄ Linux.
 Lo usano sia il tecnico sia l'utente finale.
 
+**Download:** https://wolmuti.com/it/universal-migration-tool/ (versioni pubbliche in *wolmuti/universal-migration-tool-releases*)
+
+**Novità 0.5.0-beta.1 (BETA):** copia dell'**intero profilo utente Windows** (C:\Users\nome con AppData, NTUSER.DAT, SID) da associare sul nuovo PC a un account locale, di dominio o Entra ID · migrazione **dal disco di un PC che non si avvia più** (Windows, macOS, Linux; registro di Windows letto dai file) · condizioni d'uso della beta ed esclusione di responsabilità da accettare al primo avvio · **Assistenza e feedback** verso support@wolmuti.com · contatore di installazioni e uso, avviso di nuove versioni e download diretto tramite wolmuti.com · manuali IT/EN (`docs/manuale`) e video (`docs/video`). Gli eseguibili della beta **non sono ancora firmati**: la firma per Windows e la firma con notarizzazione per macOS arriveranno con la versione definitiva. Prove automatiche su macchine vere Windows/macOS/Linux in `.github/workflows/prove.yml`.
+
 **Novità 0.4:** statistiche d'uso anonime (con consenso al primo avvio, disattivabili dal menu «?»): installazioni, sistema operativo, versione e paese. Per attivarle compila `umt/dati/statistiche.json` con l'indirizzo del tuo `ping.php`: il server e il pannello sono in un repository separato (*StatisticheSoftware*). Menu «?» con informazioni sul programma.
 
 **Novità 0.3.2:** caselle di spunta ben visibili (✓ blu) su tutti i sistemi, anche dove lo stile di Windows non le mostrava.
