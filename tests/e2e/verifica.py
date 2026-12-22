@@ -21,7 +21,10 @@ nomi = {x.name for x in doc.iterdir()}
 link = {"windows": "Sito.url", "mac": "Sito.webloc", "linux": "Sito.desktop"}[dest]
 ok(link in nomi, f"collegamento web convertito in {link} (trovati: {sorted(nomi)})")
 if origine == "linux":
-    ok("Foto.jpg" in nomi and "foto (2).jpg" in nomi, f"maiuscole/minuscole (trovati: {sorted(nomi)})")
+    # Foto.jpg e foto.jpg non possono convivere: uno dei due diventa «… (2).jpg» (l'ordine dipende dal disco)
+    foto = sorted(n for n in nomi if n.lower() in ("foto.jpg", "foto (2).jpg"))
+    ok(len(foto) == 2 and sorted((doc / n).read_text() for n in foto) == ["A", "B"],
+       f"maiuscole/minuscole (trovati: {sorted(nomi)})")
     atteso = "nota_ importante_.txt" if dest == "windows" else "nota_ importante?.txt"
     ok(atteso in nomi, f"nome adattato {atteso}")
 print(f"{origine} -> {dest}:", "OK" if not err else "ERRORI")

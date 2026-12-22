@@ -67,6 +67,7 @@ if (-not ($acl -like '*umtdst')) { throw "umtdst non ha permessi su NTUSER.DAT: 
 if (-not (Test-Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$sidSrc")) { throw 'la voce del profilo originale di umtsrc è stata tolta' }
 
 Passo 'Accesso reale come umtdst: Windows deve caricare il profilo migrato'
+$cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\umtdst", $sec)
 # LogonUser + LoadUserProfile: è quello che fa Windows all'accesso dell'utente
 Add-Type -TypeDefinition @"
 using System; using System.Runtime.InteropServices;
@@ -93,7 +94,20 @@ try {
   Write-Host "Registro caricato per umtdst: Segno=$segno · profilo in uso: $($prof.LocalPath) · caricato=$($prof.Loaded)"
 } finally { [void][Accesso]::UnloadUserProfile($tok, $pi.hProfile) }
 if ($segno -ne 'migrato-ok') {
-  Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object ProviderName -like '*User Profile*' | Format-List TimeCreated, Id, Message
+  Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object ProviderName -like '*User Profile*' | Select-Object -First 4 | Format-List Id, Message
+  Write-Host '--- diagnostica ---'
+  & icacls.exe $dest
+  & icacls.exe "$dest\NTUSER.DAT"
+  & icacls.exe "$dest\AppData\Local\Microsoft\Windows\UsrClass.dat"
+  Get-ChildItem -Force $dest | Format-Table Name, Attributes, Length
+  Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$sidDst" | Format-List
+  $o = 'C:\Users\Public\umt-leggi.txt'
+  $c = "try { [IO.File]::Open('$dest\NTUSER.DAT','Open','ReadWrite','None').Close(); 'apertura NTUSER.DAT come umtdst: ok' } catch { 'apertura NTUSER.DAT come umtdst: ' + `$_.Exception.Message } | Set-Content $o"
+  Start-Process powershell.exe -ArgumentList '-NoProfile', '-Command', $c -Credential $cred -Wait -WorkingDirectory C:\
+  Get-Content $o
+  & reg.exe load HKU\Diag "$dest\NTUSER.DAT"
+  powershell.exe -NoProfile -Command "(Get-Acl Registry::HKEY_USERS\Diag).Sddl; (Get-Acl Registry::HKEY_USERS\Diag).Owner"
+  & reg.exe unload HKU\Diag
   throw 'il registro migrato non è stato caricato'
 }
 if ($prof.LocalPath -ne $dest) { throw "profilo in uso: $($prof.LocalPath)" }
