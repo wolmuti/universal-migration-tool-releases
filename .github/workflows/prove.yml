@@ -47,13 +47,14 @@ jobs:
         run: python tests/e2e/crea_dati.py
       - name: Esportazione (pacchetto cifrato)
         run: python -m umt esporta pacchetto --moduli cartelle --password-env PW
-      - uses: actions/upload-artifact@v7
+      # i pacchetti passano da un job all'altro con la cache (non consuma lo spazio degli Artifacts)
+      - shell: bash
+        run: mkdir -p scambio/pacchetto-${{ runner.os }} && mv pacchetto attesi.json scambio/pacchetto-${{ runner.os }}/
+      - uses: actions/cache/save@v5
         with:
-          name: pacchetto-${{ runner.os }}
-          path: |
-            pacchetto
-            attesi.json
-          retention-days: 3
+          path: scambio
+          key: pacchetto-${{ github.run_id }}-${{ runner.os }}
+          enableCrossOsArchive: true
 
   importa:
     needs: esporta
@@ -67,14 +68,18 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v8
-        with: { path: arrivati }
+      - uses: actions/cache/restore@v5
+        with: { path: scambio, key: "pacchetto-${{ github.run_id }}-Windows", enableCrossOsArchive: true, fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v5
+        with: { path: scambio, key: "pacchetto-${{ github.run_id }}-macOS", enableCrossOsArchive: true, fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v5
+        with: { path: scambio, key: "pacchetto-${{ github.run_id }}-Linux", enableCrossOsArchive: true, fail-on-cache-miss: true }
       - name: Importa i pacchetti degli altri due sistemi e controlla
         shell: bash
         run: |
           set -e
           qui=$(python -c "import platform;print({'Windows':'windows','Darwin':'mac'}.get(platform.system(),'linux'))")
-          for d in arrivati/pacchetto-*; do
+          for d in scambio/pacchetto-*; do
             da=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['os'])" "$d/attesi.json")
             [ "$da" = "$qui" ] && continue
             echo "::group::$da -> $qui"

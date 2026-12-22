@@ -375,14 +375,14 @@ class Finestra(QMainWindow):
                       nome="grande")
         b1.clicked.connect(lambda: (setattr(self, "sorgente", self.profilo), self.avvia_scansione()))
         b2.clicked.connect(lambda: self.vai(self.p_pkg))
-        b4 = pulsante(_("④  Il vecchio PC non si avvia più\n      Leggi i dati dal suo disco collegato a questo computer"),
+        b4 = pulsante(_("③  Il vecchio PC non si avvia più\n      Leggi i dati dal suo disco collegato a questo computer"),
                       nome="grande")
         b4.clicked.connect(self._scegli_disco)
         p.lay.addWidget(b1)
         p.lay.addWidget(b2)
         p.lay.addWidget(b4)
         if self._con_dominio:
-            b3 = pulsante(_("③  Account e dominio di questo PC\n      Join ad Active Directory / Entra ID e "
+            b3 = pulsante(_("④  Account e dominio di questo PC\n      Join ad Active Directory / Entra ID e "
                           "trasferimento del profilo utente"), nome="grande")
             b3.clicked.connect(lambda: self.dominio.apri())
             p.lay.addWidget(b3)

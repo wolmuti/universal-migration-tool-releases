@@ -1,3 +1,4 @@
+import os
 """Test end-to-end con home simulate di Windows, macOS e Linux."""
 import json
 import plistlib
@@ -241,6 +242,7 @@ def test_sottocartella(home_windows, home_linux, tmp_path):
     assert (home_linux.home / "Documenti" / "Dal vecchio PC" / "Fatture").is_dir()
 
 
+@pytest.mark.skipif(os.name == "nt", reason="i nomi Linux con : e ? non si possono creare su Windows")
 def test_linux_verso_windows_nomi(tmp_path):
     src = Profilo(os=LINUX, home=tmp_path / "lin", nome_computer="linuxbox")
     d = src.home / "Documents"

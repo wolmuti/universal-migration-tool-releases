@@ -23,6 +23,7 @@ from __future__ import annotations
 from ..i18n import _
 
 import datetime as dt
+import base64
 import json
 import re
 import struct
@@ -75,16 +76,24 @@ def dividi_account(account: str, dominio_predefinito: str = "") -> tuple[str, st
     return dominio_predefinito, a
 
 
+AVVIO_PS = ("$s=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd()));"
+            "& ([scriptblock]::Create($s))")
+
+
 class EsecutorePS:
     """Esegue script PowerShell; sostituibile nei test."""
 
     def __call__(self, script: str, timeout: int = 600) -> str:
         pre = "$ErrorActionPreference='Stop'\n[Console]::OutputEncoding=[Text.Encoding]::UTF8\n"
+        # Lo script arriva intero su stdin (in base64, così password e accenti non passano
+        # dalla riga di comando né dalla codifica della console): «-Command -» da solo
+        # esegue riga per riga e salta in silenzio i blocchi su più righe.
+        dati = base64.b64encode((pre + script).encode("utf-8")).decode("ascii")
         try:
             r = subprocess.run(
                 ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
-                 "-Command", "-"],
-                input=pre + script, capture_output=True, timeout=timeout,
+                 "-Command", AVVIO_PS],
+                input=dati, capture_output=True, timeout=timeout,
                 encoding="utf-8", errors="replace",
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except FileNotFoundError as e:

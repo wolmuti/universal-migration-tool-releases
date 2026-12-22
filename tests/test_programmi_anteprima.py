@@ -112,7 +112,7 @@ def test_anteprima_importazione(tmp_path):
     testo = "\n".join(r for _, righe in sezioni for r in righe)
     assert "Scrivania" in testo and str(l.home / "Scrivania") in testo
     assert "1 con lo stesso nome ma diversi" in testo
-    assert "nuovo profilo predefinito in" in testo and ".mozilla/firefox" in testo
+    assert "nuovo profilo predefinito in" in testo and (".mozilla/firefox" in testo or ".mozilla\\firefox" in testo)
     assert ".config/Code/User" in testo and "2 estensioni" in testo
     assert {p["id"] for p in proposte} >= {"chrome", "vlc", "office"}
     # l'anteprima non ha scritto niente
