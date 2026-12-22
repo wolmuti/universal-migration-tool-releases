@@ -1,5 +1,6 @@
 """Impostazioni dei programmi, installazione durante l'import e anteprima."""
 import json
+import os
 import stat
 from pathlib import Path
 
@@ -77,8 +78,9 @@ def test_impostazioni_windows_verso_linux(tmp_path):
     assert "Mario" in (h / ".gitconfig").read_text()
     assert list(h.glob(".gitconfig.bak-umt-*"))
     # SSH con permessi corretti
-    assert stat.S_IMODE((h / ".ssh/id_ed25519").stat().st_mode) == 0o600
-    assert stat.S_IMODE((h / ".ssh").stat().st_mode) == 0o700
+    if os.name != "nt":                                  # su Windows i permessi Unix non esistono
+        assert stat.S_IMODE((h / ".ssh/id_ed25519").stat().st_mode) == 0o600
+        assert stat.S_IMODE((h / ".ssh").stat().st_mode) == 0o700
     # PuTTY → ~/.ssh/config
     cfg = (h / ".ssh/config").read_text()
     assert "Host Server-Cliente" in cfg and "HostName 10.0.0.5" in cfg and "Port 2222" in cfg

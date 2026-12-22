@@ -1,0 +1,95 @@
+# Prove su computer VERI (Windows, macOS, Linux) a ogni push su main o a richiesta.
+#  1. test automatici su tutti e tre i sistemi
+#  2. l'interfaccia si apre e analizza il computer
+#  3. migrazioni incrociate: ogni sistema esporta un pacchetto cifrato dalle proprie cartelle
+#     vere, gli altri due lo importano e controllano file, nomi adattati, collegamenti, integrità
+#  4. Windows: profilo utente completo con utenti locali veri, riassegnazione e accesso reale
+name: Prove sui sistemi reali
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+env:
+  PW: Prova-cifratura-2026!
+  PYTHONUTF8: "1"
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libgl1 libdbus-1-3 libfontconfig1
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Test automatici
+        run: python -m pytest -q
+      - name: Interfaccia (senza schermo)
+        env: { QT_QPA_PLATFORM: offscreen }
+        run: python tests/e2e/gui_smoke.py
+
+  esporta:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: File di prova nelle cartelle vere
+        run: python tests/e2e/crea_dati.py
+      - name: Esportazione (pacchetto cifrato)
+        run: python -m umt esporta pacchetto --moduli cartelle --password-env PW
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pacchetto-${{ runner.os }}
+          path: |
+            pacchetto
+            attesi.json
+          retention-days: 3
+
+  importa:
+    needs: esporta
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v8
+        with: { path: arrivati }
+      - name: Importa i pacchetti degli altri due sistemi e controlla
+        shell: bash
+        run: |
+          set -e
+          qui=$(python -c "import platform;print({'Windows':'windows','Darwin':'mac'}.get(platform.system(),'linux'))")
+          for d in arrivati/pacchetto-*; do
+            da=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['os'])" "$d/attesi.json")
+            [ "$da" = "$qui" ] && continue
+            echo "::group::$da -> $qui"
+            python -m umt importa "$d/pacchetto" --password-env PW --sottocartella "Da-$da"
+            python tests/e2e/verifica.py "$da" "Da-$da" "$d/attesi.json"
+            echo "::endgroup::"
+          done
+
+  profilo-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Profilo completo, riassegnazione e accesso reale
+        shell: pwsh
+        run: ./tests/e2e/profilo_windows.ps1

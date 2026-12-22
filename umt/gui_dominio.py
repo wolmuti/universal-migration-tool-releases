@@ -59,10 +59,14 @@ class PagineDominio:
             f.stack.addWidget(p)
 
     # ---------------------------------------------------------------------------
-    def apri(self):
+    def apri(self, extra: list | None = None):
+        """extra: profili completi appena copiati da un altro PC, da associare a un account."""
         try:
             self.stato = D.leggi_stato(self.ps)
             self.profili = D.elenca_profili(self.ps)
+            for e in reversed(extra or []):
+                self.profili.insert(0, D.ProfiloWin(e.get("sid", ""), e["percorso"], False,
+                                                    _(f"copiato da un altro PC: {e.get('account') or ''}")))
         except D.ErroreDominio as e:
             QMessageBox.warning(self.f, NOME_APP, _(str(e)))
             return
@@ -84,7 +88,7 @@ class PagineDominio:
         # compilazione automatica: dominio dalla rete, profilo più probabile, nome utente
         if not self.ed_dom.text() and s.suffisso_dns and not s.in_dominio:
             self.ed_dom.setText(s.suffisso_dns)
-        sug = D.profilo_suggerito(self.profili, s)
+        sug = self.profili[0] if extra else D.profilo_suggerito(self.profili, s)
         if sug:
             self.cb_profilo.setCurrentIndex(self.profili.index(sug) + 1)
         self._dest_modificato = False
@@ -118,8 +122,9 @@ class PagineDominio:
         self.rb_entra = QRadioButton(_("Unire il PC a Microsoft Entra ID (Microsoft 365)"))
         self.rb_esci = QRadioButton(_("Togliere il PC dal dominio (profilo di dominio → account locale)"))
         self.rb_prof = QRadioButton(_("Solo riassegnare un profilo a un altro account"))
+        self.rb_loc = QRadioButton(_("Assegnare il profilo a un nuovo account locale"))
         self.gruppo = QButtonGroup(p)
-        for i, rb in enumerate((self.rb_ad, self.rb_entra, self.rb_esci, self.rb_prof)):
+        for i, rb in enumerate((self.rb_ad, self.rb_entra, self.rb_esci, self.rb_prof, self.rb_loc)):
             self.gruppo.addButton(rb, i)
             rv.addWidget(rb)
             rb.toggled.connect(self._aggiorna_campi)
@@ -196,7 +201,7 @@ class PagineDominio:
         return p
 
     def _op(self) -> str:
-        return [D.AD, D.ENTRA, D.ESCI, D.SOLO_PROFILO][max(self.gruppo.checkedId(), 0)]
+        return [D.AD, D.ENTRA, D.ESCI, D.SOLO_PROFILO, D.LOCALE][max(self.gruppo.checkedId(), 0)]
 
     def _vis(self, chiave, si):
         self.form.setRowVisible(self.righe[chiave], si)
@@ -205,7 +210,7 @@ class PagineDominio:
         if not hasattr(self, "righe"):          # durante la costruzione della pagina
             return
         op = self._op()
-        con_profilo = self.cb_profilo.currentData() is not None or op == D.SOLO_PROFILO
+        con_profilo = self.cb_profilo.currentData() is not None or op in (D.SOLO_PROFILO, D.LOCALE)
         av = self.btn_avanzate.isChecked()
         self._vis("dom", op == D.AD)
         self._vis("ppkg", op == D.ENTRA)
@@ -213,14 +218,16 @@ class PagineDominio:
         # «ha già fatto accesso?» serve davvero solo per Entra ID; altrove è un'opzione avanzata
         self._vis("esist", con_profilo and (op == D.ENTRA or (av and op != D.ESCI)))
         self._vis("oid", con_profilo and op == D.ENTRA and self.cb_sid_esistente.currentData() is None)
-        self._vis("pwloc", con_profilo and op == D.ESCI); self._vis("locadm", con_profilo and op == D.ESCI)
+        loc = op in (D.ESCI, D.LOCALE)
+        self._vis("pwloc", con_profilo and loc); self._vis("locadm", con_profilo and loc)
         self._vis("ou", av and op == D.AD)
         for k in ("disatt", "login"):
             self._vis(k, av and con_profilo)
         self._vis("rip", av)
         self.ed_dest.setPlaceholderText({
             D.AD: _("utente di dominio, es. mario.rossi"), D.ENTRA: _("email aziendale, es. mario@ditta.it"),
-            D.ESCI: _("nome del nuovo account locale, es. mario"), D.SOLO_PROFILO: _("es. STUDIO\\mario")}[op])
+            D.ESCI: _("nome del nuovo account locale, es. mario"), D.SOLO_PROFILO: _("es. STUDIO\\mario"),
+            D.LOCALE: _("nome del nuovo account locale, es. mario")}[op])
         self.ck_disatt.setText(_("Disattiva il vecchio account (se locale)") if op == D.ESCI
                                else _("Disattiva il vecchio account locale"))
         self._proponi_nome()
@@ -253,7 +260,7 @@ class PagineDominio:
             ppkg=self.ed_ppkg.text().strip(),
             profilo=self.cb_profilo.currentData(), account_dest=self.ed_dest.text().strip(),
             entra_object_id=self.ed_oid.text().strip(),
-            sid_dest=esist.sid if (esist and op != D.ESCI) else "",
+            sid_dest=esist.sid if (esist and op not in (D.ESCI, D.LOCALE)) else "",
             password_locale=self.ed_pwloc.text(), locale_admin=self.ck_locadm.isChecked(),
             disattiva_vecchio=self.ck_disatt.isChecked(), accesso_predefinito=self.ck_login.isChecked(),
             punto_ripristino=self.ck_rip.isChecked())
@@ -322,7 +329,7 @@ class PagineDominio:
         if not self.stato.admin:
             QMessageBox.warning(self.f, NOME_APP, _("Riavvia Universal Migration Tool come amministratore."))
             return
-        if self._op() == D.ESCI and self.cb_profilo.currentData() is not None and not self.ed_pwloc.text():
+        if self._op() in (D.ESCI, D.LOCALE) and self.cb_profilo.currentData() is not None and not self.ed_pwloc.text():
             QMessageBox.warning(self.f, NOME_APP, _("Scegli una password per il nuovo account locale."))
             return
         if not self._chiedi_credenziali():
@@ -397,7 +404,6 @@ class PagineDominio:
         self._aggiorna_es()
         self.btn_chiudi_es.setEnabled(True)
         if ok:
-            self.f.stat.invia("dominio")
             self.p_esegui.titolo.setText(_("Fatto ✓"))
             acc = D.account_accesso(self.richiesta, self.stato) if self.richiesta.profilo else ""
             self.lbl_es.setText(_("Riavvia il computer per completare.")

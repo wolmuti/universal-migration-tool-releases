@@ -58,7 +58,19 @@ class Profilo:
     reale: bool = False          # False = home simulata (nessun comando di sistema)
     nome_computer: str = ""
     utente: str = ""
+    radice: Path | None = None   # disco esterno: radice del vecchio sistema (offline)
     _cache: dict = field(default_factory=dict, repr=False)
+
+    @property
+    def offline(self) -> bool:
+        """True se si legge da un disco esterno (il vecchio PC non è avviato)."""
+        return self.radice is not None
+
+    @classmethod
+    def da_disco(cls, home: Path, os_: str, radice: Path | None = None) -> "Profilo":
+        home = Path(home)
+        return cls(os=os_, home=home, reale=False, nome_computer=_("disco esterno"),
+                   utente=home.name, radice=Path(radice) if radice else home.parent.parent)
 
     @classmethod
     def corrente(cls) -> "Profilo":
@@ -96,6 +108,9 @@ class Profilo:
                 base.update(self._xdg())
             elif self.os == WINDOWS:
                 base.update(self._windows_known_folders())
+                if self.offline:
+                    from .offline import cartelle_spostate
+                    base.update(cartelle_spostate(self.home))
             self._cache["cartelle"] = base
         return self._cache["cartelle"]
 
@@ -148,7 +163,7 @@ class Profilo:
     # ---- descrizione --------------------------------------------------------
     def descrizione(self) -> dict:
         return {"os": self.os, "nome_os": NOMI_OS[self.os], "home": str(self.home),
-                "computer": self.nome_computer, "utente": self.utente,
+                "computer": self.nome_computer, "utente": self.utente, "offline": self.offline,
                 "versione_os": platform.platform() if self.reale else ""}
 
 

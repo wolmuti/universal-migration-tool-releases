@@ -1,0 +1,51 @@
+UNIVERSAL MIGRATION TOOL (BETA) by wolmuti
+BETA TERMS OF USE AND DISCLAIMER OF LIABILITY
+Terms version: 1 - December 2026
+
+By installing, launching or using Universal Migration Tool (the "Software") you accept these terms. If you do not accept them, do not use the Software.
+
+1. OWNER
+The Software is developed and distributed by wolmuti ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.
+
+2. LICENSE
+The Software is free. Its source code is released under the GNU General Public License version 3 (GPL v3), included in the LICENSE file: you may use, study, modify and redistribute it under the terms of the GPL. These terms govern the use of the beta version distributed by wolmuti and do not restrict the rights granted to you by the GPL. The wolmuti name and logo are not licensed.
+
+3. BETA VERSION
+The Software is a BETA version, i.e. a test version still under development. It may contain bugs, behave unexpectedly, fail to copy some files or settings, slow down or freeze the computer and cause loss or corruption of data, user profiles or system settings.
+
+4. MANDATORY BACKUPS
+Before using the Software, make a complete backup of the data on both the old and the new computer to external storage, and check that it can be read. The features that change the system (joining an Active Directory or Microsoft Entra ID domain, leaving a domain, reassigning or fully copying a user profile, creating accounts, installing programs) act on the Windows registry, on permissions and on the computer configuration: use them only if you understand what they do, preferably after trying them on a test machine, and keep a system restore point.
+
+5. NO WARRANTY
+The Software is provided free of charge "as is" and "as available". To the maximum extent permitted by law, wolmuti gives no warranty of any kind, express or implied, including warranties of error-free or uninterrupted operation, completeness of the migration, fitness for a particular purpose, or compatibility with your computer, your domain or other software.
+
+6. LIMITATION OF LIABILITY
+To the maximum extent permitted by law, wolmuti, its owners, contributors and suppliers are not liable for any damage, direct or indirect, arising from installing, using or being unable to use the Software, including for example: loss, alteration or disclosure of data, documents, email, passwords or user profiles; damage to the computer, operating system, domain or other software; inability to access an account or a computer; business interruption, loss of profit or reputational damage. Liability for wilful misconduct or gross negligence, and any other liability that cannot be excluded or limited by law, including mandatory consumer rights, is not affected.
+
+7. USER RESPONSIBILITY
+You are responsible for choosing what to migrate, for backups, for keeping the migration package safe (it contains personal data and, if selected, saved passwords and keys), for the password protecting it and for the domain credentials you enter. If you lose the package password the data cannot be recovered. If you migrate other people's data (for example as a technician for a customer) you must be authorized to do so.
+
+8. CODE SIGNING
+During this beta the executables for Windows, macOS and Linux are NOT yet digitally signed. For this reason Windows (SmartScreen) and macOS (Gatekeeper) may show a warning such as "unknown publisher" or "unidentified developer": this is normal for unsigned programs. The executables will be digitally signed (Windows) and signed and notarized by Apple (macOS) when the final version is released. Download the Software only from wolmuti.com: wolmuti is not responsible for copies obtained elsewhere or modified by third parties.
+
+9. DATA, STATISTICS AND REPORTS
+a) The data you migrate stays on your computers and on the storage you choose: wolmuti does not receive it.
+b) Every time the Software is installed or updated, on first launch it sends wolmuti an anonymous message used only for internal statistics: program name and version, previous version, operating system, processor architecture, language and the country set in the computer's regional settings. The IP address is not recorded and the message contains no identifier. You can turn it off from the "?" menu.
+c) Daily usage statistics (with a random installation code) are sent only if you turn them on; you can turn them off at any time: the code is deleted and you can also ask for its deletion from the server.
+d) The Software checks wolmuti.com for a new version, without sending personal data.
+e) If you send a report ("Support & feedback"), wolmuti receives the text you write, the name and email you provide (optional), version and operating system and, only if you choose so, the program's error log. We use this data only to reply and improve the Software. Information or deletion requests: support@wolmuti.com.
+
+10. THIRD-PARTY COMPONENTS
+The Software includes open source components (including Python, Qt/PySide6, cryptography, regipy) distributed under their own licenses, which remain in force for those components.
+
+11. CHANGES, UPDATES AND END OF BETA
+wolmuti may change, suspend or discontinue the Software or the beta at any time and may update these terms: the new terms will be shown in the program and must be accepted to keep using it. The Software is free: wolmuti has no obligation to provide support, fixes or updates.
+
+12. INDEMNITY
+You agree to hold wolmuti harmless from third-party claims arising from your use of the Software in breach of these terms or of the law, including migrating third-party data without authorization.
+
+13. GOVERNING LAW AND JURISDICTION
+These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of wolmuti's registered office, unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid.
+
+14. SPECIFIC APPROVAL
+Pursuant to articles 1341 and 1342 of the Italian Civil Code, the user specifically approves the following clauses: 3 (beta version), 4 (backups), 5 (no warranty), 6 (limitation of liability), 7 (user responsibility), 8 (code signing), 11 (changes and end of beta), 12 (indemnity), 13 (governing law and jurisdiction).

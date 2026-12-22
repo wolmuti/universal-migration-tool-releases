@@ -113,6 +113,7 @@ class Contesto:
         self.file_saltati: list[str] = []
         self.cifratore = None                 # esportazione cifrata
         self.sposta = False                   # importazione da pacchetto decifrato: sposta invece di copiare
+        self.profili_da_associare: list[dict] = []   # profili Windows completi da collegare a un account
         self.programmi: list[dict] = []       # proposte di installazione (modulo app)
         self.programmi_origine: list[str] = []
 
@@ -234,6 +235,23 @@ def _nome_pacchetto(nome: str, usati: set[str]) -> str:
     return s
 
 
+def _giunzione(v) -> bool:
+    """Giunzioni NTFS (es. «Dati applicazioni», «Documenti» dei vecchi Windows): puntano
+    altrove e sono protette, vanno saltate come i collegamenti simbolici."""
+    try:
+        if hasattr(v, "is_junction") and v.is_junction():
+            return True
+        attr = getattr(v.stat(follow_symlinks=False), "st_file_attributes", 0)
+        return bool(attr & 0x400) and v.is_dir(follow_symlinks=False) and not _cloud(attr)
+    except OSError:
+        return False
+
+
+def _cloud(attr: int) -> bool:
+    # cartelle di OneDrive & co.: reparse point ma con dati locali o scaricabili
+    return bool(attr & 0x400000 or attr & 0x40000 or attr & 0x1000)
+
+
 def esporta_albero(src: Path, dst: Path, ctx: Contesto, escludi_dir=None,
                    escludi_file=None) -> dict:
     """Copia una cartella nel pacchetto. Restituisce {percorso_pacchetto: percorso_originale}
@@ -253,7 +271,7 @@ def esporta_albero(src: Path, dst: Path, ctx: Contesto, escludi_dir=None,
         for v in voci:
             if e_spazzatura(v.name):
                 continue
-            if v.is_symlink():
+            if v.is_symlink() or _giunzione(v):
                 stat["collegamenti_simbolici"] += 1
                 continue
             is_dir = v.is_dir(follow_symlinks=False)

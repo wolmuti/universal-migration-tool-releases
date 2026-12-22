@@ -1,0 +1,51 @@
+UNIVERSAL MIGRATION TOOL (BETA) by wolmuti
+CONDIZIONI D'USO DELLA VERSIONE BETA ED ESCLUSIONE DI RESPONSABILITÀ
+Versione delle condizioni: 1 - dicembre 2026
+
+Installando, avviando o usando Universal Migration Tool (il "Software") accetti queste condizioni. Se non le accetti, non usare il Software.
+
+1. TITOLARE
+Il Software è sviluppato e distribuito da wolmuti ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.
+
+2. LICENZA
+Il Software è gratuito. Il codice sorgente è distribuito con licenza GNU General Public License versione 3 (GPL v3), che trovi nel file LICENSE: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle condizioni della GPL. Queste condizioni regolano l'uso della versione beta distribuita da wolmuti e non limitano i diritti che la GPL ti riconosce. Il nome e il logo wolmuti non sono concessi in licenza.
+
+3. VERSIONE BETA
+Il Software è una versione BETA, cioè di prova e ancora in sviluppo. Può contenere errori, funzionare in modo diverso dal previsto, non copiare tutti i file o le impostazioni, rallentare o bloccare il computer e causare la perdita o il danneggiamento di dati, di profili utente o di impostazioni di sistema.
+
+4. COPIE DI SICUREZZA OBBLIGATORIE
+Prima di usare il Software fai una copia di sicurezza completa (backup) dei dati del vecchio e del nuovo computer su un supporto esterno, e verifica che sia leggibile. Le funzioni che modificano il sistema (unione a un dominio Active Directory o Microsoft Entra ID, uscita dal dominio, riassegnazione o copia completa di un profilo utente, creazione di account, installazione di programmi) agiscono sul registro di Windows, sui permessi e sulla configurazione del computer: usale solo se sai cosa fanno, preferibilmente dopo averle provate su una macchina di prova, e conserva un punto di ripristino del sistema.
+
+5. NESSUNA GARANZIA
+Il Software è fornito gratuitamente "così com'è" e "come disponibile". Nei limiti massimi consentiti dalla legge, wolmuti non fornisce alcuna garanzia, espressa o implicita, tra cui garanzie di funzionamento senza errori o interruzioni, di completezza della migrazione, di idoneità a uno scopo particolare, di compatibilità con il tuo computer, con il tuo dominio o con altri programmi.
+
+6. LIMITAZIONE DI RESPONSABILITÀ
+Nei limiti massimi consentiti dalla legge, wolmuti, i suoi titolari, collaboratori e fornitori non sono responsabili per alcun danno, diretto o indiretto, derivante dall'installazione, dall'uso o dall'impossibilità di usare il Software, compresi a titolo di esempio: perdita, alterazione o divulgazione di dati, documenti, email, password o profili utente; danni al computer, al sistema operativo, al dominio o ad altri programmi; impossibilità di accedere a un account o a un computer; interruzione dell'attività, mancato guadagno o danni d'immagine. Restano salvi i casi di dolo o colpa grave e ogni altro caso in cui la responsabilità non può essere esclusa o limitata per legge, compresi i diritti inderogabili riconosciuti ai consumatori.
+
+7. RESPONSABILITÀ DELL'UTENTE
+Sei responsabile della scelta di cosa migrare, dei backup, della custodia del pacchetto di migrazione (che contiene dati personali e, se scelti, password salvate e chiavi), della password con cui lo proteggi e delle credenziali di dominio che inserisci. Se perdi la password del pacchetto i dati non sono recuperabili. Se migri i dati di altre persone (per esempio come tecnico per un cliente) devi essere autorizzato a farlo.
+
+8. FIRMA DIGITALE DEL PROGRAMMA
+In questa fase beta gli eseguibili per Windows, macOS e Linux NON sono ancora firmati digitalmente. Per questo Windows (SmartScreen) e macOS (Gatekeeper) possono mostrare un avviso come "editore sconosciuto" o "sviluppatore non identificato": è normale per i programmi non firmati. Gli eseguibili saranno firmati digitalmente (Windows) e firmati e notarizzati da Apple (macOS) con l'uscita della versione definitiva. Scarica il Software solo da wolmuti.com: wolmuti non risponde di copie ottenute da altre fonti o modificate da terzi.
+
+9. DATI, STATISTICHE E SEGNALAZIONI
+a) I dati che migri restano sui tuoi computer e sul supporto che scegli: wolmuti non li riceve.
+b) A ogni installazione o aggiornamento, al primo avvio il Software invia a wolmuti un messaggio anonimo usato solo per statistiche interne: nome e versione del programma, versione precedente, sistema operativo, architettura del processore, lingua e il paese indicato nelle impostazioni internazionali del computer. L'indirizzo IP non viene registrato e il messaggio non contiene codici identificativi. Puoi disattivarlo dal menu "?".
+c) Le statistiche d'uso giornaliere (con un codice casuale dell'installazione) vengono inviate solo se le attivi tu; puoi disattivarle quando vuoi: il codice viene cancellato e puoi chiederne la cancellazione anche dal server.
+d) Il Software controlla sul sito wolmuti.com se è disponibile una nuova versione, senza inviare dati personali.
+e) Se invii una segnalazione ("Assistenza e feedback"), wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o cancellazione: support@wolmuti.com.
+
+10. COMPONENTI DI TERZE PARTI
+Il Software include componenti open source (tra cui Python, Qt/PySide6, cryptography, regipy) distribuiti con le rispettive licenze, che restano valide per tali componenti.
+
+11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
+wolmuti può modificare, sospendere o interrompere il Software o la versione beta in qualsiasi momento e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.
+
+12. MANLEVA
+Ti impegni a tenere indenne wolmuti da pretese di terzi derivanti da un tuo uso del Software contrario a queste condizioni o alla legge, compresa la migrazione di dati di terzi senza autorizzazione.
+
+13. LEGGE APPLICABILE E FORO
+Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro della sede di wolmuti, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide.
+
+14. APPROVAZIONE SPECIFICA
+Ai sensi degli articoli 1341 e 1342 del Codice Civile, l'utente dichiara di approvare specificamente le seguenti clausole: 3 (versione beta), 4 (copie di sicurezza), 5 (nessuna garanzia), 6 (limitazione di responsabilità), 7 (responsabilità dell'utente), 8 (firma digitale), 11 (modifiche e fine della beta), 12 (manleva), 13 (legge applicabile e foro).

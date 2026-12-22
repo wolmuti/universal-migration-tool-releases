@@ -107,6 +107,16 @@ def winget_export(profilo) -> list[str]:
 
 
 def inventario(profilo) -> list[str]:
+    if getattr(profilo, "offline", False):          # disco esterno: si legge dai file
+        from .. import offline as off
+        try:
+            if profilo.os == WINDOWS:
+                return off.programmi_windows(off.radice_da_home(profilo.home), profilo.home)
+            if profilo.os == MAC:
+                return off.programmi_mac(off.radice_unix(profilo.home, MAC), profilo.home)
+            return off.programmi_linux(off.radice_unix(profilo.home, LINUX), profilo.home)
+        except Exception:
+            return []
     try:
         return {WINDOWS: _inventario_windows, MAC: _inventario_mac,
                 LINUX: _inventario_linux}[profilo.os](profilo)

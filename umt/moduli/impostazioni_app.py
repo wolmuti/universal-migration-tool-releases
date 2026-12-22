@@ -117,6 +117,9 @@ def _dim(paths: list[Path]) -> int:
 # ---- PuTTY --------------------------------------------------------------------
 def leggi_sessioni_putty(profilo) -> list[dict]:
     """Sessioni salvate di PuTTY (registro HKCU). Sostituibile nei test."""
+    if profilo.os == WINDOWS and getattr(profilo, "offline", False):
+        from ..offline import sessioni_putty
+        return sessioni_putty(profilo.home)
     if profilo.os != WINDOWS or not profilo.reale:
         return []
     import winreg  # type: ignore

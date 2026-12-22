@@ -32,6 +32,11 @@ def cartelle_font(profilo) -> list[Path]:
 
 def trova_sfondo(profilo) -> Path | None:
     cand: list[Path] = []
+    if profilo.os == WINDOWS and getattr(profilo, "offline", False):
+        from ..offline import sfondo_windows
+        s = sfondo_windows(profilo.home)
+        if s:
+            cand.append(s)
     if profilo.os == WINDOWS:
         if profilo.reale:
             try:

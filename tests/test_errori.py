@@ -29,7 +29,9 @@ def guasto(monkeypatch, nomi, volte=99, errore=PermissionError(13, "Permission d
 
 def esporta(home, tmp_path, ctx):
     (tmp_path / "usb").mkdir(exist_ok=True)
-    return motore.esporta(home, motore.scansiona(home), tmp_path / "usb", ctx)
+    ris = motore.scansiona(home)
+    ris.pop("profilo", None)          # il profilo completo ricopierebbe gli stessi file
+    return motore.esporta(home, ris, tmp_path / "usb", ctx)
 
 
 def test_ignora_continua(tmp_path, monkeypatch):

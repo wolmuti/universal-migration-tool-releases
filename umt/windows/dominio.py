@@ -406,7 +406,8 @@ def script_ripristino(cartella: str) -> str:
 # ---------------------------------------------------------------------------
 # Pianificazione
 # ---------------------------------------------------------------------------
-AD, ENTRA, ESCI, SOLO_PROFILO = "ad", "entra", "esci", "profilo"
+AD, ENTRA, ESCI, SOLO_PROFILO, LOCALE = "ad", "entra", "esci", "profilo", "locale"
+SID_SCONOSCIUTO = "S-1-0-0"   # profilo copiato senza SID: nessun permesso da trasferire
 
 
 @dataclass
@@ -448,7 +449,7 @@ def account_accesso(r: Richiesta, stato: StatoPC) -> str:
     if r.operazione == AD and "\\" not in a:
         d, u = dividi_account(a, r.dominio.split(".")[0].upper())
         return f"{d}\\{u}"
-    if r.operazione == ESCI and "\\" not in a:
+    if r.operazione in (ESCI, LOCALE) and "\\" not in a:
         return f"{stato.nome}\\{a}" if stato.nome else a
     return a
 
@@ -481,7 +482,7 @@ def valida(r: Richiesta, stato: StatoPC) -> list[str]:
                     sid_da_object_id(r.entra_object_id)
                 except ValueError:
                     err.append(_("L'Object ID non è valido (formato xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)."))
-        if r.operazione == ESCI and not r.password_locale:
+        if r.operazione in (ESCI, LOCALE) and not r.password_locale:
             err.append(_("Scegli una password per il nuovo account locale."))
         if r.sid_dest and not SID_RE.match(r.sid_dest):
             err.append(_("Il SID indicato non è valido."))
@@ -524,7 +525,7 @@ def pianifica(r: Richiesta, stato: StatoPC, ps: Callable = None,
             sid = sid_da_object_id(r.entra_object_id)
             passi.append(Passo(_("Account di destinazione"),
                                _(f"SID Entra ID calcolato dall'Object ID: {sid}"), fissa_sid(sid)))
-        elif r.operazione == ESCI:
+        elif r.operazione in (ESCI, LOCALE):
             _dom, nome = dividi_account(r.account_dest)
             passi.append(Passo(_(f"Account locale «{nome}»"),
                                _("Crea l'account locale (se non esiste)")
@@ -564,6 +565,8 @@ def pianifica(r: Richiesta, stato: StatoPC, ps: Callable = None,
     # --- riassegnazione del profilo -------------------------------------------------
     if r.profilo:
         p = r.profilo
+        if not p.sid:                       # profilo copiato da un altro PC senza SID noto
+            p = ProfiloWin(SID_SCONOSCIUTO, p.percorso, p.caricato, p.account)
         bk = str(cartella_backup / dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
         passi += [
             Passo(_("Controlli di sicurezza"), _("Verifica che nessuno dei due account sia connesso."),

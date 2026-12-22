@@ -1,0 +1,9 @@
+{
+  "_nota": "Servizi di wolmuti.com (modulo WordPress «Software wolmuti»). api vuoto = nessun invio.",
+  "app": "universal-migration-tool",
+  "api": "https://wolmuti.com/wp-json/wolmuti/v1",
+  "pagina_it": "https://wolmuti.com/universal-migration-tool/",
+  "pagina_en": "https://wolmuti.com/en/universal-migration-tool/",
+  "privacy": "https://wolmuti.com/privacy-policy/",
+  "email": "support@wolmuti.com"
+}

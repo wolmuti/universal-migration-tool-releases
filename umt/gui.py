@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QApplication, QWidget, QMainWindow, QStackedWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTreeWidget, QTreeWidgetItem, QProgressBar, QFileDialog, QLineEdit,
     QMessageBox, QRadioButton, QButtonGroup, QHeaderView, QListWidget, QListWidgetItem,
-    QFrame, QSizePolicy, QCheckBox, QInputDialog)
+    QFrame, QSizePolicy, QCheckBox, QInputDialog, QDialog)
 
 from . import __version__, NOME_APP, motore
 from .sistema import Profilo, NOMI_OS, formato_byte
@@ -222,11 +222,12 @@ class Finestra(QMainWindow):
         self._ps_dominio = ps_dominio
         self._con_dominio = (self.__class__._os_windows(profilo)) if dominio is None else dominio
         self.profilo = profilo or Profilo.corrente()
+        self.sorgente = self.profilo          # da dove si esporta: questo PC o un disco esterno
         self.moduli = {m.id: m for m in tutti()}
         self.ctx: Contesto | None = None
         self.lavoro: Lavoro | None = None
         self.pkg: Pacchetto | None = None
-        self.setWindowTitle(_(f"{NOME_APP} – migrazione tra computer"))
+        self.setWindowTitle(f"{NOME_APP} BETA · by wolmuti")
         self.resize(900, 660)
         self.stack = QStackedWidget()
         self.setCentralWidget(self.stack)
@@ -242,7 +243,6 @@ class Finestra(QMainWindow):
         for p in [self.p_benvenuto, self.p_scelta_exp, self.p_dest, self.p_avanz, self.p_fine_exp,
                   self.p_pkg, self.p_scelta_imp, self.p_fine_imp, self.p_anteprima]:
             self.stack.addWidget(p)
-        self.stat = self._crea_statistiche()
         self._menu_lingua()
         self._menu_aiuto()
         self.dominio = None
@@ -251,59 +251,77 @@ class Finestra(QMainWindow):
             self.dominio = PagineDominio(self, self._ps_dominio)
 
     # ---- statistiche anonime ------------------------------------------------------
-    def _crea_statistiche(self):
-        import json
-        from . import i18n, __version__
-        from .statistiche import Statistiche
-        try:
-            cfg = json.loads((Path(__file__).resolve().parent / "dati" / "statistiche.json").read_text(encoding="utf-8"))
-        except Exception:
-            cfg = {}
-        self._privacy_url = cfg.get("privacy_url", "")
-        return Statistiche(cfg.get("nome_app", "universal-migration-tool"), __version__,
-                           cfg.get("url", ""), i18n.cartella_impostazioni())
+    # ---- beta: condizioni, statistiche, segnalazioni, aggiornamenti ------------------
+    def controlli_avvio(self):
+        """Al primo avvio: condizioni della beta da accettare. Poi statistiche e nuove versioni."""
+        from . import wolmuti
+        if not wolmuti.condizioni_accettate():
+            from .gui_beta import DialogoCondizioni
+            d = DialogoCondizioni(self)
+            if d.exec() != QDialog.Accepted:
+                QApplication.quit()
+                return
+            wolmuti.accetta_condizioni(d.ck_uso.isChecked())
+            self.az_uso.setChecked(wolmuti.statistiche_uso_attive())
+        wolmuti.all_avvio()
+        self._controlla_versione(silenzioso=True)
 
-    def chiedi_consenso_statistiche(self):
-        """Al primo avvio: chiede se inviare statistiche anonime (GDPR: serve il consenso)."""
-        if not self.stat.configurate:
-            return
-        if self.stat.consenso is None:
-            box = QMessageBox(self)
-            box.setWindowTitle(_("Statistiche anonime"))
-            box.setIcon(QMessageBox.Question)
-            box.setText(_("Vuoi aiutarci a migliorare il programma inviando statistiche anonime?"))
-            box.setInformativeText(_("Vengono inviati solo: versione del programma, sistema operativo, lingua e "
-                                     "paese impostati sul computer e un codice casuale dell'installazione. "
-                                     "Nessun nome, file o indirizzo IP. Puoi cambiare idea in qualsiasi momento "
-                                     "dal menu «?»."))
-            si = box.addButton(_("Sì, invia"), QMessageBox.YesRole)
-            box.addButton(_("No, grazie"), QMessageBox.NoRole)
-            if self._privacy_url:
-                info = box.addButton(_("Informativa"), QMessageBox.HelpRole)
-                info.clicked.disconnect()
-                info.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(self._privacy_url)))
-            box.exec()
-            self.stat.imposta_consenso(box.clickedButton() is si)
-            if hasattr(self, "az_stat"):
-                self.az_stat.setChecked(bool(self.stat.consenso))
-        self.stat.invia("avvio")
+    def _controlla_versione(self, silenzioso: bool = False):
+        from . import wolmuti
+        lav = Lavoro(lambda cb: wolmuti.nuova_versione())
+        lav.finito.connect(lambda r: self._mostra_versione(r, silenzioso))
+        self._lav_versione = lav
+        lav.start()
+
+    def _mostra_versione(self, r, silenzioso):
+        from . import wolmuti
+        if r:
+            if QMessageBox.question(self, NOME_APP, _(f"È disponibile la versione {r['versione']}. "
+                                                      "Vuoi aprire la pagina di download su wolmuti.com?")) == QMessageBox.Yes:
+                QDesktopServices.openUrl(QUrl(wolmuti.pagina()))
+        elif not silenzioso:
+            QMessageBox.information(self, NOME_APP, _("Stai usando l'ultima versione."))
+
+    def apri_feedback(self):
+        from .gui_beta import DialogoFeedback
+        DialogoFeedback(self).exec()
 
     def _menu_aiuto(self):
+        from . import wolmuti
         menu = self.menuBar().addMenu("?")
-        self.az_stat = QAction(_("Invia statistiche anonime"), self, checkable=True)
-        self.az_stat.setChecked(bool(self.stat.consenso))
-        self.az_stat.setEnabled(self.stat.configurate)
-        self.az_stat.toggled.connect(lambda on: self.stat.imposta_consenso(on))
-        menu.addAction(self.az_stat)
-        if self._privacy_url:
+        a = QAction(_("Assistenza e feedback…"), self)
+        a.triggered.connect(self.apri_feedback)
+        menu.addAction(a)
+        a = QAction(_("Verifica aggiornamenti"), self)
+        a.triggered.connect(lambda: self._controlla_versione(False))
+        menu.addAction(a)
+        menu.addSeparator()
+        self.az_inst = QAction(_("Statistiche anonime di installazione"), self, checkable=True)
+        self.az_inst.setChecked(wolmuti.statistiche_installazione_attive())
+        self.az_inst.toggled.connect(wolmuti.imposta_statistiche_installazione)
+        menu.addAction(self.az_inst)
+        self.az_uso = QAction(_("Statistiche d'uso giornaliere (facoltative)"), self, checkable=True)
+        self.az_uso.setChecked(wolmuti.statistiche_uso_attive())
+        self.az_uso.toggled.connect(wolmuti.imposta_statistiche_uso)
+        menu.addAction(self.az_uso)
+        menu.addSeparator()
+        a = QAction(_("Condizioni d'uso della beta"), self)
+        a.triggered.connect(lambda: __import__("umt.gui_beta", fromlist=["x"]).DialogoCondizioni(self, sola_lettura=True).exec())
+        menu.addAction(a)
+        if wolmuti.config().get("privacy"):
             a = QAction(_("Informativa sulla privacy"), self)
-            a.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(self._privacy_url)))
+            a.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.config()["privacy"])))
             menu.addAction(a)
+        a = QAction(_("Pagina del programma su wolmuti.com"), self)
+        a.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.pagina())))
+        menu.addAction(a)
         menu.addSeparator()
         info = QAction(_(f"Informazioni su {NOME_APP}"), self)
         info.triggered.connect(lambda: QMessageBox.about(
-            self, NOME_APP, f"<b>{NOME_APP}</b><br>" + _(f"Versione {__version__}") + "<br><br>"
-            + _("Software gratuito per la migrazione tra Windows, macOS e Linux.")))
+            self, NOME_APP, f"<b>{NOME_APP} BETA</b> · by wolmuti<br>" + _(f"Versione {__version__}") + "<br><br>"
+            + _("Software libero e gratuito (GPL v3) per la migrazione tra Windows, macOS e Linux.") + "<br>"
+            + _("Versione beta: eseguibili non ancora firmati digitalmente; la firma arriverà con la "
+                "versione definitiva.") + "<br><br>support@wolmuti.com · wolmuti.com"))
         menu.addAction(info)
 
     # ---- lingua ----------------------------------------------------------------
@@ -346,7 +364,7 @@ class Finestra(QMainWindow):
     # ---- 0. benvenuto -------------------------------------------------------
     def _benvenuto(self):
         nome_os = NOMI_OS[self.profilo.os]
-        p = Pagina(_(f"Benvenuto in {NOME_APP}"),
+        p = Pagina(_(f"Benvenuto in {NOME_APP}") + "  ·  BETA",
                    _(f"Trasferisci file, preferiti, posta e impostazioni tra Windows, Mac e Linux. "
                    f"Questo computer: <b>{nome_os}</b> · utente <b>{self.profilo.utente}</b>"))
         p.sotto.setTextFormat(Qt.RichText)
@@ -355,10 +373,14 @@ class Finestra(QMainWindow):
                       nome="grande")
         b2 = pulsante(_(f"②  Questo è il computer NUOVO\n      Importa i dati raccolti dal vecchio computer"),
                       nome="grande")
-        b1.clicked.connect(self.avvia_scansione)
+        b1.clicked.connect(lambda: (setattr(self, "sorgente", self.profilo), self.avvia_scansione()))
         b2.clicked.connect(lambda: self.vai(self.p_pkg))
+        b4 = pulsante(_("④  Il vecchio PC non si avvia più\n      Leggi i dati dal suo disco collegato a questo computer"),
+                      nome="grande")
+        b4.clicked.connect(self._scegli_disco)
         p.lay.addWidget(b1)
         p.lay.addWidget(b2)
+        p.lay.addWidget(b4)
         if self._con_dominio:
             b3 = pulsante(_("③  Account e dominio di questo PC\n      Join ad Active Directory / Entra ID e "
                           "trasferimento del profilo utente"), nome="grande")
@@ -369,7 +391,14 @@ class Finestra(QMainWindow):
                                   "pacchetto su un disco esterno; 2) collega il disco al nuovo computer "
                                   "e avvia Universal Migration Tool anche lì. I dati originali non vengono mai "
                                   "modificati."), "nota"))
-        p.lay.addWidget(etichetta(_(f"Versione {__version__}"), "nota"))
+        piede = QHBoxLayout()
+        piede.addWidget(etichetta(_(f"Versione {__version__} BETA · eseguibile non ancora firmato digitalmente: "
+                                    "Windows e macOS possono mostrare un avviso. La firma arriverà con la "
+                                    "versione definitiva."), "nota"), 1)
+        fb = pulsante(_("Assistenza e feedback"))
+        fb.clicked.connect(self.apri_feedback)
+        piede.addWidget(fb)
+        p.lay.addLayout(piede)
         return p
 
     # ---- 1. scelta esportazione --------------------------------------------
@@ -397,10 +426,34 @@ class Finestra(QMainWindow):
         p.chiudi()
         return p
 
+    def _scegli_disco(self):
+        """Il vecchio PC non funziona: si sceglie il suo disco (o la cartella Utenti / di un utente)."""
+        from . import offline
+        d = QFileDialog.getExistingDirectory(self, _("Scegli il disco del vecchio computer (o la cartella dell'utente)"))
+        if not d:
+            return
+        os_, utenti = offline.utenti_su_disco(Path(d))
+        if not os_ or not utenti:
+            QMessageBox.warning(self, NOME_APP, _("Su questo disco non ho trovato un sistema Windows, macOS o Linux "
+                                                  "con cartelle utente. Scegli la radice del disco (es. E:\\) "
+                                                  "oppure la cartella dell'utente."))
+            return
+        if len(utenti) == 1:
+            u = utenti[0]
+        else:
+            scelta, ok = QInputDialog.getItem(self, NOME_APP, _(f"Utenti trovati sul disco ({NOMI_OS[os_]}):"),
+                                              [x.etichetta for x in utenti], 0, False)
+            if not ok:
+                return
+            u = next(x for x in utenti if x.etichetta == scelta)
+        radice = offline.radice_da_home(u.home) if os_ == "windows" else offline.radice_unix(u.home, os_)
+        self.sorgente = Profilo.da_disco(u.home, os_, radice)
+        self.avvia_scansione()
+
     def avvia_scansione(self):
         self._mostra_avanzamento(_("Analisi del computer…"), _("Cerco file, browser, posta e programmi."),
                                  annullabile=False)
-        self.lavoro = Lavoro(lambda cb: motore.scansiona(self.profilo, list(self.moduli.values()), cb))
+        self.lavoro = Lavoro(lambda cb: motore.scansiona(self.sorgente, list(self.moduli.values()), cb))
         self.lavoro.progresso.connect(self._progresso)
         self.lavoro.finito.connect(self._scansione_finita)
         self.lavoro.errore.connect(self._errore)
@@ -417,7 +470,7 @@ class Finestra(QMainWindow):
         self.btn_avanti_exp.setEnabled(n > 0)
 
     def _aggiungi_cartella(self):
-        d = QFileDialog.getExistingDirectory(self, _("Scegli una cartella da aggiungere"), str(self.profilo.home))
+        d = QFileDialog.getExistingDirectory(self, _("Scegli una cartella da aggiungere"), str(self.sorgente.home))
         if d:
             self.moduli["cartelle"].extra.append(Path(d))
             self.avvia_scansione()
@@ -497,7 +550,7 @@ class Finestra(QMainWindow):
         return self.ed_pw1.text() if self.ck_cifra.isChecked() else None
 
     def _anteprima_esportazione(self):
-        sez = motore.anteprima_esportazione(self.profilo, self.albero_exp.scelte(), Path(self.ed_dest.text()),
+        sez = motore.anteprima_esportazione(self.sorgente, self.albero_exp.scelte(), Path(self.ed_dest.text()),
                                             bool(self._password_export()), list(self.moduli.values()))
         self._mostra_anteprima(_("Anteprima: cosa verrà raccolto"), sez, None, _("Avvia esportazione"),
                                self.avvia_esportazione, self.p_dest)
@@ -512,12 +565,11 @@ class Finestra(QMainWindow):
 
         def fn(cb):
             self.ctx._cb = cb
-            return motore.esporta(self.profilo, scelte, dest, self.ctx, list(self.moduli.values()),
+            return motore.esporta(self.sorgente, scelte, dest, self.ctx, list(self.moduli.values()),
                                   password=password)
         self._avvia(fn, self._esportazione_finita)
 
     def _esportazione_finita(self, pkg):
-        self.stat.invia("esportazione")
         problemi = [e for e in self.ctx.esiti if e.livello in ("avviso", "errore")]
         testo = (_(f"Il pacchetto è in:\n{pkg.cartella}\n\nOra collega il disco al nuovo computer, "
                  f"avvia {NOME_APP} e scegli «Questo è il computer NUOVO»."))
@@ -527,6 +579,7 @@ class Finestra(QMainWindow):
             self.lista_fine_exp.addItem(f"⚠ {e.modulo}: {e.testo}")
         self.lista_fine_exp.setVisible(bool(problemi))
         self._cartella_pkg = pkg.cartella
+        self.btn_importa_ora.setVisible(self.sorgente.offline)
         self.vai(self.p_fine_exp)
 
     def _fine_esportazione(self):
@@ -536,6 +589,9 @@ class Finestra(QMainWindow):
         self.lista_fine_exp = QListWidget()
         p.lay.addWidget(self.lista_fine_exp, 1)
         p.lay.addStretch()
+        self.btn_importa_ora = pulsante(_("Importa subito su questo computer"))
+        self.btn_importa_ora.clicked.connect(lambda: (self.carica_pacchetti(self._cartella_pkg), self._apri_pkg()))
+        p.pulsanti.addWidget(self.btn_importa_ora)
         apri, esci = pulsante(_("Apri cartella")), pulsante(_("Fine"), True)
         apri.clicked.connect(lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self._cartella_pkg))))
         esci.clicked.connect(self.close)
@@ -849,6 +905,9 @@ class Finestra(QMainWindow):
         p.lay.addWidget(self.lista_prog, 1)
         self.lbl_gestore = etichetta("", "nota")
         p.lay.addWidget(self.lbl_gestore)
+        self.btn_associa = pulsante(_("Associa il profilo a un account…"), True)
+        self.btn_associa.clicked.connect(lambda: self.dominio and self.dominio.apri(self.ctx.profili_da_associare))
+        p.pulsanti.addWidget(self.btn_associa)
         report = pulsante(_("Apri il report"))
         self.btn_installa = pulsante(_("Installa selezionati"))
         fine = pulsante(_("Fine"), True)
@@ -861,12 +920,12 @@ class Finestra(QMainWindow):
         return p
 
     def _importazione_finita(self, report_path):
-        self.stat.invia("importazione")
         self._report = report_path
         c = {k: sum(1 for e in self.ctx.esiti if e.livello == k) for k in ("ok", "avviso", "errore", "azione")}
         self.lbl_fine_imp.setText(
             _(f"{c['ok']} operazioni riuscite · {c['avviso']} avvisi · {c['errore']} errori · "
             f"{c['azione']} cose da fare.\nIl report completo è sulla Scrivania: «{report_path.name}»."))
+        self.btn_associa.setVisible(bool(self.ctx.profili_da_associare and self.dominio))
         self.lista_prog.clear()
         ok, info = mod_app.gestore_disponibile(self.profilo.os)
         da_fare = [p for p in self.ctx.programmi if not p["installato"]]
@@ -938,6 +997,9 @@ class Finestra(QMainWindow):
 
 
 def avvia(profilo: Profilo | None = None, dominio: bool = False) -> int:
+    from . import registro
+    registro.avvia()
+    registro.info(f"Avvio {NOME_APP} {__version__}")
     app = QApplication.instance() or QApplication(sys.argv)
     app.setApplicationName(NOME_APP)
     f = app.font(); f.setPointSize(max(f.pointSize(), 10)); app.setFont(f)
@@ -946,7 +1008,7 @@ def avvia(profilo: Profilo | None = None, dominio: bool = False) -> int:
     w = Finestra(profilo)
     w.show()
     from PySide6.QtCore import QTimer
-    QTimer.singleShot(500, w.chiedi_consenso_statistiche)
+    QTimer.singleShot(300, w.controlli_avvio)
     if dominio and w.dominio:
         w.dominio.apri()
     return app.exec()
