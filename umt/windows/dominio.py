@@ -327,7 +327,18 @@ def script_permessi_cartella(sid_nuovo: str, percorso: str) -> str:
     return (f"$p = {ps_str(percorso)}; $g = '*' + {ps_str(sid_nuovo)} + ':(OI)(CI)F'\n"
             "& icacls.exe $p /grant $g /T /C /Q | Out-Null\n"
             "if ($LASTEXITCODE -gt 1) { throw ('icacls ha restituito ' + $LASTEXITCODE) }\n"
-            f"& icacls.exe $p /setowner ('*' + {ps_str(sid_nuovo)}) /C /Q | Out-Null\n'ok'")
+            f"& icacls.exe $p /setowner ('*' + {ps_str(sid_nuovo)}) /C /Q | Out-Null\n"
+            # i file del registro dell'utente hanno spesso permessi propri (non ereditati):
+            # senza il nuovo account Windows non li apre e crea un profilo temporaneo
+            f"$id = New-Object Security.Principal.SecurityIdentifier({ps_str(sid_nuovo)})\n"
+            "$hive = @(Get-ChildItem -LiteralPath $p -Force -File -Filter 'ntuser*') + "
+            "@(Get-ChildItem -LiteralPath (Join-Path $p 'AppData\\Local\\Microsoft\\Windows') -Force -File "
+            "-Filter 'UsrClass*' -ErrorAction SilentlyContinue)\n"
+            "foreach ($f in $hive) {\n"
+            "  & icacls.exe $f.FullName /grant ('*' + $id.Value + ':F') /C /Q | Out-Null\n"
+            "  $ok = (Get-Acl -LiteralPath $f.FullName).GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) | Where-Object { $_.IdentityReference -eq $id }\n"
+            "  if (-not $ok) { throw ('Permessi non assegnati a ' + $f.FullName) }\n"
+            "}\n'ok'")
 
 
 def script_permessi_registro(sid_vecchio: str, sid_nuovo: str, percorso: str) -> str:
