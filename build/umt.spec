@@ -3,6 +3,7 @@
 # macOS: UniversalMigrationTool.app
 import sys
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_submodules
 
 radice = Path(SPECPATH).parent
 # Moduli Qt che Universal Migration Tool non usa: escluderli dimezza la dimensione
@@ -15,7 +16,8 @@ QT_INUTILI = ["QtWebEngineCore", "QtWebEngineWidgets", "QtWebEngineQuick", "QtWe
 
 a = Analysis([str(radice / "build" / "avvio.py")], pathex=[str(radice)],
              datas=[(str(radice / "umt" / "dati"), "umt/dati")],
-             hiddenimports=["umt.gui"],
+             hiddenimports=["umt.gui", "umt.gui_beta", "umt.offline", "umt.wolmuti", "umt.registro"]
+                           + collect_submodules("regipy") + collect_submodules("umt"),
              excludes=["tkinter"] + [f"PySide6.{m}" for m in QT_INUTILI])
 pyz = PYZ(a.pure)
 

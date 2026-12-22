@@ -1,13 +1,23 @@
-# Su GitHub: a ogni push (o con "Run workflow") compila Universal Migration Tool per Windows, macOS e Linux.
-# Gli eseguibili si scaricano dalla pagina dell'esecuzione, sezione "Artifacts".
+# Compila Universal Migration Tool per Windows, macOS e Linux a ogni push (o con "Run workflow").
+# Con un tag v* (es. v0.5.0-beta.1) crea anche una bozza di release con i file pronti da
+# pubblicare su wolmuti/universal-migration-tool-releases e wolmuti.com.
 name: Compila Universal Migration Tool
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   compila:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-22.04]
+        include:
+          - { os: windows-latest, nome: Windows }
+          - { os: macos-latest, nome: macOS }
+          - { os: ubuntu-22.04, nome: Linux }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -15,12 +25,36 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt -r requirements-dev.txt pyinstaller
       - run: python -m pytest -q
-        if: runner.os != 'Windows'   # i test usano collegamenti simbolici
       - run: pyinstaller --noconfirm build/umt.spec
-      - if: runner.os == 'macOS'
-        run: cd dist && ditto -c -k --keepParent UniversalMigrationTool.app UniversalMigrationTool-mac.zip && rm -rf UniversalMigrationTool UniversalMigrationTool.app
+      - name: Prova dell'eseguibile
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then B=dist/UniversalMigrationTool.app/Contents/MacOS/UniversalMigrationTool; else B=dist/UniversalMigrationTool; fi
+          "$B" scansiona | tee scan.txt
+          grep -qi "cartelle\|files" scan.txt
+      - name: Pacchetto
+        shell: bash
+        run: |
+          V=$(python -c "import umt;print(umt.__version__)")
+          mkdir -p uscita
+          cd dist
+          case "$RUNNER_OS" in
+            macOS)   ditto -c -k --keepParent UniversalMigrationTool.app ../uscita/UniversalMigrationTool_${V}_macOS.zip ;;
+            Windows) 7z a -tzip ../uscita/UniversalMigrationTool_${V}_Windows.zip UniversalMigrationTool.exe > /dev/null ;;
+            Linux)   chmod +x UniversalMigrationTool && tar czf ../uscita/UniversalMigrationTool_${V}_Linux.tar.gz UniversalMigrationTool ;;
+          esac
+          ls -l ../uscita
       - uses: actions/upload-artifact@v7
+        continue-on-error: true      # se lo spazio Artifacts è pieno la compilazione resta valida
         with:
-          name: UniversalMigrationTool-${{ runner.os }}
-          path: dist/*
+          name: UniversalMigrationTool-${{ matrix.nome }}
+          path: uscita/*
           retention-days: 14
+      - name: Bozza di release (solo con tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --prerelease --title "$GITHUB_REF_NAME" --notes "Compilazione automatica" || true
+          gh release upload "$GITHUB_REF_NAME" uscita/* --clobber

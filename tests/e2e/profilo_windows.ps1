@@ -64,14 +64,34 @@ try {
 } finally { [GC]::Collect(); & reg.exe unload HKU\UmtProva | Out-Null }
 
 Passo 'Accesso reale come umtdst: Windows deve caricare il profilo migrato'
-$cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\umtdst", $sec)
-$out = 'C:\Users\Public\umt-prova.txt'
-$cmd = "(Get-ItemProperty HKCU:\Software\UMTProva).Segno + '|' + (Get-ItemProperty 'HKCU:\Volatile Environment').USERPROFILE | Set-Content $out"
-Start-Process -FilePath powershell.exe -ArgumentList '-NoProfile', '-Command', $cmd -Credential $cred -LoadUserProfile -Wait -WorkingDirectory C:\
-$r = (Get-Content $out -Raw).Trim()
-Write-Host "umtdst vede: $r"
-if ($r -notlike 'migrato-ok|*') { throw "il registro migrato non è stato caricato ($r)" }
-$prof = Get-CimInstance Win32_UserProfile | Where-Object SID -eq $sidDst
-Write-Host "Win32_UserProfile: $($prof.LocalPath)"
+# LogonUser + LoadUserProfile: è quello che fa Windows all'accesso dell'utente
+Add-Type -TypeDefinition @"
+using System; using System.Runtime.InteropServices;
+public static class Accesso {
+  [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+  public struct PROFILEINFO { public int dwSize; public int dwFlags; public string lpUserName; public string lpProfilePath;
+    public string lpDefaultPath; public string lpServerName; public string lpPolicyPath; public IntPtr hProfile; }
+  [DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+  public static extern bool LogonUser(string u, string d, string p, int type, int prov, out IntPtr tok);
+  [DllImport("userenv.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+  public static extern bool LoadUserProfile(IntPtr tok, ref PROFILEINFO pi);
+  [DllImport("userenv.dll", SetLastError = true)]
+  public static extern bool UnloadUserProfile(IntPtr tok, IntPtr prof);
+}
+"@
+$tok = [IntPtr]::Zero
+if (-not [Accesso]::LogonUser('umtdst', '.', $pw, 2, 0, [ref]$tok)) { throw "LogonUser: $([Runtime.InteropServices.Marshal]::GetLastWin32Error())" }
+$pi = New-Object Accesso+PROFILEINFO
+$pi.dwSize = [Runtime.InteropServices.Marshal]::SizeOf($pi); $pi.dwFlags = 1; $pi.lpUserName = 'umtdst'
+if (-not [Accesso]::LoadUserProfile($tok, [ref]$pi)) { throw "LoadUserProfile: $([Runtime.InteropServices.Marshal]::GetLastWin32Error())" }
+try {
+  $segno = (Get-ItemProperty "Registry::HKEY_USERS\$sidDst\Software\UMTProva" -ErrorAction SilentlyContinue).Segno
+  $prof = Get-CimInstance Win32_UserProfile | Where-Object SID -eq $sidDst
+  Write-Host "Registro caricato per umtdst: Segno=$segno · profilo in uso: $($prof.LocalPath) · caricato=$($prof.Loaded)"
+} finally { [void][Accesso]::UnloadUserProfile($tok, $pi.hProfile) }
+if ($segno -ne 'migrato-ok') {
+  Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object ProviderName -like '*User Profile*' | Format-List TimeCreated, Id, Message
+  throw 'il registro migrato non è stato caricato'
+}
 if ($prof.LocalPath -ne $dest) { throw "profilo in uso: $($prof.LocalPath)" }
 Write-Host "`nPROFILO COMPLETO: TUTTO OK"
