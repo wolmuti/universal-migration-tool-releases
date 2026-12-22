@@ -80,6 +80,15 @@ AVVIO_PS = ("$s=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Con
             "& ([scriptblock]::Create($s))")
 
 
+def _ambiente_ps() -> dict:
+    """Ambiente per Windows PowerShell 5.1: senza il PSModulePath di PowerShell 7 (se il
+    programma è avviato da pwsh), che impedisce di caricare i moduli di sistema."""
+    import os
+    env = dict(os.environ)
+    env.pop("PSModulePath", None)
+    return env
+
+
 class EsecutorePS:
     """Esegue script PowerShell; sostituibile nei test."""
 
@@ -93,7 +102,7 @@ class EsecutorePS:
             r = subprocess.run(
                 ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
                  "-Command", AVVIO_PS],
-                input=dati, capture_output=True, timeout=timeout,
+                input=dati, capture_output=True, timeout=timeout, env=_ambiente_ps(),
                 encoding="utf-8", errors="replace",
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except FileNotFoundError as e:
@@ -336,7 +345,7 @@ def script_permessi_cartella(sid_nuovo: str, percorso: str) -> str:
             "-Filter 'UsrClass*' -ErrorAction SilentlyContinue)\n"
             "foreach ($f in $hive) {\n"
             "  & icacls.exe $f.FullName /grant ('*' + $id.Value + ':F') /C /Q | Out-Null\n"
-            "  $ok = (Get-Acl -LiteralPath $f.FullName).GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) | Where-Object { $_.IdentityReference -eq $id }\n"
+            "  $ok = [IO.File]::GetAccessControl($f.FullName).GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) | Where-Object { $_.IdentityReference -eq $id }\n"
             "  if (-not $ok) { throw ('Permessi non assegnati a ' + $f.FullName) }\n"
             "}\n'ok'")
 
