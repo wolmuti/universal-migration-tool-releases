@@ -106,7 +106,10 @@ class ModuloCartelle(Modulo):
                 dest = dest / sottocartella
             src = pacchetto.dati / self.id / el.id
             if not src.is_dir():
-                ctx.esito("errore", _(f"{el.nome}: dati mancanti nel pacchetto"))
+                if not el.n_file:          # cartella vuota o non leggibile sul vecchio PC
+                    ctx.esito("ok", _(f"{el.nome}: nessun file da importare"))
+                else:
+                    ctx.esito("errore", _(f"{el.nome}: dati mancanti nel pacchetto"))
                 continue
             r = importa_albero(src, dest, el.dettagli.get("mappa_nomi", {}), ctx)
             riassumi_import(ctx, el.nome, r)

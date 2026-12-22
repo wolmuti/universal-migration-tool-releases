@@ -540,6 +540,7 @@
   "Profilo completo di {} ({})": "Full profile of {} ({})",
   "SID del vecchio account non trovato: sul nuovo PC i permessi verranno comunque assegnati al nuovo account.": "Old account SID not found: on the new PC permissions will be assigned to the new account anyway.",
   "Profilo Windows completo: non applicabile su questo sistema (serve Windows)": "Full Windows profile: not applicable on this system (Windows required)",
-  "Profilo Windows completo non importato: serve un PC Windows. Usa le categorie (file, browser, posta…) per gli altri sistemi.": "Full Windows profile not imported: a Windows PC is required. Use the categories (files, browsers, email…) for other systems."
+  "Profilo Windows completo non importato: serve un PC Windows. Usa le categorie (file, browser, posta…) per gli altri sistemi.": "Full Windows profile not imported: a Windows PC is required. Use the categories (files, browsers, email…) for other systems.",
+  "{}: nessun file da importare": "{}: no files to import"
  }
 }

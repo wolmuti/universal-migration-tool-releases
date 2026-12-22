@@ -27,6 +27,10 @@ Write-Host "Profilo di origine: $src ($sidSrc)"
 New-Item -Force -ItemType File "$src\Desktop\documento profilo.txt" -Value 'profilo' | Out-Null
 New-Item -Force -ItemType File "$src\AppData\Roaming\ProgrammaProva\impostazioni.ini" -Value 'x=1' | Out-Null
 New-Item -Force -ItemType File "$src\AppData\Local\Temp\da-non-copiare.tmp" -Value 'tmp' | Out-Null
+# segno nel registro dell'utente: dovrà ritrovarlo umtdst come proprio HKCU
+& reg.exe load HKU\UmtSrc "$src\NTUSER.DAT" | Out-Null
+& reg.exe add HKU\UmtSrc\Software\UMTProva /v Segno /d migrato-ok /f | Out-Null
+[GC]::Collect(); & reg.exe unload HKU\UmtSrc | Out-Null
 
 Passo 'Esportazione del profilo completo (C:\ letto come disco esterno)'
 $pkg = Join-Path $env:RUNNER_TEMP 'pkg-profilo'
@@ -59,11 +63,15 @@ try {
   if (-not ($r.Access | Where-Object { $_.IdentityReference -like '*umtdst' })) { throw 'umtdst non ha permessi su NTUSER.DAT' }
 } finally { [GC]::Collect(); & reg.exe unload HKU\UmtProva | Out-Null }
 
-Passo 'Accesso reale come umtdst: Windows deve usare il profilo migrato'
+Passo 'Accesso reale come umtdst: Windows deve caricare il profilo migrato'
 $cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\umtdst", $sec)
-$out = Join-Path $env:RUNNER_TEMP 'profilo-usato.txt'
-Start-Process -FilePath cmd.exe -ArgumentList "/c echo %USERPROFILE%> `"$out`"" -Credential $cred -LoadUserProfile -Wait -WorkingDirectory C:\
-$usato = (Get-Content $out -Raw).Trim()
-Write-Host "USERPROFILE di umtdst: $usato"
-if ($usato -ne $dest) { throw "Windows ha usato $usato invece di $dest" }
+$out = 'C:\Users\Public\umt-prova.txt'
+$cmd = "(Get-ItemProperty HKCU:\Software\UMTProva).Segno + '|' + (Get-ItemProperty 'HKCU:\Volatile Environment').USERPROFILE | Set-Content $out"
+Start-Process -FilePath powershell.exe -ArgumentList '-NoProfile', '-Command', $cmd -Credential $cred -LoadUserProfile -Wait -WorkingDirectory C:\
+$r = (Get-Content $out -Raw).Trim()
+Write-Host "umtdst vede: $r"
+if ($r -notlike 'migrato-ok|*') { throw "il registro migrato non è stato caricato ($r)" }
+$prof = Get-CimInstance Win32_UserProfile | Where-Object SID -eq $sidDst
+Write-Host "Win32_UserProfile: $($prof.LocalPath)"
+if ($prof.LocalPath -ne $dest) { throw "profilo in uso: $($prof.LocalPath)" }
 Write-Host "`nPROFILO COMPLETO: TUTTO OK"

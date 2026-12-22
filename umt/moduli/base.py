@@ -261,13 +261,13 @@ def esporta_albero(src: Path, dst: Path, ctx: Contesto, escludi_dir=None,
 
     def visita(s: Path, d: Path, rel_orig: str, rel_pkg: str):
         ctx.controlla()
+        d.mkdir(parents=True, exist_ok=True)      # anche se illeggibile: la voce esiste nel pacchetto
         try:
             voci = sorted(os.scandir(s), key=lambda e: e.name)
         except OSError as e:
             stat["saltati"].append(f"{rel_orig or s.name}: {e.strerror}")
             return
         usati: set[str] = set()
-        d.mkdir(parents=True, exist_ok=True)
         for v in voci:
             if e_spazzatura(v.name):
                 continue

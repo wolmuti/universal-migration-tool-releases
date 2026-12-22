@@ -109,10 +109,10 @@ def test_anteprima_importazione(tmp_path):
     (tmp_path / "usb").mkdir()
     pkg = Pacchetto.apri(motore.esporta(w, motore.scansiona(w), tmp_path / "usb", Contesto()).cartella)
     sezioni, proposte = motore.anteprima_importazione(l, pkg, scelte_tutte(pkg))
-    testo = "\n".join(r for _, righe in sezioni for r in righe)
-    assert "Scrivania" in testo and str(l.home / "Scrivania") in testo
+    testo = "\n".join(r for _, righe in sezioni for r in righe).replace("\\", "/")
+    assert "Scrivania" in testo and (l.home / "Scrivania").as_posix() in testo
     assert "1 con lo stesso nome ma diversi" in testo
-    assert "nuovo profilo predefinito in" in testo and (".mozilla/firefox" in testo or ".mozilla\\firefox" in testo)
+    assert "nuovo profilo predefinito in" in testo and ".mozilla/firefox" in testo
     assert ".config/Code/User" in testo and "2 estensioni" in testo
     assert {p["id"] for p in proposte} >= {"chrome", "vlc", "office"}
     # l'anteprima non ha scritto niente
