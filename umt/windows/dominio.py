@@ -357,14 +357,21 @@ $alveari = @(@{ f = (Join-Path $p 'NTUSER.DAT'); k = 'UmtNT' },
              @{ f = (Join-Path $p 'AppData\Local\Microsoft\Windows\UsrClass.dat'); k = 'UmtUC' })
 foreach ($h in $alveari) {
   if (-not (Test-Path -LiteralPath $h.f)) { continue }
-  & reg.exe load ('HKU\' + $h.k) $h.f | Out-Null
+  $nome = [IO.Path]::Combine('HKU', $h.k)
+  & reg.exe load $nome $h.f | Out-Null
   if ($LASTEXITCODE) { throw ('Impossibile caricare ' + $h.f + ': il profilo è in uso?') }
   try {
     $r = [Microsoft.Win32.Registry]::Users.OpenSubKey($h.k, [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, $diritti)
     Concedi $r $true; $r.Close()
   } finally {
-    [GC]::Collect(); [GC]::WaitForPendingFinalizers()
-    & reg.exe unload ('HKU\' + $h.k) | Out-Null
+    $r = $null; [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+    # se il registro resta caricato Windows non riesce ad aprire il profilo quando l utente accede
+    for ($i = 0; $i -lt 10; $i++) {
+      & reg.exe unload $nome 2>$null | Out-Null
+      if (-not $LASTEXITCODE) { break }
+      Start-Sleep -Milliseconds 500; [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+    }
+    if ($LASTEXITCODE) { throw ('Impossibile chiudere ' + $h.f + ': riavvia il PC prima di accedere con il nuovo account') }
   }
 }
 'ok'""")
@@ -375,8 +382,11 @@ def script_associa(sid_vecchio: str, sid_nuovo: str, percorso: str) -> str:
             f"$p = {ps_str(percorso)}\n"
             r"""
 $ko = Join-Path $pl $old; $kn = Join-Path $pl $new
+# la voce del vecchio SID si sposta solo se descrive proprio questa cartella
+# (un profilo copiato da un altro PC, o la copia di un profilo ancora in uso qui, la lasciano stare)
+$sposta = (Test-Path $ko) -and ((Get-ItemProperty $ko).ProfileImagePath -eq $p)
 if (Test-Path $kn) { Remove-Item $kn -Recurse -Force }
-if (Test-Path $ko) { Copy-Item $ko $kn } else { New-Item $kn | Out-Null }
+if ($sposta) { Copy-Item $ko $kn } else { New-Item $kn | Out-Null }
 $s = New-Object Security.Principal.SecurityIdentifier($new)
 $b = New-Object byte[] ($s.BinaryLength); $s.GetBinaryForm($b, 0)
 New-ItemProperty $kn -Name Sid -Value $b -PropertyType Binary -Force | Out-Null
@@ -384,7 +394,7 @@ New-ItemProperty $kn -Name ProfileImagePath -Value $p -PropertyType ExpandString
 New-ItemProperty $kn -Name Flags -Value 0 -PropertyType DWord -Force | Out-Null
 New-ItemProperty $kn -Name State -Value 0 -PropertyType DWord -Force | Out-Null
 Remove-ItemProperty $kn -Name Guid -ErrorAction SilentlyContinue
-if (Test-Path $ko) { Remove-Item $ko -Recurse -Force }
+if ($sposta) { Remove-Item $ko -Recurse -Force }
 'ok'""")
 
 

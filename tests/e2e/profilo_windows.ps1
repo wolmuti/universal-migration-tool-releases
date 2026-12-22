@@ -30,7 +30,8 @@ New-Item -Force -ItemType File "$src\AppData\Local\Temp\da-non-copiare.tmp" -Val
 # segno nel registro dell'utente: dovrà ritrovarlo umtdst come proprio HKCU
 & reg.exe load HKU\UmtSrc "$src\NTUSER.DAT" | Out-Null
 & reg.exe add HKU\UmtSrc\Software\UMTProva /v Segno /d migrato-ok /f | Out-Null
-[GC]::Collect(); & reg.exe unload HKU\UmtSrc | Out-Null
+& reg.exe unload HKU\UmtSrc | Out-Null
+if ($LASTEXITCODE) { throw 'reg unload non riuscito (origine)' }
 
 Passo 'Esportazione del profilo completo (C:\ letto come disco esterno)'
 $pkg = Join-Path $env:RUNNER_TEMP 'pkg-profilo'
@@ -58,10 +59,12 @@ if ($img -ne $dest) { throw "ProfileList punta a $img" }
 $acl = (Get-Acl $dest).Access | Where-Object { $_.IdentityReference -like '*umtdst' }
 if (-not $acl) { throw 'umtdst non ha permessi sulla cartella' }
 & reg.exe load HKU\UmtProva "$dest\NTUSER.DAT" | Out-Null
-try {
-  $r = Get-Acl Registry::HKEY_USERS\UmtProva
-  if (-not ($r.Access | Where-Object { $_.IdentityReference -like '*umtdst' })) { throw 'umtdst non ha permessi su NTUSER.DAT' }
-} finally { [GC]::Collect(); & reg.exe unload HKU\UmtProva | Out-Null }
+# controllo in un processo separato: i suoi handle si chiudono all'uscita e il registro si può scaricare
+$acl = powershell.exe -NoProfile -Command "(Get-Acl Registry::HKEY_USERS\UmtProva).Access | % { `$_.IdentityReference.Value }"
+& reg.exe unload HKU\UmtProva | Out-Null
+if ($LASTEXITCODE) { throw 'reg unload non riuscito' }
+if (-not ($acl -like '*umtdst')) { throw "umtdst non ha permessi su NTUSER.DAT: $acl" }
+if (-not (Test-Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$sidSrc")) { throw 'la voce del profilo originale di umtsrc è stata tolta' }
 
 Passo 'Accesso reale come umtdst: Windows deve caricare il profilo migrato'
 # LogonUser + LoadUserProfile: è quello che fa Windows all'accesso dell'utente

@@ -9,6 +9,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  PYTHONUTF8: "1"
 jobs:
   compila:
     strategy:
@@ -32,7 +34,7 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = macOS ]; then B=dist/UniversalMigrationTool.app/Contents/MacOS/UniversalMigrationTool; else B=dist/UniversalMigrationTool; fi
           "$B" scansiona | tee scan.txt
-          grep -qi "cartelle\|files" scan.txt
+          grep -q "Linux\|macOS" scan.txt
       - name: Pacchetto
         shell: bash
         run: |
