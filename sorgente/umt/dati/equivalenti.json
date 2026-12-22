@@ -1,0 +1,934 @@
+{
+ "versione": 1,
+ "nota": "Catalogo modificabile: aggiungi voci per le app usate dai tuoi clienti. Verifica gli ID prima di distribuire.",
+ "app": [
+  {
+   "id": "chrome",
+   "categoria": "Browser",
+   "riconosci": [
+    "google chrome"
+   ],
+   "windows": {
+    "nome": "Google Chrome",
+    "winget": "Google.Chrome"
+   },
+   "mac": {
+    "nome": "Google Chrome",
+    "brew": "google-chrome"
+   },
+   "linux": {
+    "nome": "Google Chrome",
+    "flatpak": "com.google.Chrome"
+   }
+  },
+  {
+   "id": "firefox",
+   "categoria": "Browser",
+   "riconosci": [
+    "mozilla firefox",
+    "firefox"
+   ],
+   "windows": {
+    "nome": "Firefox",
+    "winget": "Mozilla.Firefox"
+   },
+   "mac": {
+    "nome": "Firefox",
+    "brew": "firefox"
+   },
+   "linux": {
+    "nome": "Firefox",
+    "flatpak": "org.mozilla.firefox"
+   }
+  },
+  {
+   "id": "edge",
+   "categoria": "Browser",
+   "riconosci": [
+    "microsoft edge"
+   ],
+   "windows": {
+    "nome": "Microsoft Edge",
+    "winget": "Microsoft.Edge"
+   },
+   "mac": {
+    "nome": "Microsoft Edge",
+    "brew": "microsoft-edge"
+   },
+   "linux": {
+    "nome": "Microsoft Edge",
+    "flatpak": "com.microsoft.Edge"
+   }
+  },
+  {
+   "id": "brave",
+   "categoria": "Browser",
+   "riconosci": [
+    "brave"
+   ],
+   "windows": {
+    "nome": "Brave",
+    "winget": "Brave.Brave"
+   },
+   "mac": {
+    "nome": "Brave",
+    "brew": "brave-browser"
+   },
+   "linux": {
+    "nome": "Brave",
+    "flatpak": "com.brave.Browser"
+   }
+  },
+  {
+   "id": "opera",
+   "categoria": "Browser",
+   "riconosci": [
+    "opera"
+   ],
+   "windows": {
+    "nome": "Opera",
+    "winget": "Opera.Opera"
+   },
+   "mac": {
+    "nome": "Opera",
+    "brew": "opera"
+   },
+   "linux": {
+    "nome": "Opera",
+    "flatpak": "com.opera.Opera"
+   }
+  },
+  {
+   "id": "vivaldi",
+   "categoria": "Browser",
+   "riconosci": [
+    "vivaldi"
+   ],
+   "windows": {
+    "nome": "Vivaldi",
+    "winget": "Vivaldi.Vivaldi"
+   },
+   "mac": {
+    "nome": "Vivaldi",
+    "brew": "vivaldi"
+   },
+   "linux": {
+    "nome": "Vivaldi",
+    "flatpak": "com.vivaldi.Vivaldi"
+   }
+  },
+  {
+   "id": "thunderbird",
+   "categoria": "Posta",
+   "riconosci": [
+    "thunderbird"
+   ],
+   "windows": {
+    "nome": "Thunderbird",
+    "winget": "Mozilla.Thunderbird"
+   },
+   "mac": {
+    "nome": "Thunderbird",
+    "brew": "thunderbird"
+   },
+   "linux": {
+    "nome": "Thunderbird",
+    "flatpak": "org.mozilla.Thunderbird"
+   }
+  },
+  {
+   "id": "outlook",
+   "categoria": "Posta",
+   "riconosci": [
+    "outlook"
+   ],
+   "windows": {
+    "nome": "Outlook",
+    "winget": "Microsoft.Outlook"
+   },
+   "mac": {
+    "nome": "Microsoft Outlook",
+    "brew": "microsoft-outlook"
+   },
+   "linux": {
+    "nome": "Thunderbird",
+    "flatpak": "org.mozilla.Thunderbird"
+   },
+   "nota": {
+    "linux": "Outlook non esiste per Linux: usa Thunderbird oppure Outlook sul web (outlook.office.com)."
+   }
+  },
+  {
+   "id": "office",
+   "categoria": "Ufficio",
+   "riconosci": [
+    "microsoft office",
+    "microsoft 365",
+    "office 16",
+    "office professional",
+    "office home"
+   ],
+   "windows": {
+    "nome": "Microsoft 365",
+    "winget": "Microsoft.Office"
+   },
+   "mac": {
+    "nome": "Microsoft Office",
+    "brew": "microsoft-office"
+   },
+   "linux": {
+    "nome": "LibreOffice",
+    "flatpak": "org.libreoffice.LibreOffice"
+   },
+   "nota": {
+    "linux": "Office non esiste per Linux: LibreOffice apre i file Word/Excel/PowerPoint, oppure usa Office sul web."
+   }
+  },
+  {
+   "id": "libreoffice",
+   "categoria": "Ufficio",
+   "riconosci": [
+    "libreoffice"
+   ],
+   "windows": {
+    "nome": "LibreOffice",
+    "winget": "TheDocumentFoundation.LibreOffice"
+   },
+   "mac": {
+    "nome": "LibreOffice",
+    "brew": "libreoffice"
+   },
+   "linux": {
+    "nome": "LibreOffice",
+    "flatpak": "org.libreoffice.LibreOffice"
+   }
+  },
+  {
+   "id": "onlyoffice",
+   "categoria": "Ufficio",
+   "riconosci": [
+    "onlyoffice"
+   ],
+   "windows": {
+    "nome": "ONLYOFFICE",
+    "winget": "ONLYOFFICE.DesktopEditors"
+   },
+   "mac": {
+    "nome": "ONLYOFFICE",
+    "brew": "onlyoffice"
+   },
+   "linux": {
+    "nome": "ONLYOFFICE",
+    "flatpak": "org.onlyoffice.desktopeditors"
+   }
+  },
+  {
+   "id": "acrobat",
+   "categoria": "PDF",
+   "riconosci": [
+    "acrobat reader",
+    "adobe acrobat",
+    "foxit",
+    "pdf-xchange",
+    "sumatrapdf"
+   ],
+   "windows": {
+    "nome": "Adobe Acrobat Reader",
+    "winget": "Adobe.Acrobat.Reader.64-bit"
+   },
+   "mac": {
+    "nome": "Adobe Acrobat Reader",
+    "brew": "adobe-acrobat-reader"
+   },
+   "linux": {
+    "nome": "Okular",
+    "flatpak": "org.kde.okular"
+   },
+   "nota": {
+    "mac": "Anteprima, già inclusa in macOS, apre e firma i PDF."
+   }
+  },
+  {
+   "id": "vlc",
+   "categoria": "Multimedia",
+   "riconosci": [
+    "vlc"
+   ],
+   "windows": {
+    "nome": "VLC",
+    "winget": "VideoLAN.VLC"
+   },
+   "mac": {
+    "nome": "VLC",
+    "brew": "vlc"
+   },
+   "linux": {
+    "nome": "VLC",
+    "flatpak": "org.videolan.VLC"
+   }
+  },
+  {
+   "id": "spotify",
+   "categoria": "Multimedia",
+   "riconosci": [
+    "spotify"
+   ],
+   "windows": {
+    "nome": "Spotify",
+    "winget": "Spotify.Spotify"
+   },
+   "mac": {
+    "nome": "Spotify",
+    "brew": "spotify"
+   },
+   "linux": {
+    "nome": "Spotify",
+    "flatpak": "com.spotify.Client"
+   }
+  },
+  {
+   "id": "audacity",
+   "categoria": "Multimedia",
+   "riconosci": [
+    "audacity"
+   ],
+   "windows": {
+    "nome": "Audacity",
+    "winget": "Audacity.Audacity"
+   },
+   "mac": {
+    "nome": "Audacity",
+    "brew": "audacity"
+   },
+   "linux": {
+    "nome": "Audacity",
+    "flatpak": "org.audacityteam.Audacity"
+   }
+  },
+  {
+   "id": "obs",
+   "categoria": "Multimedia",
+   "riconosci": [
+    "obs studio"
+   ],
+   "windows": {
+    "nome": "OBS Studio",
+    "winget": "OBSProject.OBSStudio"
+   },
+   "mac": {
+    "nome": "OBS Studio",
+    "brew": "obs"
+   },
+   "linux": {
+    "nome": "OBS Studio",
+    "flatpak": "com.obsproject.Studio"
+   }
+  },
+  {
+   "id": "gimp",
+   "categoria": "Grafica",
+   "riconosci": [
+    "gimp"
+   ],
+   "windows": {
+    "nome": "GIMP",
+    "winget": "GIMP.GIMP"
+   },
+   "mac": {
+    "nome": "GIMP",
+    "brew": "gimp"
+   },
+   "linux": {
+    "nome": "GIMP",
+    "flatpak": "org.gimp.GIMP"
+   }
+  },
+  {
+   "id": "inkscape",
+   "categoria": "Grafica",
+   "riconosci": [
+    "inkscape"
+   ],
+   "windows": {
+    "nome": "Inkscape",
+    "winget": "Inkscape.Inkscape"
+   },
+   "mac": {
+    "nome": "Inkscape",
+    "brew": "inkscape"
+   },
+   "linux": {
+    "nome": "Inkscape",
+    "flatpak": "org.inkscape.Inkscape"
+   }
+  },
+  {
+   "id": "krita",
+   "categoria": "Grafica",
+   "riconosci": [
+    "krita"
+   ],
+   "windows": {
+    "nome": "Krita",
+    "winget": "KDE.Krita"
+   },
+   "mac": {
+    "nome": "Krita",
+    "brew": "krita"
+   },
+   "linux": {
+    "nome": "Krita",
+    "flatpak": "org.kde.krita"
+   }
+  },
+  {
+   "id": "paintnet",
+   "categoria": "Grafica",
+   "riconosci": [
+    "paint.net"
+   ],
+   "windows": {
+    "nome": "Paint.NET",
+    "winget": "dotPDN.PaintDotNet"
+   },
+   "mac": {
+    "nome": "Pixelmator Pro (App Store)",
+    "url": "https://apps.apple.com/app/id1289583905"
+   },
+   "linux": {
+    "nome": "Pinta",
+    "flatpak": "com.github.PintaProject.Pinta"
+   }
+  },
+  {
+   "id": "blender",
+   "categoria": "Grafica",
+   "riconosci": [
+    "blender"
+   ],
+   "windows": {
+    "nome": "Blender",
+    "winget": "BlenderFoundation.Blender"
+   },
+   "mac": {
+    "nome": "Blender",
+    "brew": "blender"
+   },
+   "linux": {
+    "nome": "Blender",
+    "flatpak": "org.blender.Blender"
+   }
+  },
+  {
+   "id": "zoom",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "zoom"
+   ],
+   "windows": {
+    "nome": "Zoom",
+    "winget": "Zoom.Zoom"
+   },
+   "mac": {
+    "nome": "Zoom",
+    "brew": "zoom"
+   },
+   "linux": {
+    "nome": "Zoom",
+    "flatpak": "us.zoom.Zoom"
+   }
+  },
+  {
+   "id": "teams",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "microsoft teams",
+    "teams"
+   ],
+   "windows": {
+    "nome": "Microsoft Teams",
+    "winget": "Microsoft.Teams"
+   },
+   "mac": {
+    "nome": "Microsoft Teams",
+    "brew": "microsoft-teams"
+   },
+   "linux": {
+    "nome": "Teams for Linux (non ufficiale)",
+    "flatpak": "com.github.IsmaelMartinez.teams_for_linux"
+   },
+   "nota": {
+    "linux": "Teams per Linux non è ufficiale: in alternativa usa teams.microsoft.com nel browser."
+   }
+  },
+  {
+   "id": "whatsapp",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "whatsapp"
+   ],
+   "windows": {
+    "nome": "WhatsApp",
+    "winget": "9NKSQGP7F2NH"
+   },
+   "mac": {
+    "nome": "WhatsApp",
+    "brew": "whatsapp"
+   },
+   "linux": {
+    "nome": "ZapZap (WhatsApp, non ufficiale)",
+    "flatpak": "com.rtosta.zapzap"
+   },
+   "nota": {
+    "linux": "WhatsApp non ha un'app per Linux: usa web.whatsapp.com o ZapZap."
+   }
+  },
+  {
+   "id": "telegram",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "telegram"
+   ],
+   "windows": {
+    "nome": "Telegram",
+    "winget": "Telegram.TelegramDesktop"
+   },
+   "mac": {
+    "nome": "Telegram",
+    "brew": "telegram"
+   },
+   "linux": {
+    "nome": "Telegram",
+    "flatpak": "org.telegram.desktop"
+   }
+  },
+  {
+   "id": "signal",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "signal"
+   ],
+   "windows": {
+    "nome": "Signal",
+    "winget": "OpenWhisperSystems.Signal"
+   },
+   "mac": {
+    "nome": "Signal",
+    "brew": "signal"
+   },
+   "linux": {
+    "nome": "Signal",
+    "flatpak": "org.signal.Signal"
+   }
+  },
+  {
+   "id": "discord",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "discord"
+   ],
+   "windows": {
+    "nome": "Discord",
+    "winget": "Discord.Discord"
+   },
+   "mac": {
+    "nome": "Discord",
+    "brew": "discord"
+   },
+   "linux": {
+    "nome": "Discord",
+    "flatpak": "com.discordapp.Discord"
+   }
+  },
+  {
+   "id": "slack",
+   "categoria": "Comunicazione",
+   "riconosci": [
+    "slack"
+   ],
+   "windows": {
+    "nome": "Slack",
+    "winget": "SlackTechnologies.Slack"
+   },
+   "mac": {
+    "nome": "Slack",
+    "brew": "slack"
+   },
+   "linux": {
+    "nome": "Slack",
+    "flatpak": "com.slack.Slack"
+   }
+  },
+  {
+   "id": "dropbox",
+   "categoria": "Cloud",
+   "riconosci": [
+    "dropbox"
+   ],
+   "windows": {
+    "nome": "Dropbox",
+    "winget": "Dropbox.Dropbox"
+   },
+   "mac": {
+    "nome": "Dropbox",
+    "brew": "dropbox"
+   },
+   "linux": {
+    "nome": "Dropbox",
+    "flatpak": "com.dropbox.Client"
+   }
+  },
+  {
+   "id": "gdrive",
+   "categoria": "Cloud",
+   "riconosci": [
+    "google drive"
+   ],
+   "windows": {
+    "nome": "Google Drive",
+    "winget": "Google.GoogleDrive"
+   },
+   "mac": {
+    "nome": "Google Drive",
+    "brew": "google-drive"
+   },
+   "linux": {
+    "nome": "Google Drive (via browser)",
+    "url": "https://drive.google.com"
+   },
+   "nota": {
+    "linux": "Google non offre un client Drive per Linux: su GNOME aggiungi l'account Google in Impostazioni › Account online."
+   }
+  },
+  {
+   "id": "onedrive",
+   "categoria": "Cloud",
+   "riconosci": [
+    "onedrive"
+   ],
+   "windows": {
+    "nome": "OneDrive",
+    "winget": "Microsoft.OneDrive"
+   },
+   "mac": {
+    "nome": "OneDrive",
+    "brew": "onedrive"
+   },
+   "linux": {
+    "nome": "OneDrive (via browser)",
+    "url": "https://onedrive.live.com"
+   },
+   "nota": {
+    "linux": "OneDrive non ha un client ufficiale per Linux: usa il sito oppure il client open source «onedrive» (abraunegg)."
+   }
+  },
+  {
+   "id": "nextcloud",
+   "categoria": "Cloud",
+   "riconosci": [
+    "nextcloud"
+   ],
+   "windows": {
+    "nome": "Nextcloud",
+    "winget": "Nextcloud.NextcloudDesktop"
+   },
+   "mac": {
+    "nome": "Nextcloud",
+    "brew": "nextcloud"
+   },
+   "linux": {
+    "nome": "Nextcloud",
+    "flatpak": "com.nextcloud.desktopclient.nextcloud"
+   }
+  },
+  {
+   "id": "archivi",
+   "categoria": "Utilità",
+   "riconosci": [
+    "7-zip",
+    "winrar",
+    "winzip",
+    "peazip",
+    "keka",
+    "the unarchiver",
+    "bandizip"
+   ],
+   "windows": {
+    "nome": "7-Zip",
+    "winget": "7zip.7zip"
+   },
+   "mac": {
+    "nome": "Keka",
+    "brew": "keka"
+   },
+   "linux": {
+    "nome": "PeaZip",
+    "flatpak": "io.github.peazip.PeaZip"
+   },
+   "nota": {
+    "mac": "macOS apre già i .zip; Keka gestisce anche .rar e .7z.",
+    "linux": "Il gestore archivi del sistema apre già zip, 7z e rar."
+   }
+  },
+  {
+   "id": "notepadpp",
+   "categoria": "Utilità",
+   "riconosci": [
+    "notepad++"
+   ],
+   "windows": {
+    "nome": "Notepad++",
+    "winget": "Notepad++.Notepad++"
+   },
+   "mac": {
+    "nome": "CotEditor",
+    "brew": "coteditor"
+   },
+   "linux": {
+    "nome": "Kate",
+    "flatpak": "org.kde.kate"
+   }
+  },
+  {
+   "id": "vscode",
+   "categoria": "Sviluppo",
+   "riconosci": [
+    "visual studio code"
+   ],
+   "windows": {
+    "nome": "Visual Studio Code",
+    "winget": "Microsoft.VisualStudioCode"
+   },
+   "mac": {
+    "nome": "Visual Studio Code",
+    "brew": "visual-studio-code"
+   },
+   "linux": {
+    "nome": "Visual Studio Code",
+    "flatpak": "com.visualstudio.code"
+   }
+  },
+  {
+   "id": "keepass",
+   "categoria": "Password",
+   "riconosci": [
+    "keepass"
+   ],
+   "windows": {
+    "nome": "KeePassXC",
+    "winget": "KeePassXCTeam.KeePassXC"
+   },
+   "mac": {
+    "nome": "KeePassXC",
+    "brew": "keepassxc"
+   },
+   "linux": {
+    "nome": "KeePassXC",
+    "flatpak": "org.keepassxc.KeePassXC"
+   },
+   "nota": {
+    "*": "Il file .kdbx è compatibile: copialo (di solito è già in Documenti)."
+   }
+  },
+  {
+   "id": "bitwarden",
+   "categoria": "Password",
+   "riconosci": [
+    "bitwarden"
+   ],
+   "windows": {
+    "nome": "Bitwarden",
+    "winget": "Bitwarden.Bitwarden"
+   },
+   "mac": {
+    "nome": "Bitwarden",
+    "brew": "bitwarden"
+   },
+   "linux": {
+    "nome": "Bitwarden",
+    "flatpak": "com.bitwarden.desktop"
+   }
+  },
+  {
+   "id": "1password",
+   "categoria": "Password",
+   "riconosci": [
+    "1password"
+   ],
+   "windows": {
+    "nome": "1Password",
+    "winget": "AgileBits.1Password"
+   },
+   "mac": {
+    "nome": "1Password",
+    "brew": "1password"
+   },
+   "linux": {
+    "nome": "1Password",
+    "url": "https://1password.com/downloads/linux"
+   }
+  },
+  {
+   "id": "anydesk",
+   "categoria": "Assistenza remota",
+   "riconosci": [
+    "anydesk"
+   ],
+   "windows": {
+    "nome": "AnyDesk",
+    "winget": "AnyDeskSoftwareGmbH.AnyDesk"
+   },
+   "mac": {
+    "nome": "AnyDesk",
+    "brew": "anydesk"
+   },
+   "linux": {
+    "nome": "AnyDesk",
+    "url": "https://anydesk.com/it/downloads/linux"
+   }
+  },
+  {
+   "id": "teamviewer",
+   "categoria": "Assistenza remota",
+   "riconosci": [
+    "teamviewer"
+   ],
+   "windows": {
+    "nome": "TeamViewer",
+    "winget": "TeamViewer.TeamViewer"
+   },
+   "mac": {
+    "nome": "TeamViewer",
+    "brew": "teamviewer"
+   },
+   "linux": {
+    "nome": "TeamViewer",
+    "url": "https://www.teamviewer.com/it/download/linux/"
+   }
+  },
+  {
+   "id": "rustdesk",
+   "categoria": "Assistenza remota",
+   "riconosci": [
+    "rustdesk"
+   ],
+   "windows": {
+    "nome": "RustDesk",
+    "winget": "RustDesk.RustDesk"
+   },
+   "mac": {
+    "nome": "RustDesk",
+    "brew": "rustdesk"
+   },
+   "linux": {
+    "nome": "RustDesk",
+    "flatpak": "com.rustdesk.RustDesk"
+   }
+  },
+  {
+   "id": "steam",
+   "categoria": "Giochi",
+   "riconosci": [
+    "steam"
+   ],
+   "windows": {
+    "nome": "Steam",
+    "winget": "Valve.Steam"
+   },
+   "mac": {
+    "nome": "Steam",
+    "brew": "steam"
+   },
+   "linux": {
+    "nome": "Steam",
+    "flatpak": "com.valvesoftware.Steam"
+   },
+   "nota": {
+    "mac": "Non tutti i giochi Windows esistono per Mac.",
+    "linux": "Molti giochi Windows girano su Linux tramite Proton (attivalo in Steam › Impostazioni › Compatibilità)."
+   }
+  },
+  {
+   "id": "qbittorrent",
+   "categoria": "Utilità",
+   "riconosci": [
+    "qbittorrent",
+    "utorrent",
+    "bittorrent"
+   ],
+   "windows": {
+    "nome": "qBittorrent",
+    "winget": "qBittorrent.qBittorrent"
+   },
+   "mac": {
+    "nome": "qBittorrent",
+    "brew": "qbittorrent"
+   },
+   "linux": {
+    "nome": "qBittorrent",
+    "flatpak": "org.qbittorrent.qBittorrent"
+   }
+  },
+  {
+   "id": "calibre",
+   "categoria": "Utilità",
+   "riconosci": [
+    "calibre"
+   ],
+   "windows": {
+    "nome": "Calibre",
+    "winget": "calibre.calibre"
+   },
+   "mac": {
+    "nome": "Calibre",
+    "brew": "calibre"
+   },
+   "linux": {
+    "nome": "Calibre",
+    "flatpak": "com.calibre_ebook.calibre"
+   }
+  },
+  {
+   "id": "ftp",
+   "categoria": "Utilità",
+   "riconosci": [
+    "filezilla",
+    "winscp",
+    "cyberduck"
+   ],
+   "windows": {
+    "nome": "WinSCP",
+    "winget": "WinSCP.WinSCP"
+   },
+   "mac": {
+    "nome": "Cyberduck",
+    "brew": "cyberduck"
+   },
+   "linux": {
+    "nome": "FileZilla",
+    "flatpak": "org.filezillaproject.Filezilla"
+   }
+  },
+  {
+   "id": "putty",
+   "categoria": "Utilità",
+   "riconosci": [
+    "putty"
+   ],
+   "windows": {
+    "nome": "PuTTY",
+    "winget": "PuTTY.PuTTY"
+   },
+   "mac": {
+    "nome": "Terminale (ssh incluso)"
+   },
+   "linux": {
+    "nome": "Terminale (ssh incluso)"
+   },
+   "nota": {
+    "mac": "Non serve: apri Terminale e usa `ssh utente@server`.",
+    "linux": "Non serve: apri il terminale e usa `ssh utente@server`."
+   }
+  }
+ ]
+}

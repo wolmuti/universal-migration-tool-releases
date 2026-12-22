@@ -1,0 +1,68 @@
+# Compila Universal Migration Tool per Windows e macOS dal codice in sorgente/ e mette i file
+# pronti nella cartella v<versione>/ (wolmuti.com li scarica da lì). Si avvia da Actions › Run workflow
+# oppure a ogni modifica del codice in sorgente/.
+name: Compila e pubblica
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sorgente/**"]
+permissions:
+  contents: write
+env:
+  PYTHONUTF8: "1"
+jobs:
+  compila:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run: { working-directory: sorgente, shell: bash }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt pyinstaller
+      - run: python -m pytest -q
+      - run: pyinstaller --noconfirm build/umt.spec
+      - name: Prova dell'eseguibile (macOS)
+        if: runner.os == 'macOS'
+        run: dist/UniversalMigrationTool.app/Contents/MacOS/UniversalMigrationTool scansiona | head -5
+      - name: Pacchetto
+        run: |
+          V=$(python -c "import umt;print(umt.__version__)")
+          mkdir -p ../uscita
+          cd dist
+          if [ "$RUNNER_OS" = macOS ]; then
+            ditto -c -k --keepParent UniversalMigrationTool.app ../../uscita/UniversalMigrationTool_${V}_macOS.zip
+          else
+            7z a -tzip -mx=9 ../../uscita/UniversalMigrationTool_${V}_Windows.zip UniversalMigrationTool.exe > /dev/null
+          fi
+          ls -l ../../uscita
+      - uses: actions/upload-artifact@v7
+        with:
+          name: file-${{ runner.os }}
+          path: uscita/*
+          retention-days: 3
+
+  pubblica:
+    needs: compila
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: arrivati, merge-multiple: true }
+      - name: Copia nella cartella della versione
+        run: |
+          V=$(python3 -c "import sys;sys.path.insert(0,'sorgente');import umt;print(umt.__version__)")
+          mkdir -p "v$V"
+          cp arrivati/* "v$V/"
+          ls -l "v$V"
+          git config user.name "wolmuti-bot"
+          git config user.email "support@wolmuti.com"
+          git add "v$V"
+          git commit -m "Windows e macOS $V" || exit 0
+          git pull --rebase
+          git push
