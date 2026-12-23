@@ -49,8 +49,12 @@ dal colore.
 | FatturaPA | Fattura pi a |
 | QNAP | Kiù-Nàp |
 | Job | Giob |
+| Wolmuti (nei video in inglese) | Wolmooti; «wolmooti dot com» |
 
 Se una parola nuova esce male, si aggiunge qui.
+
+**Altre lingue**: stessa voce, stesse scene e stesse pose; si traducono parlato, scritte, schermate (il programma in quella
+lingua), sottotitoli e miniatura. File con la lingua in fondo (`-en`) e playlist separata.
 
 ## 3. Come si scrive il copione
 

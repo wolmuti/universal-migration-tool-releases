@@ -52,3 +52,21 @@ Scarica gratis: https://wolmuti.com/it/universal-migration-tool/
 Versione beta: prima di usarla, fai un backup.
 
 Presentatore animato e voce generati con l'intelligenza artificiale. I dati mostrati sono di fantasia.
+
+### Versione inglese (playlist separata, lingua Inglese)
+
+**Titolo**
+Universal Migration Tool – Changing computers: videos and tutorials (English)
+
+**Descrizione**
+New computer? Bring your documents, photos, bookmarks, email, settings and programs with you: across Windows, Mac and Linux, in any direction.
+
+In this playlist Wolmuti explains Universal Migration Tool, free and open source: what it does, how to use it step by step, and what to do if your old PC won't turn on.
+
+Every video stands on its own: start with the one you need.
+
+Free download: https://wolmuti.com/en/universal-migration-tool-en/
+
+Beta version: make a backup before you use it.
+
+Animated presenter and voice generated with artificial intelligence. The data shown is fictional.

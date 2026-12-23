@@ -6,7 +6,7 @@ const [OUT, posa, titolo, riga, kick = ''] = process.argv.slice(2);
 (async () => {
   const tmp = path.join(__dirname, 'out', 'miniatura.html');
   fs.mkdirSync(path.dirname(tmp), { recursive: true });
-  fs.writeFileSync(tmp, `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="file://${__dirname}/"><script>window.L = (a) => a</script><script src="tema.js"></script><script src="pezzi.js"></script><style>
+  fs.writeFileSync(tmp, `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="file://${__dirname}/"><script>window.L = (it, en) => ${process.env.LINGUA === 'en'} ? en : it</script><script src="tema.js"></script><script src="pezzi.js"></script><style>
     @font-face{font-family:Inter;src:url(fonti/inter-latin.woff2) format("woff2");font-weight:100 900}
     body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:Inter,sans-serif;background:radial-gradient(900px 620px at 70% 22%,var(--sfondo1) 0%,var(--sfondo2) 45%,var(--sfondo3) 100%)}
     .fx{position:absolute}.w{position:absolute;left:-50px;top:78px;width:642px;height:642px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}

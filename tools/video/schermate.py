@@ -2,7 +2,7 @@
 Per ogni schermata salva l'immagine e, in riquadri.json, la posizione di pulsanti e voci: la regia li usa per il
 cursore, gli ingrandimenti e le evidenziazioni.
 
-Uso: UMT_LINGUA=it python tools/video/schermate.py <cartella>
+Uso: UMT_LINGUA=it|en python tools/video/schermate.py <cartella>
 Le finestre sono quelle vere; di finto ci sono i file (home simulate dei test), le dimensioni e i percorsi mostrati.
 """
 import json
@@ -24,13 +24,21 @@ from PySide6.QtWidgets import (QApplication, QInputDialog, QLabel, QLineEdit, QL
                                QPushButton, QTreeWidget)
 import test_migrazione as T                                                                          # noqa: E402
 from test_programmi_anteprima import prepara_win                                                     # noqa: E402
-from umt import gui, motore                                                                          # noqa: E402
+from umt import gui, i18n, motore                                                                          # noqa: E402
 from umt.moduli import app as mod_app, base as B, impostazioni_app as imp                            # noqa: E402
+
+EN = i18n.LINGUA == "en"
+
+
+def D(it, en):
+    """Dati di esempio nella lingua delle schermate."""
+    return en if EN else it
+
 
 L, A = 1088, 680                       # finestra: 1360×850 nel video, con le scritte più grandi del 25%
 MB, GB = 1024 ** 2, 1024 ** 3
 PASSWORD = "Password-2026"
-DIMENSIONI = [("profilo completo", 52.4 * GB), ("sfondo", 3 * MB), ("firme", 2 * MB), ("desktop", 1.2 * GB), ("scrivania", 1.2 * GB), ("document", 4.6 * GB), ("immagin", 18.3 * GB), ("pictures", 18.3 * GB),
+DIMENSIONI = [("profilo completo", 52.4 * GB), ("full profile", 52.4 * GB), ("wallpaper", 3 * MB), ("signatures", 2 * MB), ("music", 3.2 * GB), ("sfondo", 3 * MB), ("firme", 2 * MB), ("desktop", 1.2 * GB), ("scrivania", 1.2 * GB), ("document", 4.6 * GB), ("immagin", 18.3 * GB), ("pictures", 18.3 * GB),
               ("download", 2.1 * GB), ("scaricati", 2.1 * GB), ("video", 7.4 * GB), ("musica", 3.2 * GB), ("thunderbird", 2.4 * GB),
               ("outlook", 1.7 * GB), ("pst", 1.7 * GB), ("firefox", 310 * MB), ("font", 12 * MB)]
 
@@ -39,9 +47,9 @@ out.mkdir(parents=True, exist_ok=True)
 base = Path(tempfile.mkdtemp())
 riquadri = {}
 
-T.APP_FINTE["windows"] = ["Google Chrome", "Mozilla Firefox (x64 it)", "Microsoft Office Professional Plus 2019",
+T.APP_FINTE["windows"] = ["Google Chrome", D("Mozilla Firefox (x64 it)", "Mozilla Firefox (x64 en-US)"), "Microsoft Office Professional Plus 2019",
                           "7-Zip 23.01", "VLC media player", "Notepad++ (64-bit x64)", "Adobe Acrobat Reader DC", "Zoom Workplace",
-                          "WhatsApp", "Gestionale Magazzino"]
+                          "WhatsApp", D("Gestionale Magazzino", "Warehouse Manager")]
 mod_app.inventario = lambda p: T.APP_FINTE[p.os]
 mod_app.winget_export = lambda p: []
 imp.leggi_sessioni_putty = lambda p: []
@@ -63,10 +71,12 @@ def anteprima_con_dimensioni(*a, **k):
     """«Immagini → /home/mario/Immagini (1 file, 6 B)» con numeri da computer vero."""
     sezioni, proposte = anteprima_imp(*a, **k)
     finti = {"scrivania": (38, "1,2 GB"), "documenti": (1204, "4,6 GB"), "immagini": (3875, "18,3 GB"), "video": (61, "7,4 GB")}
+    if EN:
+        finti = {"desktop": (38, "1.2 GB"), "documents": (1204, "4.6 GB"), "pictures": (3875, "18.3 GB"), "videos": (61, "7.4 GB")}
 
     def riga(r):
         n = next((v for c, v in finti.items() if r.lower().startswith(c)), None)
-        return re.sub(r"\(\d+ file, [^)]+\)", f"({n[0]} file, {n[1]})", r) if n else r
+        return re.sub(r"\(\d+ files?, [^)]+\)", f"({n[0]} {D('file', 'files')}, {n[1]})", r) if n else r
     return [(t, [riga(r) for r in righe]) for t, righe in sezioni], proposte
 
 
@@ -79,14 +89,24 @@ win = prepara_win(base)
 shutil.move(str(win.home), str(base / "Users" / "mario"))
 win.home, win.utente = base / "Users" / "mario", "mario"
 win._cache.clear()
-T.scrivi(win.home / "Videos" / "Vacanze.mp4", "MP4")
-T.scrivi(win.home / "Music" / "Brano.mp3", "MP3")
+PREV = D("Preventivo.docx", "Quote.docx")
+(win.home / "Desktop" / "Preventivo.docx").rename(win.home / "Desktop" / PREV)
+win.nome_computer = D("PC-UFFICIO", "OFFICE-PC")
+T.scrivi(win.home / "Videos" / D("Vacanze.mp4", "Holidays.mp4"), "MP4")
+T.scrivi(win.home / "Music" / D("Brano.mp3", "Song.mp3"), "MP3")
 lin = T.crea_home_linux(base)
 (base / "home").mkdir()
 shutil.move(str(lin.home), str(base / "home" / "mario"))
-lin.home, lin.utente, lin.nome_computer = base / "home" / "mario", "mario", "portatile"
+lin.home, lin.utente, lin.nome_computer = base / "home" / "mario", "mario", D("portatile", "laptop")
+if EN:                                                               # cartelle di un Linux in inglese
+    dirs = lin.home / ".config" / "user-dirs.dirs"
+    testo = dirs.read_text()
+    for it, en in [("Scrivania", "Desktop"), ("Documenti", "Documents"), ("Scaricati", "Downloads"), ("Immagini", "Pictures"), ("Musica", "Music"), ("Video", "Videos")]:
+        (lin.home / it).rename(lin.home / en)
+        testo = testo.replace(f"/{it}\"", f"/{en}\"")
+    dirs.write_text(testo)
 lin._cache.clear()
-T.scrivi(lin.home / "Scrivania" / "Preventivo.docx", "diverso")     # un file con lo stesso nome c'è già
+T.scrivi(lin.home / D("Scrivania", "Desktop") / PREV, "diverso")     # un file con lo stesso nome c'è già
 usb = base / "usb"
 usb.mkdir()
 
@@ -97,6 +117,9 @@ app.setStyleSheet(gui.foglio_di_stile())
 
 def pulito(testo: str, windows: bool) -> str:
     """I percorsi temporanei diventano quelli che si vedrebbero sui due computer."""
+    if EN:                         # parti che il programma oggi lascia in italiano (da togliere quando saranno tradotte)
+        testo = re.sub(r"(\d),(\d+ [KMGT]?B)\b", r"\1.\2", testo).replace("Percorso:", "Path:").replace(" 1 files", " 1 file")
+        testo = re.sub(r"^Da <b>(.*?)</b> a <b>", r"From <b>\1</b> to <b>", testo)
     if str(base) not in testo:
         return testo
     fuori = []
@@ -107,7 +130,7 @@ def pulito(testo: str, windows: bool) -> str:
                 b = b.replace("/usb", "E:\\" if not b.startswith("/usb/") else "E:", 1) if b.startswith("/usb") else "C:" + b
                 riga = a + b.replace("/", "\\")
             else:
-                riga = riga.replace(str(usb), "/media/mario/DISCO").replace(str(base), "")
+                riga = riga.replace(str(usb), D("/media/mario/DISCO", "/media/mario/DRIVE")).replace(str(base), "")
         fuori.append(riga)
     return "\n".join(fuori)
 
@@ -126,14 +149,20 @@ def sistema_testi(w, windows):
         c.blockSignals(True)
         cambia(c.text, c.setText)
         indietro.append(lambda c=c: c.blockSignals(False))
+    for b in w.findChildren(QPushButton):
+        if EN and b.text() == "Support & feedback":             # «&» da sola diventa la scorciatoia da tastiera
+            b.setText("Support && feedback")
     for li in w.findChildren(QListWidget):
         for i in range(li.count()):
             cambia(li.item(i).text, li.item(i).setText)
     for al in w.findChildren(QTreeWidget):
+        al.blockSignals(True)                                   # cambiare una voce farebbe riscrivere il totale
+        indietro.insert(0, lambda al=al: al.blockSignals(False))
         for i in range(al.topLevelItemCount()):
             for j in range(al.topLevelItem(i).childCount()):
                 it = al.topLevelItem(i).child(j)
                 cambia(it.text, it.setText, 0)
+                cambia(it.text, it.setText, 1)
     return lambda: [f() for f in reversed(indietro)]
 
 
@@ -184,7 +213,8 @@ def foto(w, nome, windows, sopra=None, **cose):
         for b in sopra.findChildren(QPushButton) + sopra.findChildren(QLineEdit):
             if b.isVisible():
                 q = b.mapTo(sopra, QPoint(0, 0))
-                boxes[(b.text().replace("&", "") if isinstance(b, QPushButton) else "campo").lower()] = [x + q.x(), y + q.y(), b.width(), b.height()]
+                k = (b.text().replace("&", "") if isinstance(b, QPushButton) else "campo").lower()
+                boxes[{"retry": "riprova", "skip": "ignora"}.get(k, k)] = [x + q.x(), y + q.y(), b.width(), b.height()]
         boxes["finestra"] = [x, y - 34, dw, dh + 34]
         rip2()
     img.save(str(out / f"{nome}.png"))
@@ -213,19 +243,19 @@ def finestra(profilo, **k):
 class PowerShellFinto:
     def __call__(self, s, timeout=0):
         if "Win32_ComputerSystem" in s:
-            return json.dumps({"nome": "PC-NUOVO", "in_dominio": False, "dominio": "WORKGROUP", "entra": False, "admin": True,
-                               "utente": "PC-NUOVO\\tecnico", "suffisso_dns": "studio.local"})
+            return json.dumps({"nome": D("PC-NUOVO", "NEW-PC"), "in_dominio": False, "dominio": "WORKGROUP", "entra": False, "admin": True,
+                               "utente": D("PC-NUOVO\\tecnico", "NEW-PC\\technician"), "suffisso_dns": D("studio.local", "office.local")})
         if "Win32_UserProfile" in s:
             return json.dumps([{"sid": "S-1-5-21-1-2-3-1001", "percorso": "C:\\Users\\mario", "caricato": False,
-                                "account": "PC-NUOVO\\mario", "ultimo_uso": "2026-12-20"}])
+                                "account": D("PC-NUOVO\\mario", "NEW-PC\\mario"), "ultimo_uso": "2026-12-20"}])
         return "ok"
 
 
 # ---------- computer vecchio (Windows) ----------
 w = finestra(win, ps_dominio=PowerShellFinto(), dominio=True)
 foto(w, "win-inizio", True, vecchio="①", nuovo="②", disco="③", dominio="④")
-w._mostra_avanzamento("Analisi del computer…", "Cerco file, browser, posta e programmi.", annullabile=False)
-w.barra.setRange(0, 100); w.barra.setValue(62); w.lbl_avanz.setText("Browser")
+w._mostra_avanzamento(D("Analisi del computer…", "Analyzing the computer…"), D("Cerco file, browser, posta e programmi.", "Looking for files, browsers, email and programs."), annullabile=False)
+w.barra.setRange(0, 100); w.barra.setValue(62); w.lbl_avanz.setText(D("Browser", "Browsers"))
 foto(w, "win-analisi", True, barra=w.barra)
 w.avvia_scansione(); attendi(w)
 a = w.albero_exp
@@ -234,23 +264,23 @@ for i in range(a.topLevelItemCount()):
 nomi = [a.topLevelItem(i).text(0) for i in range(a.topLevelItemCount())]
 print("aree:", nomi)
 tutto = dict(cerca=w.ed_cerca, avanti=w.btn_avanti_exp, totale=w.lbl_tot_exp, elenco=a)
-foto(w, "win-scelta", True, profilo=(a, "Profilo completo"), file=(a, "File personali"), documenti=(a, "Documenti"), foto=(a, "Immagini"), musica=(a, "Musica"),
-     browser=(a, "Browser"), posta=(a, "Posta"), programmi=(a, "Programmi"), impostazioni=(a, "Impostazioni dei"), **tutto)
+foto(w, "win-scelta", True, profilo=(a, D("Profilo completo", "Full profile")), file=(a, D("File personali", "Personal files")), documenti=(a, D("Documenti", "Documents")), foto=(a, D("Immagini", "Pictures")), musica=(a, D("Musica", "Music")),
+     browser=(a, "Browser"), posta=(a, D("Posta", "Email")), programmi=(a, D("Programmi", "Programs")), impostazioni=(a, D("Impostazioni dei", "Program settings")), **tutto)
 for i in range(a.topLevelItemCount()):
     a.topLevelItem(i).setExpanded(False)
 foto(w, "win-aree", True, **{f"a{i}": (a, n) for i, n in enumerate(nomi)}, **tutto)
 for i in range(a.topLevelItemCount()):
     a.topLevelItem(i).setExpanded(i < 2)
 t = a.topLevelItem(1)
-next(t.child(j) for j in range(t.childCount()) if t.child(j).text(0) == "Musica").setCheckState(0, Qt.Unchecked)
-foto(w, "win-scelta-meno", True, musica=(a, "musica"), **tutto)
+next(t.child(j) for j in range(t.childCount()) if t.child(j).text(0) == D("Musica", "Music")).setCheckState(0, Qt.Unchecked)
+foto(w, "win-scelta-meno", True, musica=(a, D("musica", "music")), **tutto)
 w.ed_cerca.setText("vlc"); app.processEvents()
 foto(w, "win-cerca", True, voce=(a, "vlc"), **tutto)
 w.ed_cerca.clear()
 w._aggiorna_spazio(); w.vai(w.p_dest)
-foto(w, "win-dest-0", True, campo=w.ed_dest, sfoglia="Sfoglia", pw1=w.ed_pw1, pw2=w.ed_pw2, spazio=w.lbl_spazio, avanti=w.btn_via)
+foto(w, "win-dest-0", True, campo=w.ed_dest, sfoglia=D("Sfoglia", "Browse"), pw1=w.ed_pw1, pw2=w.ed_pw2, spazio=w.lbl_spazio, avanti=w.btn_via)
 w.ed_dest.setText(str(usb))
-foto(w, "win-dest-1", True, campo=w.ed_dest, sfoglia="Sfoglia", pw1=w.ed_pw1, pw2=w.ed_pw2, spazio=w.lbl_spazio, avanti=w.btn_via)
+foto(w, "win-dest-1", True, campo=w.ed_dest, sfoglia=D("Sfoglia", "Browse"), pw1=w.ed_pw1, pw2=w.ed_pw2, spazio=w.lbl_spazio, avanti=w.btn_via)
 w.ed_pw1.setText(PASSWORD); w.ed_pw2.setText(PASSWORD)
 foto(w, "win-dest-2", True, campo=w.ed_dest, pw1=w.ed_pw1, pw2=w.ed_pw2, cifra=w.ck_cifra, spazio=w.lbl_spazio, avanti=w.btn_via)
 w._anteprima_esportazione()
@@ -260,7 +290,7 @@ vero = B._copia_file
 
 
 def bloccato(src, dst, ctx):
-    if src.name == "Preventivo.docx":
+    if src.name == PREV:
         raise PermissionError(13, "Il file è aperto in un altro programma")
     return vero(src, dst, ctx)
 
@@ -273,21 +303,21 @@ def quando_chiede():
         if isinstance(tl, QMessageBox) and tl.isVisible():
             tl.setStyleSheet("QPushButton{padding:7px 9px;font-size:13px}")      # senza, i pulsanti lunghi risultano tagliati
             app.processEvents()
-            w._progresso(int(9.4 * GB), int(34.2 * GB), "Desktop\\Preventivo.docx")
+            w._progresso(int(9.4 * GB), int(34.2 * GB), "Desktop\\" + PREV)
             foto(w, "win-errore", True, sopra=tl)
-            next(b for b in tl.buttons() if b.text().replace("&", "") == "Ignora").click()
+            next(b for b in tl.buttons() if b.text().replace("&", "") == D("Ignora", "Skip")).click()
             return
     QTimer.singleShot(50, quando_chiede)
 
 
 QTimer.singleShot(50, quando_chiede)
 w.avvia_esportazione()
-w._progresso(int(9.4 * GB), int(34.2 * GB), "Immagini\\Natale\\IMG_0001.JPG")
+w._progresso(int(9.4 * GB), int(34.2 * GB), D("Immagini\\Natale", "Pictures\\Christmas") + "\\IMG_0001.JPG")
 attendi(w)
 B._copia_file = vero
 foto(w, "win-fine", True, testo=w.lbl_fine_exp)
-w._mostra_avanzamento("Raccolta dei dati…", f"Salvataggio in {usb} · cifrato")
-w._progresso(int(21.8 * GB), int(34.2 * GB), "Immagini\\Natale\\IMG_0001.JPG")
+w._mostra_avanzamento(D("Raccolta dei dati…", "Collecting data…"), D(f"Salvataggio in {usb} · cifrato", f"Saving to {usb} · encrypted"))
+w._progresso(int(21.8 * GB), int(34.2 * GB), D("Immagini\\Natale", "Pictures\\Christmas") + "\\IMG_0001.JPG")
 foto(w, "win-raccolta", True, barra=w.barra)
 w.dominio.apri(); app.processEvents()
 foto(w, "win-dominio", True)
@@ -298,10 +328,10 @@ foto(w2, "lin-inizio", False, vecchio="①", nuovo="②", disco="③")
 w2.vai(w2.p_pkg); w2.carica_pacchetti(usb)
 # il pacchetto è cifrato: la riga «Da … a …» si completa solo dopo la password
 w2.lbl_pkg.setText(w2.lbl_pkg.text().replace(" ()", ""))
-foto(w2, "lin-pacchetto", False, voce=(w2.lista_pkg, "cifrato"), sfoglia="Sfoglia", avanti=w2.btn_avanti_pkg)
+foto(w2, "lin-pacchetto", False, voce=(w2.lista_pkg, D("cifrato", "encrypted")), sfoglia=D("Sfoglia", "Browse"), avanti=w2.btn_avanti_pkg)
 d = QInputDialog(w2)
-d.setWindowTitle("Pacchetto protetto"); d.setLabelText("Questo pacchetto è cifrato. Inserisci la password:")
-d.setTextEchoMode(QLineEdit.Password); d.setOkButtonText("OK"); d.setCancelButtonText("Annulla"); d.resize(420, 120); d.show()
+d.setWindowTitle(D("Pacchetto protetto", "Protected package")); d.setLabelText(D("Questo pacchetto è cifrato. Inserisci la password:", "This package is encrypted. Enter the password:"))
+d.setTextEchoMode(QLineEdit.Password); d.setOkButtonText("OK"); d.setCancelButtonText(D("Annulla", "Cancel")); d.resize(420, 120); d.show()
 foto(w2, "lin-password-0", False, sopra=d)
 d.setTextValue(PASSWORD)
 foto(w2, "lin-password-1", False, sopra=d)
@@ -311,17 +341,17 @@ w2._apri_pkg(); app.processEvents()
 a = w2.albero_imp
 for i in range(a.topLevelItemCount()):
     a.topLevelItem(i).setExpanded(i < 2)
-foto(w2, "lin-scelta", False, elenco=a, unisci=w2.rb_unisci, avanti="Avanti")
+foto(w2, "lin-scelta", False, elenco=a, unisci=w2.rb_unisci, avanti=D("Avanti", "Next"))
 w2._anteprima_importazione(); app.processEvents()
 lp = w2.lista_ant_prog
-foto(w2, "lin-anteprima", False, elenco=w2.albero_ant, programmi=lp, via=w2.btn_ant_via, primo=(lp, "al posto di"))
-w2._mostra_avanzamento("Importazione in corso…", "Copio i dati sul nuovo computer.")
-w2._progresso(int(24.9 * GB), int(34.2 * GB), "Documenti/Fatture/2025/fattura 001.pdf")
+foto(w2, "lin-anteprima", False, elenco=w2.albero_ant, programmi=lp, via=w2.btn_ant_via, primo=(lp, D("al posto di", "instead of")))
+w2._mostra_avanzamento(D("Importazione in corso…", "Importing…"), D("Copio i dati sul nuovo computer.", "Copying the data to the new computer."))
+w2._progresso(int(24.9 * GB), int(34.2 * GB), D("Documenti/Fatture/2025/fattura 001.pdf", "Documents/Invoices/2025/invoice 001.pdf"))
 foto(w2, "lin-importa", False, barra=w2.barra)
 w2.albero_ant.clear()
 w2._anteprima_importazione()
 w2.avvia_importazione(); attendi(w2)
-foto(w2, "lin-fine", False, testo=w2.lbl_fine_imp, elenco=w2.lista_prog, report="Apri il report")
+foto(w2, "lin-fine", False, testo=w2.lbl_fine_imp, elenco=w2.lista_prog, report=D("Apri il report", "Open the report"))
 rep = w2._report
 shutil.copy(rep, out / "report.html")
 (out / "riquadri.json").write_text(json.dumps(riquadri, ensure_ascii=False, indent=1), encoding="utf-8")

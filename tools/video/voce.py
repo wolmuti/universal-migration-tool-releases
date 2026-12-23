@@ -19,7 +19,7 @@ from tempi import OUT_SR, load_audio, parse, tokens  # noqa: E402
 
 
 def lettere(w: str) -> str:
-    return re.sub(r"[^\w]", "", w.lower().replace("wolmuti.com", "wolmuti"))
+    return re.sub(r"[^\w]", "", w.lower().replace("wolmuti.com", "wolmuti").replace("wolmooti", "wolmuti"))
 
 
 def silenzio(x, t0, t1):
@@ -49,8 +49,8 @@ def main():
             if lettere(dette[i]["w"]) != a:
                 sys.exit(f"scena {s['n']}: nel copione «{a}», nella voce «{dette[i]['w']}»")
             i += 1
-            if a == "wolmuti" and i + 1 < len(dette) and lettere(dette[i]["w"]) == "punto":
-                i += 2                                  # «wolmuti punto com» = wolmuti.com
+            if a == "wolmuti" and i + 1 < len(dette) and lettere(dette[i]["w"]) in ("punto", "dot"):
+                i += 2                                  # «wolmuti punto/dot com» = wolmuti.com
         gruppi.append(dette[ini:i])
     if i != len(dette):
         sys.exit(f"parole in più nella voce: {[p['w'] for p in dette[i:]]}")

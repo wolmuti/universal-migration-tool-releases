@@ -5,6 +5,7 @@ Video presentati da **Wolmuti**, secondo le [linee guida](../../docs/video/LINEE
 ```
 sh tools/video/crea.sh promo    → out/promo/universal-migration-tool-promo.mp4 + .srt
 sh tools/video/crea.sh 01       → out/01/universal-migration-tool-tutorial-cambiare-computer.mp4 + .srt
+sh tools/video/crea.sh promo en, crea.sh 01 en   → le versioni inglesi, in out/promo-en e out/01-en
 sh tools/video/prova.sh 01 12 45.5   → solo quei secondi, come immagini, in out/01/prova/
 ```
 
@@ -33,4 +34,6 @@ Video, voci e schermate non vanno nel repository (`out/` è ignorata).
 node miniatura.cjs out/promo/universal-migration-tool-promo.jpg domanda 'Computer<br>nuovo?' 'Porta con te i tuoi dati'
 node miniatura.cjs out/01/universal-migration-tool-tutorial-cambiare-computer.jpg indica 'Cambiare<br>computer' 'Windows · Mac · Linux' TUTORIAL
 ```
+In inglese: `LINGUA=en node miniatura.cjs …`. Copioni inglesi in `copioni/en/`; nelle regie i testi e le parole-guida
+passano da `L('italiano', 'english')`. In inglese alla voce si dà «Wolmooti» e «wolmooti dot com».
 Testi per YouTube: `docs/video/youtube-*.md` e `docs/video/PLAYLIST-YOUTUBE.md`.

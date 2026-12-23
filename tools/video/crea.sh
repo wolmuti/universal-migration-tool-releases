@@ -1,16 +1,18 @@
 #!/bin/sh
-# Crea un video di Universal Migration Tool (1920×1080, 30 fps): sh tools/video/crea.sh promo | 01
+# Crea un video di Universal Migration Tool (1920×1080, 30 fps): sh tools/video/crea.sh promo | 01 [en]
+# Con «en» il video è in inglese: copioni/en, schermate in inglese, tutto in out/<video>-en.
 # → tools/video/out/<video>/universal-migration-tool-<titolo>.mp4 e i sottotitoli .srt
 # Prima serve la voce: out/<video>/voce.mp3 e out/<video>/parole.json (vedi LEGGIMI.md).
 # Serve: Python con PySide6, cryptography, numpy, scipy, mido; fluidsynth con MuseScore_General; ffmpeg; Node con Playwright.
 set -e
 cd "$(dirname "$0")"
-V="${1:-promo}"; PY="${PYTHON:-python3}"; OUT="out/$V"
-COPIONE=$(ls copioni/"$V"*.md | head -1)
+V="${1:-promo}"; LINGUA="${2:-it}"; PY="${PYTHON:-python3}"
+if [ "$LINGUA" = en ]; then OUT="out/$V-en"; SCH=out/schermate-en; COP=copioni/en; FINE=-en; else OUT="out/$V"; SCH=out/schermate; COP=copioni; FINE=; fi
+COPIONE=$(ls "$COP/$V"*.md | head -1)
 TITOLO=$(basename "$COPIONE" .md | sed 's/^[0-9]*-/tutorial-/')
-NOME="universal-migration-tool-$TITOLO"
+NOME="universal-migration-tool-$TITOLO$FINE"
 if [ "$V" = promo ]; then export LEAD=0.3 TAIL=0.5; else export LEAD=0.6 TAIL=0.9; fi
-[ -f out/schermate/riquadri.json ] || UMT_LINGUA=it "$PY" schermate.py out/schermate
+[ -f $SCH/riquadri.json ] || UMT_LINGUA="$LINGUA" "$PY" schermate.py $SCH
 "$PY" voce.py "$COPIONE" "$OUT/voce.mp3" "$OUT/parole.json" "$OUT/voce"
 "$PY" tempi.py "$COPIONE" "$OUT/voce" "$OUT/tempi.json" "$OUT/voce.wav"
 mv "$OUT/sottotitoli.srt" "$OUT/$NOME.srt"
@@ -19,7 +21,7 @@ DUR=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['duration'])
 # i fotogrammi si fanno a pezzi, in parallelo, e poi si uniscono
 N="${PARTI:-$(nproc)}"; i=0; : > "$OUT/parti.txt"; PIDS=""
 while [ $i -lt "$N" ]; do
-  PARTE="$i/$N" QUERY="&video=$V" DATI="tempi=$OUT/tempi.json,riquadri=out/schermate/riquadri.json" node render.cjs out/schermate "$OUT/parte-$i.mp4" 30 &
+  PARTE="$i/$N" QUERY="&video=$V&lang=$LINGUA" DATI="tempi=$OUT/tempi.json,riquadri=$SCH/riquadri.json" node render.cjs $SCH "$OUT/parte-$i.mp4" 30 &
   PIDS="$PIDS $!"; echo "file 'parte-$i.mp4'" >> "$OUT/parti.txt"; i=$((i + 1))
 done
 for p in $PIDS; do wait "$p"; done
