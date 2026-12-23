@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Universal Migration Tool — video</title>
+<!-- Animazione dei video di Universal Migration Tool: render.cjs la fotografa con window.seek(t), con i tempi delle parole
+     (tempi.py) e i riquadri delle schermate (schermate.py). Parametri: ?video=promo|01, ?lang=it|en. La regia di ogni
+     video è in regia-NOME.js: ogni azione parte quando Wolmuti dice certe parole, così si adatta alla voce.
+     Colori e nome del prodotto stanno in tema.js. Wolmuti sta FERMO: niente respiro, niente ingrandimenti; una sola posa
+     per scena, che cambia con una dissolvenza breve quando comincia la scena dopo. -->
+<script>
+  const LANG = (new URLSearchParams(location.search).get('lang') || 'it') === 'en' ? 'en' : 'it';
+  window.L = (it, en) => LANG === 'en' ? en : it;
+</script>
+<script src="tema.js"></script>
+<script src="pezzi.js"></script>
+<script>document.write('<script src="regia-' + (new URLSearchParams(location.search).get('video') || '01').replace(/[^\w]/g, '') + '.js"><\/script>');</script>
+<style>
+@font-face { font-family: "Inter"; src: url("fonti/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--scuro); }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--testo); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(1300px 900px at 72% 22%, var(--sfondo1) 0%, var(--sfondo2) 42%, var(--sfondo3) 100%); }
+#grid { position: absolute; inset: -40px;
+  background-image: radial-gradient(rgba(255,255,255,.07) 2px, transparent 2px); background-size: 36px 36px; }
+.hide { display: none !important; }
+/* finestra del programma */
+#win { position: absolute; left: 56px; top: 44px; width: 1360px; border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15); }
+.bar { height: 36px; background: #EEF2F4; display: flex; align-items: center; padding: 0 16px; gap: 8px; border-bottom: 1px solid #DDE3E6; }
+.bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.bar i:nth-child(1) { background: #FF5F57; } .bar i:nth-child(2) { background: #FEBC2E; } .bar i:nth-child(3) { background: #28C840; }
+#wint { margin-left: 16px; font-size: 15px; font-weight: 600; color: #56636B; }
+#view { position: relative; width: 1360px; height: 850px; overflow: hidden; background: #F5F6F8; }
+.page { position: absolute; left: 0; top: 0; width: 1088px; transform-origin: 0 0; }
+.page img { position: absolute; left: 0; top: 0; width: 1088px; display: block; }
+#marks { position: absolute; inset: 0; pointer-events: none; }
+.ring { position: absolute; border: 4px solid var(--principale); border-radius: 10px; box-shadow: 0 0 0 7px color-mix(in srgb, var(--principale) 22%, transparent); }
+#cursor { position: absolute; width: 34px; height: 34px; margin: -3px 0 0 -6px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+.ripple { position: absolute; border-radius: 50%; border: 3px solid var(--principale); }
+.note { position: absolute; right: 26px; top: 22px; max-width: 660px; background: var(--scuro); color: #fff; border-radius: 14px;
+  padding: 16px 22px; font-size: 22px; font-weight: 620; line-height: 1.3; box-shadow: 0 18px 40px rgba(5,25,30,.4);
+  display: flex; gap: 14px; align-items: center; }
+.note b { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: var(--accento); color: var(--scuro); display: grid; place-items: center; font-size: 18px; }
+/* colonna a destra: titolo della scena e Wolmuti */
+#side { position: absolute; left: 1446px; top: 52px; width: 440px; }
+#kick { font-size: 17px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accento); }
+#ttl { font-size: 40px; line-height: 1.1; font-weight: 780; letter-spacing: -.02em; color: #fff; margin-top: 12px; }
+#prog { display: flex; gap: 6px; margin-top: 24px; }
+#prog i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); }
+#prog i.on { background: var(--accento); }
+.prof { position: absolute; isolation: isolate; }
+/* Wolmuti: quattro pose (immagini scontornate) che si alternano con una dissolvenza */
+#profC { left: 1420px; top: 560px; width: 520px; height: 520px; transform-origin: 50% 100%; }
+#profL { left: 40px; top: 240px; width: 840px; height: 840px; transform-origin: 50% 100%; }
+.prof img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 25px 30px rgba(0,0,0,.35)); }
+#profC img { transform: scaleX(-1); }  /* nell'angolo guarda verso la finestra, a sinistra */
+/* sottotitoli */
+#sub { position: absolute; left: 56px; width: 1360px; top: 946px; text-align: center; }
+#sub.wide { left: 810px; width: 1080px; top: 950px; }
+#sub span { display: inline-block; max-width: 100%; font-size: 31px; line-height: 1.32; font-weight: 600; color: var(--testo);
+  background: rgba(9,15,38,.82); padding: 9px 24px 11px; border-radius: 12px; -webkit-box-decoration-break: clone; }
+#sub em { font-style: normal; color: var(--accento); font-weight: 750; }
+/* scene con Wolmuti in grande */
+.tsc { position: absolute; inset: 0; }
+.fx { position: absolute; }
+.ai { font-size: 17px; color: var(--tenue); letter-spacing: .02em; }
+.mark { width: 132px; height: 132px; }
+.big { font-size: 92px; font-weight: 800; letter-spacing: -.03em; color: #fff; line-height: 1; text-shadow: 0 6px 30px rgba(0,0,0,.25); white-space: nowrap; }
+.by { font-size: 22px; color: var(--tenue); font-weight: 500; letter-spacing: .04em; display: flex; align-items: center; gap: 9px; }
+.by b { color: var(--testo); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; font-size: 21px; }
+.wm { width: 30px; height: 30px; }
+.os { width: 320px; text-align: center; font-size: 46px; font-weight: 780; color: var(--scuro); background: #fff; border-radius: 20px; padding: 26px 0; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+/* disposizione «affianca» (promo): Wolmuti sempre fermo a sinistra, la finestra del programma a destra */
+.affianca #profL { left: -10px; top: 330px; width: 750px; height: 750px; }
+.affianca #profC, .affianca #side { display: none; }
+.affianca #win { left: 716px; top: 176px; transform: scale(.862); transform-origin: 0 0; }
+.affianca #sub, .affianca #sub.wide { left: 716px; width: 1172px; top: 966px; }
+#lato { position: absolute; left: 716px; top: 84px; font-size: 54px; font-weight: 800; letter-spacing: -.025em; color: #fff; display: none; }
+/* l'avviso sull'IA sta in alto: in basso ci sono i sottotitoli */
+.affianca .ai { bottom: auto !important; top: 34px; }
+.affianca #lato { display: block; }
+.kick2 { font-size: 19px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; color: var(--accento); }
+.h2 { font-size: 50px; line-height: 1.1; font-weight: 780; letter-spacing: -.02em; color: #fff; }
+.chip { display: inline-flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 650; padding: 14px 24px; border-radius: 40px;
+  background: rgba(255,255,255,.13); color: #fff; border: 1px solid rgba(255,255,255,.25); white-space: nowrap; }
+.chip i { font-style: normal; color: var(--accento); font-weight: 800; }
+.pill { display: inline-block; background: #fff; color: var(--sfondo2); font-weight: 800; font-size: 34px; padding: 16px 30px; border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.3); white-space: nowrap; }
+.arrow { color: var(--accento); font-size: 54px; font-weight: 680; }
+.tile { position: absolute; height: 232px; background: rgba(9,17,46,.42); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: 24px 26px; }
+.tile svg { width: 72px; height: 72px; }
+.tile b { display: block; font-size: 31px; color: #fff; font-weight: 720; margin-top: 14px; line-height: 1.15; }
+.tile span { display: block; font-size: 22px; color: var(--tenue); margin-top: 6px; line-height: 1.3; }
+.card { position: absolute; background: #fff; border-radius: 22px; padding: 26px 30px; box-shadow: 0 25px 60px rgba(0,0,0,.35); color: var(--scuro); }
+.card b { display: block; font-size: 28px; font-weight: 780; }
+.card span { display: block; font-size: 21px; color: #52616A; margin-top: 6px; line-height: 1.35; }
+.badge { display: inline-flex; align-items: center; gap: 12px; background: #16A34A; color: #fff; font-weight: 800; font-size: 26px;
+  padding: 12px 22px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.code { position: absolute; background: #0E1D25; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.45); }
+.code .tb { height: 38px; background: #16303B; color: #9FB6BF; font-size: 16px; font-weight: 600; display: flex; align-items: center; padding-left: 18px; }
+.code pre { font: 500 19px/1.6 ui-monospace, "DejaVu Sans Mono", monospace; color: #C9D6DC; padding: 22px 26px; white-space: pre; }
+.code .tag { color: #7FD1C7; } .code .val { color: var(--accento); }
+#fade { position: absolute; inset: 0; background: #0A1026; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+
+  <!-- scene nel programma -->
+  <div id="app">
+    <div id="win"><div class="bar"><i></i><i></i><i></i><div id="wint"></div></div>
+      <div id="view"><div class="page" id="pageA"></div><div class="page" id="pageB"></div><div id="marks"></div></div></div>
+    <div id="side"><div id="kick"></div><div id="ttl"></div><div id="prog"></div></div>
+    <div class="prof" id="profC"></div>
+    <div id="lato"></div>
+  </div>
+
+  <!-- scene con Wolmuti in grande -->
+  <div id="tul">
+    <div id="scenes"></div>
+  </div>
+  <div class="prof" id="profL"></div>
+  <div id="sub"><span></span></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const P = new URLSearchParams(location.search);
+const SHOTS = (P.get('shots') || 'out/shots').replace(/\/$/, '') + '/';
+const DATI = window.DATI || {};
+document.getElementById('scenes').innerHTML = window.SCENE_HTML || '';
+document.getElementById('wint').textContent = TEMA.nome;
+const AFFIANCA = window.LAYOUT === 'affianca';
+if (AFFIANCA) document.getElementById('stage').classList.add('affianca');
+const T = DATI.tempi, BOX = DATI.riquadri;
+// voce sintetica: si dichiara (AI Act)
+if (!T || !T.voce_ai) document.querySelectorAll('.ai').forEach(e => e.remove());
+const DURATION = T.duration;
+const VW = 1360, VH = 850, PW = TEMA.finestra, S0 = VW / PW;
+const $ = (id) => document.getElementById(id);
+
+// ---------- regia: [quando, azione, argomenti…] ----------
+// quando: parole del copione (dall'ultima trovata in avanti), «+1.2» secondi dopo l'azione precedente, un numero =
+// secondi dall'inizio della scena, «fine» = fine della voce. Azioni nel programma: shot (schermata), cam (zoom e
+// scorrimento: fattore, riquadro o y), cur (cursore su un riquadro), click, ring/unring (riquadro evidenziato),
+// type (compila: mostra il riquadro della schermata indicata da sinistra a destra), note/unnote (fumetto).
+// Nelle scene con Wolmuti in grande: show (compare un elemento), typetext (testo che si scrive).
+// La posa di Wolmuti è una per scena: { posa: 'indica', azioni: […] } — saluto, domanda, indica, pollice.
+const REGIA = window.REGIA;
+
+// ---------- Wolmuti: le pose ----------
+const POSE = ['domanda', 'indica', 'saluto', 'pollice'];
+for (const id of ['profC', 'profL']) {
+  $(id).innerHTML = POSE.map(n => `<img data-pose="${n}" src="wolmuti/${n}.png">`).join('');
+  $(id).imgs = Object.fromEntries([...$(id).querySelectorAll('img')].map(e => [e.dataset.pose, e]));
+}
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (u) => (u = clamp(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const out3 = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const lerp = (a, b, u) => a + (b - a) * u;
+const norm = (w) => w.toLowerCase().replace(/[«»“”"*.,;:!?()—–…]/g, '').replace(/’/g, "'").trim();
+
+function unionBox(shot, keys) {
+  const list = (Array.isArray(keys) ? keys : [keys]).map(k => {
+    if (Array.isArray(k)) return k;
+    if (k === 'all') return [0, 0, PW, BOX[shot].h];
+    let s = shot, key = k;
+    if (k.includes('.')) [s, key] = k.split('.');
+    const b = BOX[s] && BOX[s].boxes[key];
+    if (!b) { console.warn('riquadro mancante', s, key); return null; }
+    return b;
+  }).filter(Boolean);
+  if (!list.length) return [PW / 2 - 50, 400, 100, 40];
+  const x0 = Math.min(...list.map(b => b[0])), y0 = Math.min(...list.map(b => b[1]));
+  const x1 = Math.max(...list.map(b => b[0] + b[2])), y1 = Math.max(...list.map(b => b[1] + b[3]));
+  return [x0, y0, x1 - x0, y1 - y0];
+}
+
+function camTarget(shot, z, where) {
+  const H = BOX[shot] ? BOX[shot].h : 680;
+  const S = S0 * z;
+  let x = PW / 2, y;
+  if (where === 'top' || where === undefined) y = 0;
+  else if (where === 'bottom') y = H;
+  else if (typeof where === 'number') y = where;
+  else { const b = unionBox(shot, where); x = b[0] + b[2] / 2; y = b[1] + b[3] / 2; }
+  const hw = VW / 2 / S, hh = VH / 2 / S;
+  x = PW * S <= VW ? PW / 2 : clamp(x, hw, PW - hw);
+  y = H * S <= VH ? hh : clamp(y, hh, H - hh);
+  return { z, x, y };
+}
+
+// ---------- costruzione delle tracce di ogni scena ----------
+const SC = T.scenes.map((s) => {
+  const r = REGIA[s.n] || { azioni: [] };
+  const words = s.words.map(w => norm(w.w));
+  const speechEnd = s.subs.length ? s.subs[s.subs.length - 1].t1 : s.dur - 1;
+  let wi = 0, last = 0;
+  const when = (q) => {
+    if (typeof q === 'number') return q;
+    if (q === 'fine') return speechEnd;
+    if (/^\+[\d.]+$/.test(q)) return last + parseFloat(q);
+    const qs = q.split(/\s+/).map(norm).filter(Boolean);
+    const find = (from) => { for (let j = from; j <= words.length - qs.length; j++) if (qs.every((x, k) => words[j + k] === x)) return j; return -1; };
+    let j = find(wi); if (j < 0) j = find(0);
+    if (j < 0) { console.warn(`scena ${s.n}: non trovo «${q}»`); return last; }
+    wi = j; return s.words[j].t;
+  };
+  const tr = { tipo: r.tipo || 'app', shots: [], cam: [], cur: [], clicks: [], rings: [], types: [], notes: [], shows: [], texts: [] };
+  let shot = null;
+  for (const [q, verb, ...a] of r.azioni) {
+    const t = when(q); last = t;
+    switch (verb) {
+      case 'shot': shot = a[0]; tr.shots.push({ t, name: a[0], fade: a[1] ?? 0.35 }); break;
+      case 'cam': tr.cam.push({ t, dur: a[2] ?? 0.9, to: camTarget(shot, a[0], a[1]) }); break;
+      case 'cur': { const b = unionBox(shot, a[0]); tr.cur.push({ t, dur: 0.75, x: b[0] + Math.min(b[2] / 2, 60), y: b[1] + b[3] / 2 + 4 }); break; }
+      case 'hidecur': tr.cur.push({ t, hide: true }); break;
+      case 'click': tr.clicks.push(t); break;
+      case 'ring': tr.rings.push({ t, box: unionBox(shot, a[0]) }); break;
+      case 'unring': tr.rings.push({ t, box: null }); break;
+      case 'type': tr.types.push({ t, img: a[0], box: unionBox(a[0], a[1]), dur: a[2] ?? 0.7 }); break;
+      case 'note': tr.notes.push({ t, icon: a[0], text: a[1] }); break;
+      case 'unnote': tr.notes.push({ t, text: null }); break;
+      case 'show': tr.shows.push({ t, id: a[0] }); break;
+      case 'typetext': tr.texts.push({ t, id: a[0], text: a[1], dur: a[2] }); break;
+    }
+  }
+  tr.firstShot = tr.shots.length ? tr.shots[0].name : null;
+  return { ...s, end: s.start + s.dur, tr };
+});
+SC.forEach((s, i) => { s.prev = SC[i - 1]; s.next = SC[i + 1]; s.posa = (REGIA[s.n] || {}).posa || 'indica'; });
+const appScenes = SC.filter(s => s.tr.tipo === 'app');
+$('prog').innerHTML = appScenes.map(() => '<i></i>').join('');
+
+function track(kfs, t, init, mix) {
+  let v = init;
+  for (const k of kfs) { if (k.t > t) break; v = mix(v, k, ease((t - k.t) / (k.dur || 0.0001))); }
+  return v;
+}
+
+// ---------- disegno ----------
+const pages = [$('pageA'), $('pageB')];
+function setPage(el, name, layers, cam, op) {
+  const S = S0 * cam.z;
+  el.style.transform = `translate(${VW / 2 - cam.x * S}px, ${VH / 2 - cam.y * S}px) scale(${S})`;
+  el.style.opacity = op;
+  const want = [{ src: name, clip: null }, ...layers];
+  // barra laterale ferma mentre la pagina scorre (come nel programma)
+  if (BOX[name] && BOX[name].side) want.push({ src: name + '-side', clip: null, top: cam.y - VH / 2 / S, w: BOX[name].side });
+  while (el.children.length < want.length) el.appendChild(document.createElement('img'));
+  [...el.children].forEach((im, i) => {
+    const w = want[i];
+    if (!w) { im.style.display = 'none'; return; }
+    im.style.display = '';
+    const src = SHOTS + w.src + '.png';
+    if (im.dataset.src !== src) { im.src = src; im.dataset.src = src; }
+    im.style.clipPath = w.clip || 'none';
+    im.style.top = (w.top || 0) + 'px'; im.style.width = (w.w || PW) + 'px';
+    im.style.opacity = w.op ?? 1;
+  });
+}
+
+function toView(cam, px, py) {
+  const S = S0 * cam.z;
+  return [VW / 2 + (px - cam.x) * S, VH / 2 + (py - cam.y) * S, S];
+}
+
+const CURSOR = '<svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5L19.5 13.2L12.4 14.3L16.4 21.2L13.6 22.6L9.7 15.6L4.6 20.2Z" fill="#fff" stroke="var(--scuro)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+function drawApp(s, ts) {
+  const tr = s.tr;
+  let cur = null, curT = -1, fade = 0.35, prev = null;
+  for (const sh of tr.shots) { if (sh.t <= ts) { prev = cur; cur = sh.name; curT = sh.t; fade = sh.fade; } }
+  if (!cur) cur = tr.firstShot;
+  if (prev === null && s.prev && s.prev.tr.tipo === 'app') prev = lastShot(s.prev);
+  const cam = track(tr.cam, ts, camTarget(cur, 1, 'top'), (v, k, u) => ({ z: lerp(v.z, k.to.z, u), x: lerp(v.x, k.to.x, u), y: lerp(v.y, k.to.y, u) }));
+  const layers = [];
+  for (const ty of tr.types) {
+    if (ty.t > ts || ty.t < curT) continue;
+    const u = clamp((ts - ty.t) / ty.dur);
+    const [x, y, w, h] = ty.box;
+    const pad = 4;
+    const right = PW - (x - pad + (w + 2 * pad) * u);
+    layers.push({ src: ty.img, clip: `inset(${y - pad}px ${right}px ${BOX[ty.img].h - y - h - pad}px ${x - pad}px)` });
+  }
+  const u = fade ? clamp((ts - curT) / fade) : 1;
+  if (prev && u < 1) { setPage(pages[0], prev, [], cam, 1); setPage(pages[1], cur, layers, cam, ease(u)); }
+  else { setPage(pages[0], cur, layers, cam, 1); pages[1].style.opacity = 0; }
+
+  let html = '';
+  let ring = null, ringT = 0;
+  for (const r of tr.rings) if (r.t <= ts) { ring = r.box; ringT = r.t; }
+  if (ring) {
+    const [vx, vy, S] = toView(cam, ring[0], ring[1]);
+    const a = out3((ts - ringT) / 0.3);   // compare e basta: niente pulsazioni
+    const w = ring[2] * S + 16, h = ring[3] * S + 12;
+    html += `<div class="ring" style="left:${vx - 8}px;top:${vy - 6}px;width:${w}px;height:${h}px;opacity:${a}"></div>`;
+  }
+  if (tr.cur.length && tr.cur[0].t <= ts + 0.75) {
+    const start = { x: tr.cur[0].x - 40, y: (cam.y + VH / 2 / (S0 * cam.z)) + 40, vis: 1 };
+    const c = track(tr.cur.map(k => k.hide ? { ...k, dur: 0.3 } : k), ts, start, (v, k, uu) => k.hide ? { ...v, vis: 1 - uu } : { x: lerp(v.x, k.x, uu), y: lerp(v.y, k.y, uu), vis: 1 });
+    const [vx, vy] = toView(cam, c.x, c.y);
+    let press = 1;
+    for (const ct of tr.clicks) {
+      const d = ts - ct;
+      if (d >= -0.08 && d < 0.6) {
+        const rr = 10 + 46 * out3(d / 0.6);
+        if (d >= 0) html += `<div class="ripple" style="left:${vx - rr}px;top:${vy - rr}px;width:${2 * rr}px;height:${2 * rr}px;opacity:${0.9 * (1 - d / 0.6)}"></div>`;
+        if (d < 0.18) press = 0.86;
+      }
+    }
+    if (c.vis > 0.01) html += CURSOR.replace('id="cursor"', `id="cursor" style="left:${vx}px;top:${vy}px;opacity:${c.vis};transform:scale(${press})"`);
+  }
+  let note = null, noteT = 0;
+  for (const n of tr.notes) if (n.t <= ts) { note = n.text ? n : null; noteT = n.t; }
+  if (note) {
+    const a = out3((ts - noteT) / 0.4);
+    html += `<div class="note" style="opacity:${a};transform:translateY(${(1 - a) * -14}px)"><b>${note.icon}</b>${note.text}</div>`;
+  }
+  $('marks').innerHTML = html;
+
+  const k = appScenes.indexOf(s);
+  $('kick').textContent = L(`Passo ${k + 1} di ${appScenes.length}`, `Step ${k + 1} of ${appScenes.length}`);
+  $('ttl').textContent = s.title;
+  $('lato').textContent = (REGIA[s.n].titolo || s.title);
+  $('lato').style.opacity = clamp((ts + (s.prev && s.prev.tr.tipo === 'app' ? 0 : 1)) / 0.3);
+  [...$('prog').children].forEach((el, i) => el.classList.toggle('on', i <= k));
+  const changed = !s.prev || s.prev.tr.tipo !== 'app';
+  const ta = changed ? 1 : out3((ts - 0.1) / 0.5);
+  $('ttl').style.opacity = ta; $('ttl').style.transform = `translateY(${(1 - ta) * 12}px)`;
+}
+
+function lastShot(s) { const l = s.tr.shots; return l.length ? l[l.length - 1].name : null; }
+
+function drawProf(s, ts) {
+  for (const sc of document.querySelectorAll('.tsc')) sc.classList.toggle('hide', sc.id !== 'sc' + s.n);
+  for (const el of document.querySelectorAll(`#sc${s.n} .fx`)) {
+    const sh = s.tr.shows.find(x => x.id === el.id);
+    const a = sh ? out3((ts - sh.t) / 0.55) : 0;
+    el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * 22}px)`;
+  }
+  for (const tx of s.tr.texts) {
+    const n = Math.round(tx.text.length * clamp((ts - tx.t) / tx.dur));
+    $(tx.id).innerHTML = ts < tx.t ? '' : colora(tx.text.slice(0, n));
+  }
+}
+// testo di codice che si scrive: <tag> e valori colorati
+function colora(t) {
+  const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  if (!t.trimStart().startsWith('<')) return esc(t);
+  return t.split(/(<[^>]*>?)/).map(p => p.startsWith('<') ? `<span class="tag">${esc(p)}</span>` : (p.trim() ? `<span class="val">${esc(p)}</span>` : esc(p))).join('');
+}
+
+// Wolmuti: fermo. Se la posa cambia rispetto alla scena prima, la nuova compare sopra la vecchia e poi la vecchia sparisce
+// (mai tutt'e due trasparenti: non si vede lo sfondo attraverso).
+function drawWolmuti(el, s, ts, stesso) {
+  const prima = stesso && s.prev ? s.prev.posa : s.posa;
+  const u = prima === s.posa ? 1 : ease(ts / 0.3), v = prima === s.posa ? 0 : 1 - ease((ts - 0.22) / 0.2);
+  for (const [n, im] of Object.entries(el.imgs)) {
+    im.style.opacity = n === s.posa ? u : (n === prima ? v : 0);
+    im.style.zIndex = n === s.posa ? 2 : 1;
+  }
+}
+
+function seek(t) {
+  const s = SC.find(x => t < x.end) || SC[SC.length - 1];
+  const ts = t - s.start;
+  const app = s.tr.tipo === 'app';
+  $('app').classList.toggle('hide', !app); $('tul').classList.toggle('hide', app);
+  if (app) drawApp(s, ts); else drawProf(s, ts);
+  $('profL').classList.toggle('hide', app && !AFFIANCA);
+  drawWolmuti(app && !AFFIANCA ? $('profC') : $('profL'), s, ts, AFFIANCA || (s.prev && s.prev.tr.tipo === s.tr.tipo));
+  // i contenuti (non Wolmuti) entrano ed escono con una dissolvenza; tra due scene nel programma la finestra resta
+  const out = !s.next || (app && s.next.tr.tipo === 'app') ? 1 : 1 - clamp((ts - (s.dur - 0.25)) / 0.25);
+  const inn = !s.prev || (app && s.prev.tr.tipo === 'app') ? 1 : clamp(ts / 0.25);
+  if (AFFIANCA) $('app').style.opacity = Math.min(inn, out);
+  $('scenes').style.opacity = out;
+  const sub = s.subs.find(x => ts >= x.t0 && ts < x.t1);
+  const span = $('sub').firstElementChild;
+  $('sub').className = app ? '' : 'wide';
+  if (sub) {
+    span.innerHTML = sub.html; span.style.display = '';
+    const a = Math.min(clamp((ts - sub.t0) / 0.12), clamp((sub.t1 - ts) / 0.12));
+    span.style.opacity = 0.4 + 0.6 * a;
+  } else span.style.display = 'none';
+  let f = 0;
+  const diffPrev = !s.prev || s.prev.tr.tipo !== s.tr.tipo, diffNext = !s.next || s.next.tr.tipo !== s.tr.tipo;
+  if (diffPrev && (!AFFIANCA || !s.prev)) f = Math.max(f, 1 - clamp(ts / 0.45));
+  if (diffNext && !AFFIANCA) f = Math.max(f, clamp((ts - (s.dur - 0.4)) / 0.4));
+  if (!s.next) f = Math.max(f, clamp((ts - (s.dur - 1.2)) / 1.2));
+  $('fade').style.opacity = f;
+}
+
+window.ready = Promise.all([document.fonts.ready, ...Object.keys(BOX).filter(n => n[0] !== '_').flatMap(n => BOX[n].side ? [n, n + '-side'] : [n]).map(n => new Promise(r => {
+  const im = new Image(); im.onload = im.onerror = r; im.src = SHOTS + n + '.png';
+})), ...POSE.map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = 'wolmuti/' + n + '.png'; }))]);
+window.seek = seek; window.DURATION = DURATION;
+if (P.has('play')) { const t0 = performance.now(); (function loop() { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })(); }
+else seek(+(P.get('t') || 0));
+</script>
+</body>
+</html>

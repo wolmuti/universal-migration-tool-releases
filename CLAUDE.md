@@ -24,6 +24,8 @@ e utenti finali. Pubblicato su wolmuti.com.
   `umt/gui_beta.py`: condizioni della beta (`umt/dati/legale/`) e finestra Assistenza e feedback.
 - `umt/offline.py`: lettura di un disco esterno (utenti, registro di Windows con regipy).
 - `umt/moduli/profilo_completo.py`: intero profilo Windows, poi associato in «Account e dominio».
+- `tools/video/`: video promo e tutorial con Wolmuti (`crea.sh`); regole per tutti i video del canale in
+  `docs/video/LINEE-GUIDA-VIDEO-WOLMUTI.md`. Video, voci e schermate non vanno nel repository.
 - `umt/dati/equivalenti.json`: catalogo dei programmi e degli equivalenti per ogni sistema.
 
 ## Regole

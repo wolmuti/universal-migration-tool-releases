@@ -1,0 +1,3 @@
+# video, voci, schermate e musica si rigenerano: niente file pesanti nel repository
+out/
+__pycache__/
