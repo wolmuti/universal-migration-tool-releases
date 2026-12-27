@@ -46,7 +46,7 @@ GitHub Actions (`.github/workflows/compila.yml`) esegue i test e compila Windows
 a ogni push: gli eseguibili sono negli «Artifacts» dell'esecuzione.
 
 ## Stato (dicembre 2026) e da fare
-- Versione 0.5.0-beta.1. Test verdi su Windows/macOS/Linux; `prove.yml` (macchine vere): migrazioni
+- Versione 0.5.0-beta.2. Test verdi su Windows/macOS/Linux; `prove.yml` (macchine vere): migrazioni
   incrociate cifrate verdi sui 3 sistemi. La prova del profilo Windows (`tests/e2e/profilo_windows.ps1`)
   ha trovato e fatto correggere 3 problemi; l'ultima correzione (permessi espliciti su NTUSER.DAT) va
   ancora verificata quando Actions riparte (minuti GitHub esauriti il 22/12).
