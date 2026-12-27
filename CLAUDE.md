@@ -33,6 +33,7 @@ e utenti finali. Pubblicato su wolmuti.com.
   interrompe tutto.
 - Prima di ogni operazione si mostra un'anteprima.
 - Le password non vanno mai sulla riga di comando né nei log.
+- Video: la voce narrante è sempre **CoachD** (ElevenLabs, voice_id `ZkghUkL4ZyogQtQ5KFG8`), in tutti i video e in tutte le lingue.
 
 ## Comandi
 ```bash

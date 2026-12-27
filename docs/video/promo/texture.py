@@ -1,11 +1,12 @@
 """Immagini usate nel filmato: foto, documenti, scrivania del PC vecchio e del nuovo.
-Uso: python texture.py CARTELLA_SCHERMATE_IT CARTELLA_USCITA"""
+Uso: python texture.py CARTELLA_SCHERMATE CARTELLA_USCITA [it|en]"""
 import random, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sch, out = Path(sys.argv[1]), Path(sys.argv[2])
+EN = sys.argv[3:] == ["en"]
 out.mkdir(parents=True, exist_ok=True)
 f = lambda peso, dim: ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{peso}.otf", dim)
 
@@ -63,12 +64,12 @@ def cartella(d, x, y, s=1.0, testo=""):
     d.rectangle((x, y, x + 34 * s, y + 14 * s), fill=(214, 160, 50))
     d.rectangle((x, y + 9 * s, x + 84 * s, y + 64 * s), fill=(246, 201, 90), outline=(120, 86, 20), width=2)
     d.text((x + 42 * s, y + 70 * s), testo, font=f("Medium", 21), fill="white", anchor="ma")
-for k, t in enumerate(("Documenti", "Foto", "Posta", "Musica", "Lavoro")):
+for k, t in enumerate(("Documents", "Photos", "Mail", "Music", "Work") if EN else ("Documenti", "Foto", "Posta", "Musica", "Lavoro")):
     cartella(d, 60, 40 + k * 130, 1, t)
 d.rectangle((250, 110, 960, 610), fill=(200, 200, 196), outline=(245, 245, 240), width=4)
-d.rectangle((258, 118, 952, 154), fill=(24, 44, 120)); d.text((272, 123), "La mia vita", font=f("Bold", 23), fill="white")
+d.rectangle((258, 118, 952, 154), fill=(24, 44, 120)); d.text((272, 123), "My life" if EN else "La mia vita", font=f("Bold", 23), fill="white")
 d.rectangle((262, 164, 948, 600), fill=(252, 252, 250))
-for k, t in enumerate(("Vacanze", "Famiglia", "Fatture", "Tesi", "Ricette", "Matrimonio", "Progetti", "Lettere")):
+for k, t in enumerate(("Holidays", "Family", "Invoices", "Thesis", "Recipes", "Wedding", "Projects", "Letters") if EN else ("Vacanze", "Famiglia", "Fatture", "Tesi", "Ricette", "Matrimonio", "Progetti", "Lettere")):
     x, y = 310 + (k % 4) * 160, 200 + (k // 4) * 190
     cartella(d, x, y); d.text((x + 42, y + 72), t, font=f("Medium", 21), fill=(20, 20, 30), anchor="ma")
 d.rectangle((0, 722, 1024, 768), fill=(192, 192, 188)); d.text((965, 732), "10:24", font=f("Medium", 22), fill=(20, 20, 20), anchor="ma")

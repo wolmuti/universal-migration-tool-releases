@@ -1,14 +1,14 @@
-"""Colonna sonora originale (sintesi con numpy) + voce. Uso: python audio.py CARTELLA_VOCE USCITA.wav
-CARTELLA_VOCE contiene 1.wav … 6.wav (mono, 48 kHz), una battuta per scena."""
-import sys, wave
+"""Colonna sonora originale (sintesi con numpy) + voce. Uso: python audio.py it|en USCITA.wav"""
+import subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
+from parlato import PARLATO
 
 SR, DUR = 48000, 41.5
 N = int(SR * DUR); rng = np.random.default_rng(7)
 SCENE = [0, 5.5, 11.5, 19.0, 25.5, 33.0]
-VOCE = [1.6, 6.2, 12.3, 19.8, 26.4, 34.3]     # inizio di ogni battuta (gli stessi tempi delle animazioni)
+BATTUTE = PARLATO[sys.argv[1]]
 mus, fx = np.zeros((N, 2)), np.zeros((N, 2))
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 passa = lambda x, f, tipo="low", o=2: sosfilt(butter(o, np.array(f) / (SR / 2), tipo, output="sos"), x, axis=0)
@@ -98,15 +98,21 @@ n = int(3 * SR); ir = rng.standard_normal((n, 2)) * np.exp(-np.arange(n) / SR * 
 river = lambda x: np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
 letto = mus + .38 * river(mus) + fx + .30 * river(fx)
 voce = np.zeros(N); guida = np.zeros(N)
-for i, t0 in enumerate(VOCE):
-    with wave.open(str(Path(sys.argv[1]) / f"{i + 1}.wav")) as w: v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
-    v = passa(v, 75, "high"); v *= .125 / np.sqrt((v[np.abs(v) > .02] ** 2).mean()); a = int(t0 * SR); voce[a:a + len(v)] += v; guida[a:a + len(v)] = 1
-k = int(.35 * SR); guida = np.convolve(guida, np.hanning(k) / np.hanning(k).sum(), "same")
+pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(Path(__file__).parent / f"voce/{sys.argv[1]}.mp3"), "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+v = passa(np.frombuffer(pcm, np.float32).astype(float), 75, "high"); v *= .125 / np.sqrt((v[np.abs(v) > .02] ** 2).mean())
+for i, (a, b, t0, _) in enumerate(BATTUTE):
+    prima = (a - BATTUTE[i - 1][1]) / 2 if i else 0; dopo = (BATTUTE[i + 1][0] - b) / 2 if i + 1 < len(BATTUTE) else .1
+    a1, b1 = a - min(.05, prima), b + min(.14, dopo); q = v[int(a1 * SR):int(b1 * SR)].copy()
+    forte = q[np.abs(q) > .02]; q *= (.125 / np.sqrt((forte ** 2).mean())) ** .8   # frasi tutte allo stesso livello
+    q[:480] *= np.linspace(0, 1, 480); q[-1920:] *= np.linspace(1, 0, 1920)
+    p = int((t0 - (a - a1)) * SR); voce[p:p + len(q)] += q; guida[p:p + len(q)] = 1
+k = int(.35 * SR); guida = np.clip(fftconvolve(guida, np.hanning(k) / np.hanning(k).sum(), "same"), 0, 1)
 v2 = np.stack([voce, voce], 1); v2 = v2 + .07 * river(v2)
-tot = letto * .62 * (1 - .6 * guida)[:, None] + v2 * 1.6
-x = np.arange(N) / SR; tot *= np.clip(x / .4, 0, 1)[:, None] * np.clip((DUR - x) / 1.6, 0, 1)[:, None] ** 1.3
+x = np.arange(N) / SR
+tot = letto * .62 * (1 - .6 * guida)[:, None]; tot *= np.clip(x / .4, 0, 1)[:, None] * np.clip((DUR - x) / 1.6, 0, 1)[:, None] ** 1.3
+tot += v2 * 1.6 * np.clip((DUR - x) / .15, 0, 1)[:, None]
 tot = np.tanh(tot * 1.15); tot *= .89 / np.abs(tot).max()
 with wave.open(sys.argv[2], "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((tot * 32767).astype("<i2").tobytes())
 db = lambda q: 20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9)
-for i, t0 in enumerate(VOCE):
-    z = slice(int(t0 * SR), int((t0 + 3) * SR)); print(f"battuta {i + 1}: voce {db(v2[z] * 1.6):.1f} dB, sottofondo {db(letto[z] * .62 * .4):.1f} dB")
+for a, b, t0, _ in BATTUTE:
+    z = slice(int(t0 * SR), int((t0 + b - a) * SR)); print(f"{t0:5.2f}s: voce {db(v2[z] * 1.6):.1f} dB, sottofondo {db(letto[z] * .62 * .4):.1f} dB")

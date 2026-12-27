@@ -1,5 +1,5 @@
 """Filmato promozionale: le sei inquadrature in Blender (modulo Python `bpy`, Cycles).
-Uso: python film.py --scena 1..6 --tex CARTELLA --out CARTELLA [--da F --a F --passo N --res 1600x670 --campioni 12] [--blend FILE]
+Uso: python film.py --scena 1..6 --tex CARTELLA --out CARTELLA [--da F --a F --passo N --res 1600x670 --campioni 12] [--blend FILE] [--lingua it|en]
 I fotogrammi sono numerati da 0 dentro ogni scena, 24 al secondo."""
 import argparse, math, os, random
 import bpy
@@ -8,7 +8,7 @@ from mathutils import Euler, Matrix, Vector
 A = argparse.ArgumentParser()
 A.add_argument("--scena", type=int, required=True); A.add_argument("--tex", required=True); A.add_argument("--out", required=True)
 A.add_argument("--da", type=int, default=0); A.add_argument("--a", type=int, default=-1); A.add_argument("--passo", type=int, default=1)
-A.add_argument("--res", default="1600x670"); A.add_argument("--campioni", type=int, default=12); A.add_argument("--blend")
+A.add_argument("--res", default="1600x670"); A.add_argument("--campioni", type=int, default=12); A.add_argument("--blend"); A.add_argument("--lingua", default="it")
 A = A.parse_args()
 FPS = 24
 DURATE = {1: 5.5, 2: 6.0, 3: 7.5, 4: 6.5, 5: 7.5, 6: 8.5}
@@ -467,7 +467,7 @@ def scena6():
         anima(o, lambda t, x=x, t0=t0: ((x, -.0 - 4.5 * (1 - esce(tra(t, t0, t0 + .8))), 1.02), (math.pi / 2, 0, -1.1 * (1 - esce(tra(t, t0, t0 + .8)))), (max(1e-4, esce(tra(t, t0, t0 + .5))),) * 3))
     def compare(o, t0, su=.25): p = o.location.copy(); anima(o, lambda t: (p - Vector((0, 0, su * (1 - esce(tra(t, t0, t0 + .7))))), None, (max(1e-4, esce(tra(t, t0, t0 + .6))),) * 3))
     chiaro = mat("chiaro", (.75, .82, 1), .4, luce=(.62, .74, 1), forza=.9); gi = mat("gialloT", GIALLO, .3, luce=(1, .62, .08), forza=1.5)
-    compare(testo("Gratuito e open source  ·  Windows, Mac e Linux", .34, (0, -.35, .7), chiaro, "Medium"), 1.9)
+    compare(testo("Free and open source  ·  Windows, Mac and Linux" if A.lingua == "en" else "Gratuito e open source  ·  Windows, Mac e Linux", .34, (0, -.35, .7), chiaro, "Medium"), 1.9)
     s = testo("wolmuti.com", .62, (0, -.75, .1), gi, "Bold", None, .025, .006); s.location.z = .3; compare(s, 3.55, .1)
     # BETA
     bt = vuoto((larg / 2 - .38, 0, 2.06)); compare(bt, 2.4); scatola((1.02, .08, .36), (0, 0, 0), mat("badge", GIALLO, .3, luce=(1, .6, .08), forza=.5), bt, .06, 5); testo("BETA", .25, (0, -.05, 0), mat("scuroT", (.01, .015, .04), .5), "Bold", bt, .004)

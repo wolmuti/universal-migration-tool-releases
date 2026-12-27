@@ -1,22 +1,17 @@
 """Finitura e montaggio: alone, vignettatura, grana, bande cinema, sottotitoli, audio.
-Uso: python montaggio.py CARTELLA_FOTOGRAMMI AUDIO.wav USCITA.mp4 [--solo N,N,... CARTELLA_PNG]"""
+Uso: python montaggio.py CARTELLA_FOTOGRAMMI AUDIO.wav USCITA.mp4 [--lingua it|en] [--solo N,N,... CARTELLA_PNG]"""
 import subprocess, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter
+from parlato import sottotitoli
 
 W, H, HV, FPS = 1920, 1080, 804, 24
 DURATE = [5.5, 6.0, 7.5, 6.5, 7.5, 8.5]
 INIZI = np.cumsum([0] + DURATE)
 ALONE = [.28, .34, .75, .95, .16, .7]     # intensità dell'alone luminoso per scena
-SOTTOTITOLI = [
-    (1.5, 5.2, "Dentro il tuo vecchio computer c'è un pezzo della tua vita."),
-    (6.1, 8.55, "Le foto. I documenti. La posta."), (8.55, 10.9, "Anni di lavoro e di ricordi."),
-    (12.2, 13.95, "Scegli cosa portare con te."), (13.95, 18.5, "Lo raccogliamo in un unico pacchetto, che puoi cifrare con una password."),
-    (19.7, 21.0, "E lo porti dove vuoi tu."), (21.0, 23.25, "Windows. Mac. Linux."), (23.25, 25.2, "In ogni direzione."),
-    (26.3, 29.7, "Sul nuovo computer, ogni cosa ritrova il suo posto."), (29.7, 32.3, "Senza sovrascrivere nulla."),
-    (36.0, 41.0, "Versione beta: fai sempre un backup prima di usarla  ·  Licenza GPL v3")]
+SOTTOTITOLI = sottotitoli(sys.argv[sys.argv.index("--lingua") + 1] if "--lingua" in sys.argv else "it")
 font = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 36)
 y, x = np.mgrid[0:HV, 0:W]
 vign = (1 - .34 * np.clip((((x / W - .5) * 1.05) ** 2 + ((y / HV - .5) * .8) ** 2) * 2.6, 0, 1) ** 1.3)[..., None].astype(np.float32)
