@@ -33,7 +33,9 @@ e utenti finali. Pubblicato su wolmuti.com.
   interrompe tutto.
 - Prima di ogni operazione si mostra un'anteprima.
 - Le password non vanno mai sulla riga di comando né nei log.
-- Video: la voce narrante è sempre **CoachD** (ElevenLabs, voice_id `ZkghUkL4ZyogQtQ5KFG8`), in tutti i video e in tutte le lingue.
+- Video: la voce narrante è sempre **CoachD** (ElevenLabs, voice_id `ZkghUkL4ZyogQtQ5KFG8`), in tutti i video e in tutte le lingue. Modello
+  `eleven_v4` con indicazioni di recitazione (`[warmly]`, `[excited]`…): con `eleven_multilingual_v2` è piatta. In inglese
+  il nome si scrive «Wolmooti» nel testo da leggere.
 
 ## Comandi
 ```bash

@@ -27,5 +27,5 @@ python montaggio.py /tmp/promo/fotogrammi /tmp/promo/audio.wav promo_it.mp4
 - Per aprire e ritoccare una scena in Blender: `--blend scena3.blend` (animazione e immagini incluse).
 - Versione inglese: schermate con `UMT_LINGUA=en`, poi `texture.py … en`, `film.py --lingua en`, `audio.py en`,
   `montaggio.py … --lingua en`. Cambiano le scene 1 e 2, la 5 dal fotogramma 82 e la 6 dal 45: gli altri si copiano.
-- Musica ed effetti sono originali, sintetizzati da `audio.py`. La voce è **CoachD** (ElevenLabs, `eleven_multilingual_v2`):
+- Musica ed effetti sono originali, sintetizzati da `audio.py`. La voce è **CoachD** (ElevenLabs, modello `eleven_v4` con le indicazioni di recitazione):
   tracce in `voce/it.mp3` e `voce/en.mp3`, testi e tempi di ogni frase in `parlato.py`.
