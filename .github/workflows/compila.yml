@@ -9,6 +9,8 @@ on:
   push:
     branches: [main]
     paths: ["sorgente/**", ".github/workflows/compila.yml"]
+  pull_request:  # compila e prova tutto, senza pubblicare
+    paths: ["sorgente/**", ".github/workflows/compila.yml"]
   schedule:
     - cron: "17 5 * * 1"
 permissions:
@@ -66,14 +68,12 @@ jobs:
       - name: Python universale e componenti universali (macOS)
         if: runner.os == 'macOS'
         run: |
-          curl -sSL -o /tmp/py.pkg https://www.python.org/ftp/python/3.12.8/python-3.12.8-macos11.pkg
+          curl -sSL -o /tmp/py.pkg https://www.python.org/ftp/python/3.12.10/python-3.12.10-macos11.pkg
           sudo installer -pkg /tmp/py.pkg -target / > /dev/null
           PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
           $PY -m venv ../venv
           ../venv/bin/pip install -q -r requirements-dev.txt pyinstaller
-          ../venv/bin/pip install -q --target ../vend --only-binary=:all: --python-version 3.12 --implementation cp \
-            --platform macosx_14_0_universal2 --platform macosx_11_0_universal2 --platform macosx_10_9_universal2 \
-            -r requirements.txt
+          PYTHON=../venv/bin/python build/macos-universale.sh ../vend
           echo "$PWD/../venv/bin" >> "$GITHUB_PATH"
           echo "PYTHONPATH=$PWD/../vend" >> "$GITHUB_ENV"
           echo "UMT_ARCH=universal2" >> "$GITHUB_ENV"
@@ -85,9 +85,14 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           B=dist/WolmutiMigrationTool.app/Contents/MacOS/WolmutiMigrationTool
-          lipo -archs "$B" | tee /dev/stderr | grep -q "x86_64 arm64"
-          "$B" scansiona | head -5
-          arch -x86_64 "$B" scansiona | head -3
+          lipo "$B" -verify_arch x86_64 arm64
+          # la cifratura si prova in tutte e due: la parte Intel di cryptography è compilata da noi
+          export PW="prova-$RANDOM$RANDOM"
+          for A in arm64 x86_64; do
+            echo "== $A"
+            arch -$A "$B" scansiona
+            arch -$A "$B" esporta "$RUNNER_TEMP/pacchetto-$A" --moduli cartelle --password-env PW
+          done
       - name: Prova dell'eseguibile (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -125,6 +130,7 @@ jobs:
           retention-days: 3
 
   pubblica:
+    if: github.ref == 'refs/heads/main'
     needs: compila
     runs-on: ubuntu-24.04
     steps:

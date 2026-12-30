@@ -57,6 +57,9 @@ pyinstaller build/umt.spec     # eseguibile (si compila su ogni sistema)
 Il codice vive ora in `wolmuti/universal-migration-tool-releases` (cartella `sorgente/`, repository
 pubblico): `.github/workflows/compila.yml` lì esegue test e controlli di sicurezza, compila Windows x64/ARM64,
 macOS universale e Linux x64/ARM64 e mette i file in `v<versione>/` con licenza e SHA256 (`tools/file_versione.py`).
+Una pull request compila e prova tutto senza pubblicare; si pubblica solo da `main`.
+macOS: cryptography dalla 49 non esce più per Intel, quindi `build/macos-universale.sh` compila quella parte dal
+codice ufficiale. Se cambia l'OpenSSL dei file ufficiali (note di versione di cryptography), aggiornarlo anche lì.
 
 ## Stato (dicembre 2026) e da fare
 - Versione 0.6.0-beta.1 (nome Wolmuti Migration Tool, 5 lingue, nuova grafica). Prima: 0.5.0-beta.2. Test verdi su Windows/macOS/Linux; `prove.yml` (macchine vere): migrazioni
