@@ -1,5 +1,5 @@
 @echo off
-rem Avvia Universal Migration Tool senza compilarlo. Serve Python 3.10 o piu' recente.
+rem Avvia Wolmuti Migration Tool senza compilarlo. Serve Python 3.10 o piu' recente.
 chcp 65001 >nul
 cd /d "%~dp0"
 call :trova_python || exit /b 1

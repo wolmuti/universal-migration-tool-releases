@@ -60,3 +60,13 @@ def test_registro_non_preselezionato(qtbot=None):
 def test_versione_semantica():
     import re
     assert re.fullmatch(r"\d+\.\d+\.\d+(-beta\.\d+)?", __version__)
+
+
+def test_collegamenti_con_il_nome_nuovo():
+    """Pagine del sito e repository con il nome nuovo; il codice interno dell'app resta quello vecchio."""
+    c = json.loads((RADICE / "umt" / "dati" / "wolmuti.json").read_text(encoding="utf-8"))
+    assert c["app"] == "universal-migration-tool"
+    for lingua in ("it", "en", "fr", "pt", "es"):
+        assert f"/{lingua}/wolmuti-migration-tool" in c[f"pagina_{lingua}"]
+    for f in (RADICE / "umt" / "dati" / "legale").glob("*.txt"):
+        assert "universal-migration-tool" not in f.read_text(encoding="utf-8"), f

@@ -10,7 +10,7 @@ Wolmuti Migration Tool porta i dati di una persona dal vecchio computer al nuovo
 cambia il sistema operativo: tutte le combinazioni Windows ⇄ Mac ⇄ Linux.
 Lo usano sia il tecnico sia l'utente finale.
 
-**Download:** https://wolmuti.com/it/universal-migration-tool/ · © 2026 Fly System di Toto Alex – wolmuti (versioni pubbliche in *wolmuti/universal-migration-tool-releases*)
+**Download:** https://wolmuti.com/it/wolmuti-migration-tool/ · © 2026 Fly System di Toto Alex – wolmuti (versioni pubbliche in *wolmuti/wolmuti-migration-tool-releases*)
 
 ## Novità 0.6.0-beta.1
 
