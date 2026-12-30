@@ -14,7 +14,7 @@ BLU, SCURO, CHIARO, GIALLO = (36, 87, 230), (20, 27, 43), (244, 246, 251), (246,
 
 SCENE = {
  "it": [
-  ("titolo", "Universal Migration Tool", "Dal vecchio al nuovo computer · Windows, Mac e Linux · gratis", 4.5),
+  ("titolo", "Wolmuti Migration Tool", "Dal vecchio al nuovo computer · Windows, Mac e Linux · gratis", 4.5),
   ("02_benvenuto", "Due passaggi", "Sul computer vecchio raccogli i dati, sul nuovo li importi", 6),
   ("03_scelta", "Scegli cosa portare", "File, browser, posta, sfondo, programmi e impostazioni.\nSu Windows anche l'intero profilo utente, AppData compresa", 7.5),
   ("04_destinazione", "Un pacchetto cifrato", "Su un disco esterno o in rete, protetto con password AES-256", 6),
@@ -27,7 +27,7 @@ SCENE = {
   ("fine", "Scaricalo gratis su wolmuti.com", "Versione BETA: fai sempre un backup prima di usarlo.\nEseguibili non ancora firmati: la firma arriverà con la versione definitiva", 7),
  ],
  "en": [
-  ("titolo", "Universal Migration Tool", "From the old to the new computer · Windows, Mac and Linux · free", 4.5),
+  ("titolo", "Wolmuti Migration Tool", "From the old to the new computer · Windows, Mac and Linux · free", 4.5),
   ("02_benvenuto", "Two steps", "Collect the data on the old computer, import it on the new one", 6),
   ("03_scelta", "Choose what to bring", "Files, browsers, email, wallpaper, programs and settings.\nOn Windows even the whole user profile, AppData included", 7.5),
   ("04_destinazione", "An encrypted package", "On an external drive or network share, protected with AES-256", 6),
@@ -69,7 +69,7 @@ def scena(tipo, titolo, sotto, cartella: Path, lingua):
         y = testo_centrato(d, y + 30, sotto, f("Regular", 40), (190, 200, 225))
         if tipo == "fine":
             testo_centrato(d, y + 50, "wolmuti.com  ·  support@wolmuti.com", f("SemiBold", 40), GIALLO)
-        testo_centrato(d, H - 90, "by wolmuti · GPL v3", f("Medium", 28), (130, 145, 180))
+        testo_centrato(d, H - 90, "wolmuti.com · GPL v3", f("Medium", 28), (130, 145, 180))
         return im.convert("RGB")
     sh = Image.open(cartella / lingua / f"{tipo}.png").convert("RGB")
     hh = 800
@@ -93,7 +93,7 @@ def scena(tipo, titolo, sotto, cartella: Path, lingua):
         for riga in _a_capo(d, par, f("Regular", 36), larg):
             d.text((tx, y), riga, font=f("Regular", 36), fill=(196, 205, 228)); y += 50
         y += 14
-    d.text((tx, H - 120), "Universal Migration Tool BETA", font=f("Medium", 26), fill=(130, 145, 180))
+    d.text((tx, H - 120), "Wolmuti Migration Tool BETA", font=f("Medium", 26), fill=(130, 145, 180))
     return im.convert("RGB")
 
 
