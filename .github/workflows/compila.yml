@@ -104,6 +104,9 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
+          $v = (Get-Item dist\WolmutiMigrationTool.exe).VersionInfo
+          $v | Format-List ProductName, FileDescription, CompanyName, ProductVersion
+          if ($v.ProductName -ne "Wolmuti Migration Tool") { throw "Nome del prodotto sbagliato: $($v.ProductName)" }
           $p = Start-Process dist\WolmutiMigrationTool.exe -PassThru
           Start-Sleep 20
           if ($p.HasExited) { throw "Il programma si è chiuso da solo (codice $($p.ExitCode))" }
