@@ -1,8 +1,15 @@
 """Genera le schermate per manuali e sito (senza schermo, con dati di prova).
-Uso: UMT_LINGUA=it|en python tools/schermate.py CARTELLA_USCITA"""
+Uso: UMT_LINGUA=it|en|fr|pt|es python tools/schermate.py CARTELLA_USCITA"""
 import json, os, shutil, sys, tempfile
 from pathlib import Path
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+# schermo virtuale grande: con quello predefinito (800x800) le finestre di avviso escono tagliate
+SCHERMO = Path(tempfile.mkdtemp()) / "schermo.json"
+SCHERMO.write_text(json.dumps({"screens": [{"name": "demo", "x": 0, "y": 0, "width": 3840, "height": 2160,
+                                            "logicalDpi": 96, "logicalBaseDpi": 96, "dpr": 1}]}))
+os.environ.setdefault("QT_QPA_PLATFORM", f"offscreen:configfile={SCHERMO}")
+# impostazioni e registro di prova: non si leggono né si toccano quelli di chi lancia lo script
+CONFIG = Path(tempfile.mkdtemp())
+os.environ["XDG_CONFIG_HOME"] = os.environ["APPDATA"] = str(CONFIG)
 R = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(R), str(R / "tests")]
 from PySide6.QtWidgets import QApplication, QMessageBox, QInputDialog, QDialog
@@ -17,12 +24,17 @@ out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 mod_app.inventario = lambda p: T.APP_FINTE[p.os] + ["Adobe Acrobat Reader DC", "Spotify", "AnyDesk", "Microsoft Teams"]
 mod_app.winget_export = lambda p: []
 imp.leggi_sessioni_putty = lambda p: [{"nome": "Server", "host": "10.0.0.5", "utente": "admin"}] if p.os == "windows" else []
-base = Path(tempfile.mkdtemp())
+# nelle immagini si vedono questi percorsi: nome leggibile se è libero, altrimenti casuale
+base = Path(tempfile.gettempdir()) / "wolmuti-demo"
+try:
+    base.mkdir()
+except FileExistsError:
+    base = Path(tempfile.mkdtemp())
 win = prepara_win(base); win.utente = "mario"
 (base / "Users").mkdir(); shutil.move(str(win.home), str(base / "Users" / "mario")); win.home = base / "Users" / "mario"; win._cache.clear()
 lin = T.crea_home_linux(base); lin.utente = "anna"; lin.nome_computer = "portatile-anna"
 T.scrivi(lin.home / "Scrivania" / "Preventivo.docx", "diverso")
-usb = base / "usb"; usb.mkdir()
+usb = base / "DISCO-USB"; usb.mkdir()
 app = QApplication(sys.argv); app.setStyle("Fusion")
 from umt import gui_tema
 gui_tema.carica_caratteri(); app.setFont(gui_tema.font_app())
@@ -45,7 +57,7 @@ class PSF:
         return "ok"
 
 d = gui_beta.DialogoCondizioni(); d.ck_accetto.setChecked(True); d.ck_clausole.setChecked(True); d.show(); app.processEvents(); foto(d, "01_condizioni"); d.close()
-w = gui.Finestra(win, ps_dominio=PSF(), dominio=True); w.tema = TEMA; w._colora_icone(); w.resize(1100, 740); w.show(); app.processEvents(); foto(w, "02_benvenuto")
+w = gui.Finestra(win, ps_dominio=PSF(), dominio=True); w.tema = TEMA; w._colora_icone(); w.resize(1140, 740); w.show(); app.processEvents(); foto(w, "02_benvenuto")
 w.avvia_scansione(); attendi(w)
 a = w.albero_exp
 for i in range(a.topLevelItemCount()):
@@ -68,7 +80,7 @@ QTimer.singleShot(300, cattura)
 w.avvia_esportazione(); attendi(w); foto(w, "07_fine_export")
 B._copia_file = vero
 from umt import registro
-registro.operazione("raccolta", "ok", "0 avvisi"); registro.operazione("importazione", "avvisi", "212 riuscite · 2 avvisi · 0 errori")
+registro.operazione("raccolta", "ok", i18n.traduci("0 avvisi")); registro.operazione("importazione", "avvisi", i18n.traduci("212 riuscite · 2 avvisi · 0 errori"))
 w.vai_sezione("assistenza"); w.modulo_feedback.messaggio.setPlainText("…"); app.processEvents(); foto(w, "08_feedback")
 w.vai_sezione("guida"); app.processEvents(); foto(w, "15_guida")
 w.vai_sezione("impostazioni"); app.processEvents(); foto(w, "16_impostazioni")
@@ -77,10 +89,10 @@ w.dominio.apri(); app.processEvents(); foto(w, "09_dominio")
 gui_dominio.DialogoCredenziali.exec = lambda self: (self.utente.setText("administrator"), self.password.setText("x" * 10), QDialog.Accepted)[2]
 w.dominio._mostra_piano(); app.processEvents(); foto(w, "10_dominio_anteprima")
 QInputDialog.getText = staticmethod(lambda *a, **k: ("Password-2026", True))
-w2 = gui.Finestra(lin, dominio=False); w2.tema = TEMA; w2._colora_icone(); w2.resize(1100, 740); w2.show()
+w2 = gui.Finestra(lin, dominio=False); w2.tema = TEMA; w2._colora_icone(); w2.resize(1140, 740); w2.show()
 w2.vai(w2.p_pkg); w2.carica_pacchetti(usb); app.processEvents(); foto(w2, "11_pacchetto")
 w2._apri_pkg(); app.processEvents(); foto(w2, "12_scelta_import")
 w2._anteprima_importazione(); app.processEvents(); foto(w2, "13_anteprima_import")
 w2.avvia_importazione(); attendi(w2); foto(w2, "14_fine_import")
 print("Schermate in", out)
-shutil.rmtree(base, ignore_errors=True)
+shutil.rmtree(base, ignore_errors=True); shutil.rmtree(CONFIG, ignore_errors=True); shutil.rmtree(SCHERMO.parent, ignore_errors=True)

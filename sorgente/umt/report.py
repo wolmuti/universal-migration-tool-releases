@@ -22,7 +22,7 @@ def marchio() -> dict:
 
 
 CSS = """
-:root{--ink:#1d2433;--muted:#5d6778;--line:#e3e7ee;--ok:#1f8a4c;--warn:#b26a00;--err:#c0392b;--acc:#2f5bea}
+:root{--ink:#0B1F3A;--muted:#4F5B70;--line:#DCE3EC;--ok:#1F7A4D;--warn:#8A3A00;--err:#A32A15;--acc:#1C74BD}
 *{box-sizing:border-box}body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
 max-width:880px;margin:32px auto;padding:0 20px}
 h1{font-size:26px;margin:0}h2{font-size:18px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -47,10 +47,10 @@ def genera_html(profilo, pkg, ctx) -> str:
     oggi = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
     parti = [f"<!DOCTYPE html><html lang='{i18n.LINGUA}'><head><meta charset='utf-8'>"
              f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-             f"<title>Report migrazione</title><style>{CSS}</style></head><body>",
+             f"<title>{_('Report di migrazione')}</title><style>{CSS}</style></head><body>",
              _("<div class='brand'><div><h1>Report di migrazione</h1>"),
-             _(f"<div class='sub'>Da <b>{e(o.get('computer') or 'vecchio PC')}</b> "
-             f"({e(o.get('nome_os', ''))}) a <b>{e(profilo.nome_computer or 'nuovo PC')}</b> "
+             _(f"<div class='sub'>Da <b>{e(o.get('computer') or _('vecchio PC'))}</b> "
+             f"({e(o.get('nome_os', ''))}) a <b>{e(profilo.nome_computer or _('nuovo PC'))}</b> "
              f"({e(NOMI_OS[profilo.os])}) · {oggi}</div></div>")]
     if m.get("nome"):
         parti.append(f"<div class='sub' style='text-align:right'><b>{e(m['nome'])}</b><br>"
@@ -88,11 +88,11 @@ def genera_html(profilo, pkg, ctx) -> str:
 
     problemi = [x for x in ctx.esiti if x.livello in ("avviso", "errore")]
     if problemi:
-        parti.append("<h2>Da verificare</h2>")
+        parti.append(_("<h2>Da verificare</h2>"))
         parti += [blocco(x) for x in problemi]
     fatti = [x for x in ctx.esiti if x.livello == "ok"]
     if fatti:
-        parti.append("<h2>Trasferito</h2>")
+        parti.append(_("<h2>Trasferito</h2>"))
         parti += [blocco(x) for x in fatti]
     if ctx.programmi_origine:
         parti.append(_("<h2>Tutti i programmi del vecchio PC</h2><details><summary>Mostra elenco "

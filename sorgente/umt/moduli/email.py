@@ -84,7 +84,7 @@ class ModuloEmail(Modulo):
                 righe.append(_(f"{el.nome} → nuovo profilo predefinito di Thunderbird in "
                              f"{mozilla.radice_destinazione('thunderbird', profilo)}"))
             else:
-                righe.append(f"{el.nome} → {profilo.cartella('documenti') / 'Posta Outlook dal vecchio PC'}")
+                righe.append(f"{el.nome} → {profilo.cartella('documenti') / _('Posta Outlook dal vecchio PC')}")
         return righe
 
     def importa(self, profilo, sezione, scelti, pacchetto, ctx, opzioni) -> None:

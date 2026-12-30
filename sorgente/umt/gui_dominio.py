@@ -177,7 +177,7 @@ class PagineDominio:
             if chiave == "btn_av":
                 w = self.btn_avanzate = self._b(_("▸ Opzioni avanzate"))
                 w.setCheckable(True); w.setFlat(True)
-                w.setStyleSheet("QPushButton{border:none;background:transparent;color:#2f5bea;text-align:left;padding:4px 0}")
+                w.setStyleSheet("QPushButton{border:none;background:transparent;color:palette(link);text-align:left;padding:4px 0}")
                 w.toggled.connect(lambda on: (self.btn_avanzate.setText(("▾" if on else "▸") + _(" Opzioni avanzate")),
                                               self._aggiorna_campi()))
             self.form.addRow(etich, w)

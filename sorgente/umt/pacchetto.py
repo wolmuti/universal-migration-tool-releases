@@ -143,7 +143,7 @@ class Pacchetto:
         try:
             p.manifest = json.loads(f.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
-            raise ErrorePacchetto(f"manifest.json danneggiato: {e}") from e
+            raise ErrorePacchetto(_(f"Il pacchetto è danneggiato (manifest.json): {e}")) from e
         p.cifrato = bool(p.manifest.get("cifrato"))
         if p.manifest.get("formato", 0) > FORMATO_PACCHETTO:
             raise ErrorePacchetto(_("Pacchetto creato con una versione più recente di Wolmuti Migration Tool: "
