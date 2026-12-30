@@ -83,5 +83,5 @@ t = np.clip(.5 + .32 * np.sin(xx / w * 3.2 + yy / h * 2.2) + .2 * np.sin(yy / h 
 Image.fromarray((np.array((26, 52, 150)) * (1 - t) + np.array((92, 158, 250)) * t).astype(np.uint8)).save(out / "nuovo.png")
 app = Image.open(sch / "14_fine_import.png").convert("RGB")
 fin = Image.new("RGB", (app.width, app.height + 64), (226, 231, 241)); fin.paste(app, (0, 64))
-d = ImageDraw.Draw(fin); d.text((fin.width / 2, 14), "Universal Migration Tool", font=f("SemiBold", 30), fill=(50, 58, 78), anchor="ma")
+d = ImageDraw.Draw(fin); d.text((fin.width / 2, 14), "Wolmuti Migration Tool", font=f("SemiBold", 30), fill=(50, 58, 78), anchor="ma")
 fin.save(out / "app.png")

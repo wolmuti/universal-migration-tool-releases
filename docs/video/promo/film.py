@@ -276,7 +276,7 @@ def pacchetto(padre, forza_led):
         for dy in (-1, 1): scatola((.16, .16, h * .98), (dx * (w / 2 - .06), dy * (d / 2 - .06), h / 2), acc, g, .04)
     cop = vuoto((0, d / 2, h), g); scatola((w + .06, d + .06, .16), (0, -d / 2, .09), corpo, cop, .04)
     tubo([(x * (w / 2 - .2), -d / 2 + y * (d / 2 - .2), .175) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], .014, led, cop, True)
-    testo("UMT", .5, (0, -d / 2, .176), led, "Bold", cop, .004).rotation_euler = (0, 0, 0)
+    testo("WMT", .5, (0, -d / 2, .176), led, "Bold", cop, .004).rotation_euler = (0, 0, 0)
     # lucchetto
     l = vuoto((0, -d / 2 - .1, h * .5), g); scatola((.56, .2, .46), (0, 0, 0), mat("ottone2", (.95, .55, .12), .2, 1), l, .06, 5)
     cilindro(.06, .03, (0, -.1, .04), corpo, l, "y"); scatola((.045, .03, .14), (0, -.1, -.05), corpo, l, .01)
@@ -456,10 +456,10 @@ def scena6():
     anima(b, lambda t: ((0, 1.4, 2.72 + .07 * math.sin(t * 1.3) + 3 * (1 - esce(tra(t, -.3, 1.3)))), (.16, .0, -.55 + .16 * t + 3.2 * (1 - esce(tra(t, -.3, 2.)))), (.92,) * 3))
     bi = mat("titolo", (.92, .94, 1), .22, .25, vernice=.5, luce=(.7, .82, 1), forza=.35); valore(emissione(bi), "default_value", lambda t: .3 + 2.5 * math.exp(-((t - 1.35) / .35) ** 2))
     # il titolo arriva lettera per lettera
-    frase = "Universal Migration Tool"; dim = 1.02; prova = testo(frase, dim, (0, 0, 0), bi, "Bold"); bpy.context.view_layer.update(); larg = prova.dimensions.x
+    frase = "Wolmuti Migration Tool"; dim = 1.02; prova = testo(frase, dim, (0, 0, 0), bi, "Bold"); bpy.context.view_layer.update(); larg = prova.dimensions.x
     pos = []
-    for i in range(len(frase) + 1):
-        prova.data.body = frase[:i] + "|"; bpy.context.view_layer.update(); pos.append(prova.dimensions.x)
+    def largo(t): prova.data.body = t + "|"; bpy.context.view_layer.update(); return prova.dimensions.x
+    for i in range(len(frase)): pos.append(largo(frase[:i + 1]) - largo(frase[i]))   # crenatura compresa (W-o)
     bpy.data.objects.remove(prova); x0 = -larg / 2
     for i, c in enumerate(frase):
         if c == " ": continue
