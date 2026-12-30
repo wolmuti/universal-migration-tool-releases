@@ -137,7 +137,7 @@ class Pacchetto:
             cartella = cartella.parent
         f = cartella / MANIFEST
         if not f.is_file():
-            raise ErrorePacchetto(_("In questa cartella non c'è un pacchetto Universal Migration Tool "
+            raise ErrorePacchetto(_("In questa cartella non c'è un pacchetto Wolmuti Migration Tool "
                                   "(manca manifest.json)."))
         p = cls(cartella)
         try:
@@ -146,7 +146,7 @@ class Pacchetto:
             raise ErrorePacchetto(f"manifest.json danneggiato: {e}") from e
         p.cifrato = bool(p.manifest.get("cifrato"))
         if p.manifest.get("formato", 0) > FORMATO_PACCHETTO:
-            raise ErrorePacchetto(_("Pacchetto creato con una versione più recente di Universal Migration Tool: "
+            raise ErrorePacchetto(_("Pacchetto creato con una versione più recente di Wolmuti Migration Tool: "
                                   "aggiorna il programma."))
         return p
 

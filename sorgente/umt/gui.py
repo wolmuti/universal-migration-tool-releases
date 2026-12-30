@@ -1,19 +1,20 @@
 """Procedura guidata (PySide6 / Qt): stesso aspetto su Windows, macOS e Linux."""
 from __future__ import annotations
-from .i18n import _
+from .i18n import _, N_
 
 import sys
 import time
 import traceback
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal, QUrl
-from PySide6.QtGui import QDesktopServices, QFont, QActionGroup, QAction
+from PySide6.QtCore import Qt, QThread, Signal, QUrl, QSize
+from PySide6.QtGui import QDesktopServices, QFont, QActionGroup, QAction, QPixmap, QIcon, QPainter, QPen, QColor
 from PySide6.QtWidgets import (
     QApplication, QWidget, QMainWindow, QStackedWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTreeWidget, QTreeWidgetItem, QProgressBar, QFileDialog, QLineEdit,
     QMessageBox, QRadioButton, QButtonGroup, QHeaderView, QListWidget, QListWidgetItem,
-    QFrame, QSizePolicy, QCheckBox, QInputDialog, QDialog)
+    QFrame, QSizePolicy, QCheckBox, QInputDialog, QDialog, QComboBox, QScrollArea, QGridLayout,
+    QTableWidget, QTableWidgetItem, QAbstractItemView)
 
 from . import __version__, NOME_APP, motore
 from .sistema import Profilo, NOMI_OS, formato_byte
@@ -25,45 +26,11 @@ import threading
 from .moduli.base import Contesto, Annullato, ErroreSpazio, RIPROVA, IGNORA, IGNORA_TUTTI, ANNULLA
 from .moduli import app as mod_app
 
-STILE = """
-QMainWindow, QWidget#pagina { background: #f6f7fb; }
-QLabel#titolo { font-size: 24px; font-weight: 600; color: #1d2433; }
-QLabel#sottotitolo { font-size: 14px; color: #5d6778; }
-QLabel#nota { font-size: 12px; color: #5d6778; }
-QPushButton { padding: 8px 18px; border-radius: 8px; border: 1px solid #cfd5e1; background: white; font-size: 14px; }
-QPushButton:hover { border-color: #2f5bea; }
-QPushButton:disabled { color: #a0a7b4; }
-QPushButton#primario { background: #2f5bea; color: white; border: none; font-weight: 600; }
-QPushButton#primario:hover { background: #2549c4; }
-QPushButton#primario:disabled { background: #a9b9ef; }
-QPushButton#grande { text-align: left; padding: 18px 22px; font-size: 16px; background: white;
-                     border: 1px solid #dde2ec; border-radius: 12px; }
-QPushButton#grande:hover { border: 2px solid #2f5bea; }
-QTreeWidget, QListWidget { background: white; border: 1px solid #dde2ec; border-radius: 10px; font-size: 13px; padding: 4px; }
-QTreeWidget::item { padding: 5px 2px; }
-QProgressBar { border: none; background: #e3e7ee; border-radius: 6px; height: 12px; text-align: center; }
-QProgressBar::chunk { background: #2f5bea; border-radius: 6px; }
-QLineEdit { padding: 7px; border: 1px solid #cfd5e1; border-radius: 8px; background: white; font-size: 13px; }
-QFrame#riquadro { background: white; border: 1px solid #dde2ec; border-radius: 12px; }
-"""
-
-# Caselle di spunta disegnate da noi: con un foglio di stile alcuni stili di Windows
-# non disegnano più il segno di spunta nelle liste. Così sono uguali ovunque.
-STILE_CASELLE = """
-QTreeView::indicator, QListView::indicator, QCheckBox::indicator { width: 18px; height: 18px; }
-QTreeView::indicator:unchecked, QListView::indicator:unchecked, QCheckBox::indicator:unchecked { image: url("{d}/vuota.png"); }
-QTreeView::indicator:checked, QListView::indicator:checked, QCheckBox::indicator:checked { image: url("{d}/spunta.png"); }
-QTreeView::indicator:indeterminate, QListView::indicator:indeterminate, QCheckBox::indicator:indeterminate { image: url("{d}/parziale.png"); }
-QCheckBox::indicator:disabled:unchecked { image: url("{d}/vuota_disattiva.png"); }
-QRadioButton::indicator { width: 18px; height: 18px; }
-QRadioButton::indicator:checked { image: url("{d}/radio_on.png"); }
-QRadioButton::indicator:unchecked { image: url("{d}/radio_off.png"); }
-"""
+from . import gui_tema
 
 
-def foglio_di_stile() -> str:
-    d = (Path(__file__).resolve().parent / "dati" / "icone").as_posix()
-    return STILE + STILE_CASELLE.replace("{d}", d)
+def foglio_di_stile(tema: str = "chiaro") -> str:
+    return gui_tema.foglio_di_stile(tema)
 
 
 # ---------------------------------------------------------------------------
@@ -119,14 +86,22 @@ def etichetta(testo, nome=None, a_capo=True):
 
 
 class Pagina(QWidget):
-    def __init__(self, titolo, sottotitolo=""):
+    def __init__(self, titolo, sottotitolo="", beta=False):
         super().__init__()
         self.setObjectName("pagina")
         self.lay = QVBoxLayout(self)
-        self.lay.setContentsMargins(36, 28, 36, 24)
+        self.lay.setContentsMargins(28, 24, 28, 20)
         self.lay.setSpacing(12)
         self.titolo = etichetta(titolo, "titolo")
-        self.lay.addWidget(self.titolo)
+        self.riga_titolo = QHBoxLayout()
+        if beta:
+            self.titolo.setWordWrap(False)
+            etichetta_beta = QLabel("BETA"); etichetta_beta.setObjectName("beta")
+            self.riga_titolo.addWidget(self.titolo); self.riga_titolo.addWidget(etichetta_beta)
+            self.riga_titolo.addStretch()
+        else:
+            self.riga_titolo.addWidget(self.titolo, 1)
+        self.lay.addLayout(self.riga_titolo)
         self.sotto = etichetta(sottotitolo, "sottotitolo")
         self.lay.addWidget(self.sotto)
         self.pulsanti = QHBoxLayout()
@@ -227,10 +202,12 @@ class Finestra(QMainWindow):
         self.ctx: Contesto | None = None
         self.lavoro: Lavoro | None = None
         self.pkg: Pacchetto | None = None
-        self.setWindowTitle(f"{NOME_APP} BETA · by wolmuti")
-        self.resize(900, 660)
+        self.setWindowTitle(f"{NOME_APP} BETA")
+        self.setWindowIcon(QIcon(gui_tema.logo("chiaro")))
+        self.resize(1100, 740)
+        self.tema = "chiaro"
+        self._sezione_attuale = "inizio"
         self.stack = QStackedWidget()
-        self.setCentralWidget(self.stack)
         self.p_benvenuto = self._benvenuto()
         self.p_scelta_exp = self._scelta_esportazione()
         self.p_dest = self._destinazione()
@@ -240,15 +217,156 @@ class Finestra(QMainWindow):
         self.p_scelta_imp = self._scelta_importazione()
         self.p_fine_imp = self._fine_importazione()
         self.p_anteprima = self._anteprima()
+        self.p_registro = self._pagina_registro()
+        self.p_guida = self._pagina_guida()
+        self.p_impostazioni = self._pagina_impostazioni()
+        self.p_assistenza = self._pagina_assistenza()
         for p in [self.p_benvenuto, self.p_scelta_exp, self.p_dest, self.p_avanz, self.p_fine_exp,
-                  self.p_pkg, self.p_scelta_imp, self.p_fine_imp, self.p_anteprima]:
+                  self.p_pkg, self.p_scelta_imp, self.p_fine_imp, self.p_anteprima, self.p_registro,
+                  self.p_guida, self.p_impostazioni, self.p_assistenza]:
             self.stack.addWidget(p)
-        self._menu_lingua()
-        self._menu_aiuto()
+        # a quale voce del menu appartiene ogni pagina (avanzamento e anteprima: quella di prima)
+        self._sezione_di = {self.p_benvenuto: "inizio", self.p_scelta_exp: "raccogli", self.p_dest: "raccogli",
+                            self.p_fine_exp: "raccogli", self.p_pkg: "importa", self.p_scelta_imp: "importa",
+                            self.p_fine_imp: "importa", self.p_registro: "registro", self.p_guida: "guida",
+                            self.p_impostazioni: "impostazioni", self.p_assistenza: "assistenza"}
         self.dominio = None
         if self._con_dominio:
             from .gui_dominio import PagineDominio
+            prima = self.stack.count()
             self.dominio = PagineDominio(self, self._ps_dominio)
+            for i in range(prima, self.stack.count()):
+                self._sezione_di[self.stack.widget(i)] = "dominio"
+        centro = QWidget(); centro.setObjectName("app")
+        h = QHBoxLayout(centro); h.setContentsMargins(0, 0, 0, 0); h.setSpacing(0)
+        h.addWidget(self._barra_laterale())
+        destra = QVBoxLayout(); destra.setContentsMargins(0, 0, 0, 0); destra.setSpacing(0)
+        destra.addWidget(self.stack, 1)
+        destra.addWidget(self._piede())
+        h.addLayout(destra, 1)
+        self.setCentralWidget(centro)
+        self.stack.currentChanged.connect(self._evidenzia)
+        self._evidenzia()
+
+    # ---- cornice comune dei programmi Wolmuti: menu a sinistra e piede ----------------
+    VOCI = [("inizio", N_("Inizio"), "M3 11 12 4l9 7v9h-6v-6H9v6H3z"),
+            ("raccogli", N_("Raccogli i dati"), "M12 3v12m-5-5 5 5 5-5M4 20h16"),
+            ("importa", N_("Importa"), "M12 21V9m-5 5 5-5 5 5M4 4h16"),
+            ("disco", N_("Dal disco del vecchio PC"), "M4 6h16v12H4zM8 14h.01M12 14h4"),
+            ("dominio", N_("Account e dominio"), "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"),
+            None,
+            ("registro", N_("Registro"), "M4 6h16M4 12h16M4 18h10"),
+            ("guida", N_("Guida e video"), "M3 5h18v14H3zM10 9l5 3-5 3z"),
+            ("impostazioni", N_("Impostazioni"), "M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4"),
+            ("assistenza", N_("Assistenza"), "M4 5h16v11H10l-5 4v-4H4z")]
+
+    @staticmethod
+    def _icona(percorso: str, colore: str) -> QIcon:
+        """Disegna le icone del menu dal tracciato SVG (solo linee M/L/h/v/z, come la finestra di esempio)."""
+        from PySide6.QtSvg import QSvgRenderer
+        from PySide6.QtCore import QByteArray
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{colore}" '
+               f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{percorso}"/></svg>')
+        pm = QPixmap(40, 40); pm.fill(Qt.transparent)
+        QSvgRenderer(QByteArray(svg.encode())).render(QPainter(pm))
+        return QIcon(pm)
+
+    def _barra_laterale(self):
+        from . import wolmuti
+        barra = QFrame(); barra.setObjectName("barra"); barra.setFixedWidth(250)
+        v = QVBoxLayout(barra); v.setContentsMargins(12, 16, 12, 12); v.setSpacing(3)
+        testa = QHBoxLayout()
+        self.lbl_logo = QLabel(); self.lbl_logo.setFixedSize(36, 36); self.lbl_logo.setScaledContents(True)
+        testa.addWidget(self.lbl_logo)
+        nome = QLabel(NOME_APP); nome.setObjectName("nomeapp"); nome.setWordWrap(True)
+        testa.addWidget(nome, 1)
+        v.addLayout(testa); v.addSpacing(14)
+        self.voci: dict[str, QPushButton] = {}
+        for voce in self.VOCI:
+            if voce is None:
+                sep = QFrame(); sep.setObjectName("separatore"); v.addSpacing(6); v.addWidget(sep); v.addSpacing(6)
+                continue
+            chiave, testo, icona = voce
+            if chiave == "dominio" and not self._con_dominio:
+                continue
+            b = QPushButton(_(testo)); b.setObjectName("voce"); b.setCheckable(True)
+            b.setCursor(Qt.PointingHandCursor); b.setIconSize(QSize(20, 20))
+            b.setProperty("tracciato", icona)
+            b.clicked.connect(lambda _c=False, k=chiave: self.vai_sezione(k))
+            self.voci[chiave] = b
+            if chiave == "assistenza":
+                v.addStretch()
+            v.addWidget(b)
+        self._colora_icone()
+        return barra
+
+    def _colora_icone(self):
+        c = gui_tema.COLORI[getattr(self, "tema", "chiaro")]
+        for k, b in getattr(self, "voci", {}).items():
+            b.setIcon(self._icona(b.property("tracciato"), c["testo"] if b.isChecked() else c["tenue"]))
+        if hasattr(self, "lbl_logo"):
+            self.lbl_logo.setPixmap(QPixmap(gui_tema.logo(getattr(self, "tema", "chiaro"))))
+
+    def _piede(self):
+        from . import i18n
+        piede = QFrame(); piede.setObjectName("piede")
+        h = QHBoxLayout(piede); h.setContentsMargins(18, 6, 18, 6)
+        self.lbl_versione = QLabel(_(f"Versione {__version__} BETA"))
+        h.addWidget(self.lbl_versione, 1)
+        h.addWidget(QLabel(_("Lingua:")))
+        self.cb_lingua_piede = self._combo_lingua()
+        h.addWidget(self.cb_lingua_piede)
+        return piede
+
+    def _combo_lingua(self) -> QComboBox:
+        from . import i18n
+        cb = QComboBox()
+        cb.addItem(_("Come il computer"), "auto")
+        for codice, nome in i18n.LINGUE.items():
+            cb.addItem(nome, codice)
+        cb.setCurrentIndex(max(0, cb.findData(i18n.scelta_utente())))
+        cb.activated.connect(lambda _i, c=cb: self._cambia_lingua(c.currentData()))
+        return cb
+
+    def vai_sezione(self, chiave: str):
+        occupato = self.lavoro is not None and self.lavoro.isRunning()
+        if occupato and chiave in ("inizio", "raccogli", "importa", "disco", "dominio"):
+            QMessageBox.information(self, NOME_APP, _("C'è un'operazione in corso: aspetta che finisca o annullala."))
+            self._evidenzia()
+            return
+        if chiave == "inizio":
+            self.vai(self.p_benvenuto)
+        elif chiave == "raccogli":
+            self.sorgente = self.profilo
+            self.avvia_scansione()
+        elif chiave == "importa":
+            self.vai(self.p_pkg)
+        elif chiave == "disco":
+            self._scegli_disco()
+        elif chiave == "dominio" and self.dominio:
+            self.dominio.apri()
+        elif chiave == "registro":
+            self._aggiorna_registro()
+            self.vai(self.p_registro)
+        else:
+            self.vai({"guida": self.p_guida, "impostazioni": self.p_impostazioni,
+                      "assistenza": self.p_assistenza}[chiave])
+        self._evidenzia()
+
+    def _evidenzia(self, *_a):
+        sez = self._sezione_di.get(self.stack.currentWidget())
+        if sez:
+            self._sezione_attuale = sez
+        sez = getattr(self, "_sezione_attuale", "inizio")
+        for k, b in getattr(self, "voci", {}).items():
+            b.setChecked(k == sez)
+        self._colora_icone()
+
+    def imposta_tema(self, scelta: str):
+        from . import wolmuti
+        wolmuti.salva("tema", scelta)
+        self.tema = gui_tema.applica(QApplication.instance(), scelta)
+        self._colora_icone()
 
     # ---- statistiche anonime ------------------------------------------------------
     # ---- beta: condizioni, statistiche, segnalazioni, aggiornamenti ------------------
@@ -262,7 +380,7 @@ class Finestra(QMainWindow):
                 QApplication.quit()
                 return
             wolmuti.accetta_condizioni(d.ck_uso.isChecked())
-            self.az_uso.setChecked(wolmuti.statistiche_uso_attive())
+            self.ck_imp_uso.setChecked(wolmuti.statistiche_uso_attive())
         wolmuti.all_avvio()
         self._controlla_versione(silenzioso=True)
 
@@ -275,6 +393,9 @@ class Finestra(QMainWindow):
 
     def _mostra_versione(self, r, silenzioso):
         from . import wolmuti
+        stato = _(f"è disponibile la {r['versione']}") if r else _("aggiornato")
+        self.lbl_versione.setText(_(f"Versione {__version__} BETA") + " · " + stato)
+        self.lbl_agg.setText(_(f"Versione {__version__} BETA") + " · " + stato)
         if r:
             if QMessageBox.question(self, NOME_APP, _(f"È disponibile la versione {r['versione']}. "
                                                       "Vuoi aprire la pagina di download su wolmuti.com?")) == QMessageBox.Yes:
@@ -282,61 +403,189 @@ class Finestra(QMainWindow):
         elif not silenzioso:
             QMessageBox.information(self, NOME_APP, _("Stai usando l'ultima versione."))
 
-    def apri_feedback(self):
-        from .gui_beta import DialogoFeedback
-        DialogoFeedback(self).exec()
+    # ---- pagine fisse: Registro, Guida e video, Impostazioni, Assistenza ----------------
+    def _riquadro(self, titolo: str | None = None):
+        r = QFrame(); r.setObjectName("riquadro")
+        v = QVBoxLayout(r); v.setContentsMargins(20, 16, 20, 18); v.setSpacing(10)
+        if titolo:
+            v.addWidget(etichetta(titolo, "h2"))
+        return r, v
 
-    def _menu_aiuto(self):
+    def _scorrevole(self, p: "Pagina"):
+        """Contenuto della pagina dentro un'area che scorre (testi lunghi e zoom al 200%)."""
+        corpo = QWidget(); corpo.setObjectName("pagina")
+        lay = QVBoxLayout(corpo); lay.setContentsMargins(0, 0, 0, 0); lay.setSpacing(16)
+        area = QScrollArea(); area.setWidgetResizable(True); area.setWidget(corpo)
+        area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        area.setFrameShape(QFrame.NoFrame)
+        p.lay.addWidget(area, 1)
+        return lay
+
+    def _pagina_registro(self):
+        p = Pagina(_("Registro"), _("Le operazioni fatte su questo computer. I nomi dei tuoi file non vengono salvati qui."))
+        riga = QHBoxLayout()
+        self.cb_filtro = QComboBox()
+        for codice, nome in (("", _("Tutte le operazioni")), ("ok", _("Solo riuscite")),
+                             ("avvisi", _("Solo con avvisi")), ("errore", _("Solo non riuscite"))):
+            self.cb_filtro.addItem(nome, codice)
+        self.cb_filtro.currentIndexChanged.connect(self._aggiorna_registro)
+        riga.addStretch(); riga.addWidget(self.cb_filtro)
+        p.lay.addLayout(riga)
+        self.tab_reg = QTableWidget(0, 4)
+        self.tab_reg.setHorizontalHeaderLabels([_("Quando"), _("Operazione"), _("Esito"), _("Riepilogo")])
+        self.tab_reg.horizontalHeader().setSectionResizeMode(3, QHeaderView.Stretch)
+        self.tab_reg.verticalHeader().hide()
+        self.tab_reg.setShowGrid(False)
+        self.tab_reg.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.tab_reg.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.tab_reg.cellDoubleClicked.connect(self._apri_report_registro)
+        p.lay.addWidget(self.tab_reg, 1)
+        self.lbl_reg_vuoto = etichetta(_("Ancora nessuna operazione."), "nota")
+        p.lay.addWidget(self.lbl_reg_vuoto)
+        tecnico = pulsante(_("Apri il registro tecnico"))
+        tecnico.clicked.connect(lambda: QDesktopServices.openUrl(
+            QUrl.fromLocalFile(str(__import__("umt.registro", fromlist=["x"]).file_registro()))))
+        p.pulsanti.addWidget(tecnico); p.pulsanti.addStretch()
+        p.chiudi()
+        return p
+
+    ESITI = {"ok": N_("✓ Riuscita"), "avvisi": N_("! Con avvisi"), "errore": N_("× Non riuscita")}
+    TIPI_OP = {"raccolta": N_("Raccolta dei dati"), "importazione": N_("Importazione"),
+               "installazione": N_("Installazione programmi"), "account": N_("Account e dominio")}
+
+    def _aggiorna_registro(self, *_a):
+        from . import registro
+        filtro = self.cb_filtro.currentData()
+        voci = [v for v in registro.storico() if not filtro or v.get("esito") == filtro]
+        self._voci_reg = voci
+        self.tab_reg.setRowCount(len(voci))
+        c = gui_tema.COLORI[getattr(self, "tema", "chiaro")]
+        for i, v in enumerate(voci):
+            esito = v.get("esito", "ok")
+            celle = [v.get("quando", "").replace("T", " "), _(self.TIPI_OP.get(v.get("tipo"), v.get("tipo", ""))),
+                     _(self.ESITI.get(esito, esito)), v.get("riepilogo", "")]
+            for j, t in enumerate(celle):
+                it = QTableWidgetItem(t)
+                if j == 2:
+                    it.setForeground(QColor(c[{"ok": "ok", "avvisi": "av"}.get(esito, "er")]))
+                self.tab_reg.setItem(i, j, it)
+        self.tab_reg.resizeColumnsToContents()
+        self.lbl_reg_vuoto.setVisible(not voci)
+
+    def _apri_report_registro(self, riga, _col):
+        r = (self._voci_reg[riga] or {}).get("report") if riga < len(self._voci_reg) else ""
+        if r and Path(r).exists():
+            QDesktopServices.openUrl(QUrl.fromLocalFile(r))
+
+    def _pagina_guida(self):
         from . import wolmuti
-        menu = self.menuBar().addMenu("?")
-        a = QAction(_("Assistenza e feedback…"), self)
-        a.triggered.connect(self.apri_feedback)
-        menu.addAction(a)
-        a = QAction(_("Verifica aggiornamenti"), self)
-        a.triggered.connect(lambda: self._controlla_versione(False))
-        menu.addAction(a)
-        menu.addSeparator()
-        self.az_inst = QAction(_("Statistiche anonime di installazione"), self, checkable=True)
-        self.az_inst.setChecked(wolmuti.statistiche_installazione_attive())
-        self.az_inst.toggled.connect(wolmuti.imposta_statistiche_installazione)
-        menu.addAction(self.az_inst)
-        self.az_uso = QAction(_("Statistiche d'uso giornaliere (facoltative)"), self, checkable=True)
-        self.az_uso.setChecked(wolmuti.statistiche_uso_attive())
-        self.az_uso.toggled.connect(wolmuti.imposta_statistiche_uso)
-        menu.addAction(self.az_uso)
-        menu.addSeparator()
-        a = QAction(_("Condizioni d'uso della beta"), self)
-        a.triggered.connect(lambda: __import__("umt.gui_beta", fromlist=["x"]).DialogoCondizioni(self, sola_lettura=True).exec())
-        menu.addAction(a)
-        if wolmuti.config().get("privacy"):
-            a = QAction(_("Informativa sulla privacy"), self)
-            a.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.config()["privacy"])))
-            menu.addAction(a)
-        a = QAction(_("Pagina del programma su wolmuti.com"), self)
-        a.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.pagina())))
-        menu.addAction(a)
-        menu.addSeparator()
-        info = QAction(_(f"Informazioni su {NOME_APP}"), self)
-        info.triggered.connect(lambda: QMessageBox.about(
-            self, NOME_APP, f"<b>{NOME_APP} BETA</b> · by wolmuti<br>" + _(f"Versione {__version__}") + "<br><br>"
-            + _("Software libero e gratuito (GPL v3) per la migrazione tra Windows, macOS e Linux.") + "<br>"
-            + _("Versione beta: eseguibili non ancora firmati digitalmente; la firma arriverà con la "
-                "versione definitiva.") + "<br><br>support@wolmuti.com · wolmuti.com"))
-        menu.addAction(info)
+        p = Pagina(_("Guida e video"))
+        lay = self._scorrevole(p)
+        due = QHBoxLayout(); due.setSpacing(18)
+        sx = QVBoxLayout(); sx.setSpacing(12)
+        video = QPushButton("▶  " + _("Come iniziare") + "\n" + _("Si apre su YouTube solo quando lo premi"))
+        video.setObjectName("video"); video.setCursor(Qt.PointingHandCursor)
+        video.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.video())))
+        sx.addWidget(video)
+        az = QHBoxLayout()
+        man = pulsante(_("Apri il manuale"), True)
+        man.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.manuale())))
+        tutti_v = pulsante(_("Tutti i video"))
+        tutti_v.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.config().get("canale", "https://www.youtube.com/@wolmuti"))))
+        pag = pulsante(_("Pagina del programma"))
+        pag.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.pagina())))
+        az.addWidget(man); az.addWidget(tutti_v); az.addWidget(pag); az.addStretch()
+        sx.addLayout(az); sx.addStretch()
+        due.addLayout(sx, 3)
+        r, rv = self._riquadro(_("Domande rapide"))
+        for d, risp in ((_("Serve Internet?"), _("No. Il pacchetto passa su un disco esterno o in una cartella di rete.")),
+                        (_("I miei file restano dove sono?"), _("Sì. Sul vecchio computer non si cancella nulla e sul nuovo "
+                                                               "nessun file viene sovrascritto.")),
+                        (_("Ho perso la password del pacchetto."), _("Non si può recuperare: rifai la raccolta sul vecchio "
+                                                                     "computer.")),
+                        (_("Il vecchio PC non si accende."), _("Collega il suo disco al nuovo computer e usa «Dal disco del "
+                                                              "vecchio PC»."))):
+            rv.addWidget(etichetta(f"<b>{d}</b>"))
+            rv.addWidget(etichetta(risp, "nota"))
+        due.addWidget(r, 2)
+        lay.addLayout(due)
+        lay.addStretch()
+        return p
 
-    # ---- lingua ----------------------------------------------------------------
-    def _menu_lingua(self):
-        from . import i18n
-        menu = self.menuBar().addMenu("Lingua / Language")
-        gruppo = QActionGroup(self)
-        scelta = i18n.scelta_utente()
-        voci = [("auto", _("Automatica (lingua del sistema)"))] + list(i18n.LINGUE.items())
-        for codice, nome in voci:
-            a = QAction(nome, self, checkable=True)
-            a.setChecked(codice == scelta)
-            a.triggered.connect(lambda _c=False, c=codice: self._cambia_lingua(c))
-            gruppo.addAction(a)
-            menu.addAction(a)
+    def _pagina_impostazioni(self):
+        from . import wolmuti
+        p = Pagina(_("Impostazioni"))
+        lay = self._scorrevole(p)
+        r, rv = self._riquadro(_("Aspetto e lingua"))
+        g = QGridLayout(); g.setHorizontalSpacing(14)
+        self.cb_tema = QComboBox()
+        for codice, nome in (("chiaro", _("Chiaro")), ("scuro", _("Scuro")), ("auto", _("Come il computer"))):
+            self.cb_tema.addItem(nome, codice)
+        self.cb_tema.setCurrentIndex(max(0, self.cb_tema.findData(wolmuti.imp("tema", "chiaro"))))
+        self.cb_tema.activated.connect(lambda _i: self.imposta_tema(self.cb_tema.currentData()))
+        g.addWidget(etichetta(_("Tema")), 0, 0); g.addWidget(etichetta(_("Lingua")), 0, 1)
+        g.addWidget(self.cb_tema, 1, 0); g.addWidget(self._combo_lingua(), 1, 1)
+        rv.addLayout(g)
+        lay.addWidget(r)
+        r, rv = self._riquadro(_("Aggiornamenti"))
+        riga = QHBoxLayout()
+        self.lbl_agg = etichetta(_(f"Versione {__version__} BETA"))
+        cerca = pulsante(_("Cerca aggiornamenti"))
+        cerca.clicked.connect(lambda: self._controlla_versione(False))
+        riga.addWidget(self.lbl_agg, 1); riga.addWidget(cerca)
+        rv.addLayout(riga)
+        lay.addWidget(r)
+        r, rv = self._riquadro(_("Privacy"))
+        self.ck_imp_inst = QCheckBox(_("Invia un messaggio anonimo quando installo o aggiorno"))
+        self.ck_imp_inst.setChecked(wolmuti.statistiche_installazione_attive())
+        self.ck_imp_inst.toggled.connect(wolmuti.imposta_statistiche_installazione)
+        self.ck_imp_uso = QCheckBox(_("Statistiche d'uso giornaliere (facoltative)"))
+        self.ck_imp_uso.setChecked(wolmuti.statistiche_uso_attive())
+        self.ck_imp_uso.toggled.connect(wolmuti.imposta_statistiche_uso)
+        rv.addWidget(self.ck_imp_inst); rv.addWidget(self.ck_imp_uso)
+        rv.addWidget(etichetta(_("Contengono solo versione, sistema, lingua e paese impostato. I tuoi file non vengono "
+                                 "mai inviati a wolmuti e l'indirizzo IP non si registra."), "nota"))
+        az = QHBoxLayout()
+        inf = pulsante(_("Informativa sulla privacy"))
+        inf.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(wolmuti.privacy())))
+        cond = pulsante(_("Condizioni d'uso della beta"))
+        cond.clicked.connect(lambda: __import__("umt.gui_beta", fromlist=["x"]).DialogoCondizioni(self, sola_lettura=True).exec())
+        az.addWidget(inf); az.addWidget(cond); az.addStretch()
+        rv.addLayout(az)
+        lay.addWidget(r)
+        lay.addStretch()
+        return p
+
+    def _pagina_assistenza(self):
+        from .gui_beta import ModuloFeedback, DialogoLicenze
+        p = Pagina(_("Assistenza"))
+        lay = self._scorrevole(p)
+        due = QHBoxLayout(); due.setSpacing(18)
+        r, rv = self._riquadro()
+        self.modulo_feedback = ModuloFeedback(r)
+        rv.addWidget(self.modulo_feedback)
+        due.addWidget(r, 3)
+        dx = QVBoxLayout(); dx.setSpacing(16)
+        r, rv = self._riquadro(_("Contatti"))
+        rv.addWidget(etichetta("support@wolmuti.com"))
+        rv.addWidget(etichetta(_("Rispondiamo appena possibile."), "nota"))
+        dx.addWidget(r)
+        r, rv = self._riquadro(_("Informazioni"))
+        rv.addWidget(etichetta(f"{NOME_APP} {__version__}"))
+        rv.addWidget(etichetta("© 2026 Fly System di Toto Alex – wolmuti. " + _("Versione di prova gratuita, senza "
+                               "garanzie. Software libero con licenza GPL v3."), "nota"))
+        rv.addWidget(etichetta(_("Gli eseguibili di questa beta non sono ancora firmati digitalmente: la firma per "
+                                 "Windows e la notarizzazione per macOS arriveranno con la versione definitiva."), "nota"))
+        lic = pulsante(_("Licenza e componenti"))
+        lic.clicked.connect(lambda: DialogoLicenze(self).exec())
+        rv.addWidget(lic)
+        dx.addWidget(r); dx.addStretch()
+        due.addLayout(dx, 2)
+        lay.addLayout(due)
+        return p
+
+    def apri_feedback(self):
+        self.vai_sezione("assistenza")
 
     def _cambia_lingua(self, codice: str):
         from . import i18n
@@ -364,41 +613,36 @@ class Finestra(QMainWindow):
     # ---- 0. benvenuto -------------------------------------------------------
     def _benvenuto(self):
         nome_os = NOMI_OS[self.profilo.os]
-        p = Pagina(_(f"Benvenuto in {NOME_APP}") + "  ·  BETA",
-                   _(f"Trasferisci file, preferiti, posta e impostazioni tra Windows, Mac e Linux. "
-                   f"Questo computer: <b>{nome_os}</b> · utente <b>{self.profilo.utente}</b>"))
+        p = Pagina(_("Inizio"),
+                   _(f"Porta file, preferiti, posta, programmi e impostazioni dal vecchio al nuovo computer, anche tra "
+                     f"Windows, Mac e Linux. Questo computer: <b>{nome_os}</b> · utente <b>{self.profilo.utente}</b>"),
+                   beta=True)
         p.sotto.setTextFormat(Qt.RichText)
-        p.lay.addSpacing(16)
-        b1 = pulsante(_(f"①  Questo è il computer VECCHIO\n      Raccogli i dati su un disco esterno o in rete"),
+        p.lay.addSpacing(8)
+        b1 = pulsante(_("①  Questo è il computer VECCHIO\n      Raccogli i dati su un disco esterno o in rete"),
                       nome="grande")
-        b2 = pulsante(_(f"②  Questo è il computer NUOVO\n      Importa i dati raccolti dal vecchio computer"),
+        b2 = pulsante(_("②  Questo è il computer NUOVO\n      Importa i dati raccolti dal vecchio computer"),
                       nome="grande")
-        b1.clicked.connect(lambda: (setattr(self, "sorgente", self.profilo), self.avvia_scansione()))
-        b2.clicked.connect(lambda: self.vai(self.p_pkg))
+        b1.clicked.connect(lambda: self.vai_sezione("raccogli"))
+        b2.clicked.connect(lambda: self.vai_sezione("importa"))
         b4 = pulsante(_("③  Il vecchio PC non si avvia più\n      Leggi i dati dal suo disco collegato a questo computer"),
                       nome="grande")
-        b4.clicked.connect(self._scegli_disco)
-        p.lay.addWidget(b1)
-        p.lay.addWidget(b2)
-        p.lay.addWidget(b4)
+        b4.clicked.connect(lambda: self.vai_sezione("disco"))
+        for b in (b1, b2, b4):
+            p.lay.addWidget(b)
         if self._con_dominio:
             b3 = pulsante(_("④  Account e dominio di questo PC\n      Join ad Active Directory / Entra ID e "
                           "trasferimento del profilo utente"), nome="grande")
-            b3.clicked.connect(lambda: self.dominio.apri())
+            b3.clicked.connect(lambda: self.vai_sezione("dominio"))
             p.lay.addWidget(b3)
         p.lay.addStretch()
-        p.lay.addWidget(etichetta(_("Come funziona: 1) avvia Universal Migration Tool sul vecchio computer e crea il "
+        p.lay.addWidget(etichetta(_("Come funziona: 1) avvia Wolmuti Migration Tool sul vecchio computer e crea il "
                                   "pacchetto su un disco esterno; 2) collega il disco al nuovo computer "
-                                  "e avvia Universal Migration Tool anche lì. I dati originali non vengono mai "
+                                  "e avvia Wolmuti Migration Tool anche lì. I dati originali non vengono mai "
                                   "modificati."), "nota"))
-        piede = QHBoxLayout()
-        piede.addWidget(etichetta(_(f"Versione {__version__} BETA · eseguibile non ancora firmato digitalmente: "
-                                    "Windows e macOS possono mostrare un avviso. La firma arriverà con la "
-                                    "versione definitiva."), "nota"), 1)
-        fb = pulsante(_("Assistenza e feedback"))
-        fb.clicked.connect(self.apri_feedback)
-        piede.addWidget(fb)
-        p.lay.addLayout(piede)
+        p.lay.addWidget(etichetta(_("! Versione BETA: fai sempre un backup prima di usarla. Gli eseguibili non sono ancora "
+                                    "firmati digitalmente: Windows e macOS possono mostrare un avviso. La firma arriverà "
+                                    "con la versione definitiva."), "avviso"))
         return p
 
     # ---- 1. scelta esportazione --------------------------------------------
@@ -579,6 +823,10 @@ class Finestra(QMainWindow):
             self.lista_fine_exp.addItem(f"⚠ {e.modulo}: {e.testo}")
         self.lista_fine_exp.setVisible(bool(problemi))
         self._cartella_pkg = pkg.cartella
+        from . import registro
+        n_err = sum(1 for e in self.ctx.esiti if e.livello == "errore")
+        registro.operazione("raccolta", "errore" if n_err else ("avvisi" if problemi else "ok"),
+                            _(f"{len(problemi)} avvisi") + (_(" · dal disco di un altro PC") if self.sorgente.offline else ""))
         self.btn_importa_ora.setVisible(self.sorgente.offline)
         self.vai(self.p_fine_exp)
 
@@ -751,6 +999,9 @@ class Finestra(QMainWindow):
             self.btn_annulla.setEnabled(False)
 
     def _errore(self, msg):
+        from . import registro
+        if msg != "__annullato__":
+            registro.operazione("raccolta" if self._sezione_attuale == "raccogli" else "importazione", "errore", _(msg)[:120])
         if msg == "__annullato__":
             QMessageBox.information(self, NOME_APP, _("Operazione annullata."))
         else:
@@ -806,7 +1057,7 @@ class Finestra(QMainWindow):
         if self.lista_pkg.count():
             self.lista_pkg.setCurrentRow(0)
         else:
-            self.lbl_pkg.setText(_("Nessun pacchetto Universal Migration Tool trovato qui."))
+            self.lbl_pkg.setText(_("Nessun pacchetto Wolmuti Migration Tool trovato qui."))
             self.btn_avanti_pkg.setEnabled(False)
 
     def _pkg_selezionato(self, it, _prec=None):
@@ -926,6 +1177,9 @@ class Finestra(QMainWindow):
             _(f"{c['ok']} operazioni riuscite · {c['avviso']} avvisi · {c['errore']} errori · "
             f"{c['azione']} cose da fare.\nIl report completo è sulla Scrivania: «{report_path.name}»."))
         self.btn_associa.setVisible(bool(self.ctx.profili_da_associare and self.dominio))
+        from . import registro
+        registro.operazione("importazione", "errore" if c["errore"] else ("avvisi" if c["avviso"] else "ok"),
+                            _(f"{c['ok']} riuscite · {c['avviso']} avvisi · {c['errore']} errori"), str(report_path))
         self.lista_prog.clear()
         ok, info = mod_app.gestore_disponibile(self.profilo.os)
         da_fare = [p for p in self.ctx.programmi if not p["installato"]]
@@ -977,6 +1231,9 @@ class Finestra(QMainWindow):
                     it.setCheckState(Qt.Unchecked)
             self.btn_installa.setEnabled(True)
             self.lbl_gestore.setText(_("Installazione terminata. Passa il mouse su ✗ per vedere l'errore."))
+            from . import registro
+            ko = sum(1 for _i, ok, _l in esiti if not ok)
+            registro.operazione("installazione", "errore" if ko else "ok", _(f"{len(esiti) - ko} installati · {ko} non riusciti"))
         self.lavoro = Lavoro(fn)
         self.lavoro.progresso.connect(lambda f, t, m: self.lbl_gestore.setText(m))
         self.lavoro.finito.connect(fatto)
@@ -1002,10 +1259,14 @@ def avvia(profilo: Profilo | None = None, dominio: bool = False) -> int:
     registro.info(f"Avvio {NOME_APP} {__version__}")
     app = QApplication.instance() or QApplication(sys.argv)
     app.setApplicationName(NOME_APP)
-    f = app.font(); f.setPointSize(max(f.pointSize(), 10)); app.setFont(f)
     app.setStyle("Fusion")             # aspetto identico su Windows, macOS e Linux
-    app.setStyleSheet(foglio_di_stile())
+    gui_tema.carica_caratteri()
+    app.setFont(gui_tema.font_app())
+    from . import wolmuti
+    tema = gui_tema.applica(app, wolmuti.imp("tema", "chiaro"))
     w = Finestra(profilo)
+    w.tema = tema
+    w._colora_icone()
     w.show()
     from PySide6.QtCore import QTimer
     QTimer.singleShot(300, w.controlli_avvio)

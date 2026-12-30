@@ -23,7 +23,11 @@ win = prepara_win(base); win.utente = "mario"
 lin = T.crea_home_linux(base); lin.utente = "anna"; lin.nome_computer = "portatile-anna"
 T.scrivi(lin.home / "Scrivania" / "Preventivo.docx", "diverso")
 usb = base / "usb"; usb.mkdir()
-app = QApplication(sys.argv); app.setStyle("Fusion"); app.setStyleSheet(gui.foglio_di_stile())
+app = QApplication(sys.argv); app.setStyle("Fusion")
+from umt import gui_tema
+gui_tema.carica_caratteri(); app.setFont(gui_tema.font_app())
+TEMA = os.environ.get("UMT_TEMA", "chiaro")
+gui_tema.applica(app, TEMA)
 def attendi(w):
     while w.lavoro and w.lavoro.isRunning(): app.processEvents()
     for _ in range(20): app.processEvents()
@@ -41,7 +45,7 @@ class PSF:
         return "ok"
 
 d = gui_beta.DialogoCondizioni(); d.ck_accetto.setChecked(True); d.ck_clausole.setChecked(True); d.show(); app.processEvents(); foto(d, "01_condizioni"); d.close()
-w = gui.Finestra(win, ps_dominio=PSF(), dominio=True); w.resize(940, 720); w.show(); app.processEvents(); foto(w, "02_benvenuto")
+w = gui.Finestra(win, ps_dominio=PSF(), dominio=True); w.tema = TEMA; w._colora_icone(); w.resize(1100, 740); w.show(); app.processEvents(); foto(w, "02_benvenuto")
 w.avvia_scansione(); attendi(w)
 a = w.albero_exp
 for i in range(a.topLevelItemCount()):
@@ -63,12 +67,17 @@ def cattura():
 QTimer.singleShot(300, cattura)
 w.avvia_esportazione(); attendi(w); foto(w, "07_fine_export")
 B._copia_file = vero
-f = gui_beta.DialogoFeedback(); f.messaggio.setPlainText("…"); f.show(); app.processEvents(); foto(f, "08_feedback"); f.close()
+from umt import registro
+registro.operazione("raccolta", "ok", "0 avvisi"); registro.operazione("importazione", "avvisi", "212 riuscite · 2 avvisi · 0 errori")
+w.vai_sezione("assistenza"); w.modulo_feedback.messaggio.setPlainText("…"); app.processEvents(); foto(w, "08_feedback")
+w.vai_sezione("guida"); app.processEvents(); foto(w, "15_guida")
+w.vai_sezione("impostazioni"); app.processEvents(); foto(w, "16_impostazioni")
+w.vai_sezione("registro"); app.processEvents(); foto(w, "17_registro")
 w.dominio.apri(); app.processEvents(); foto(w, "09_dominio")
 gui_dominio.DialogoCredenziali.exec = lambda self: (self.utente.setText("administrator"), self.password.setText("x" * 10), QDialog.Accepted)[2]
 w.dominio._mostra_piano(); app.processEvents(); foto(w, "10_dominio_anteprima")
 QInputDialog.getText = staticmethod(lambda *a, **k: ("Password-2026", True))
-w2 = gui.Finestra(lin, dominio=False); w2.resize(940, 720); w2.show()
+w2 = gui.Finestra(lin, dominio=False); w2.tema = TEMA; w2._colora_icone(); w2.resize(1100, 740); w2.show()
 w2.vai(w2.p_pkg); w2.carica_pacchetti(usb); app.processEvents(); foto(w2, "11_pacchetto")
 w2._apri_pkg(); app.processEvents(); foto(w2, "12_scelta_import")
 w2._anteprima_importazione(); app.processEvents(); foto(w2, "13_anteprima_import")

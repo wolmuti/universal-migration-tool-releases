@@ -13,13 +13,13 @@ from . import report
 
 MARGINE = 1.03   # 3% di spazio in più per sicurezza
 
-LEGGIMI = _("""PACCHETTO DI MIGRAZIONE – UNIVERSAL MIGRATION TOOL
+LEGGIMI = _("""PACCHETTO DI MIGRAZIONE – WOLMUTI MIGRATION TOOL
 =================================================
 
 Creato su: {computer} ({os}) il {data}
 
 1. Collega questo disco al NUOVO computer.
-2. Avvia Universal Migration Tool e scegli «Questo è il computer nuovo».
+2. Avvia Wolmuti Migration Tool e scegli «Questo è il computer nuovo».
 3. Seleziona questa cartella.
 
 ATTENZIONE: il pacchetto contiene documenti personali e, se hai incluso
@@ -29,7 +29,7 @@ cancellalo quando la migrazione è terminata e verificata.
 
 
 LEGGIMI_CIFRATO = _("""
-Il pacchetto è CIFRATO (AES-256): all'importazione Universal Migration Tool chiederà la password.
+Il pacchetto è CIFRATO (AES-256): all'importazione Wolmuti Migration Tool chiederà la password.
 Senza la password i dati non sono recuperabili.
 """)
 

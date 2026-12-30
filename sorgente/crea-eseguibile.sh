@@ -1,5 +1,5 @@
 #!/bin/sh
-# Mac: crea dist/UniversalMigrationTool.app  ·  Linux: crea dist/Universal Migration Tool (file unico)
+# Mac: crea dist/WolmutiMigrationTool.app  ·  Linux: crea dist/Wolmuti Migration Tool (file unico)
 cd "$(dirname "$0")" || exit 1
 PY=$(command -v python3 || command -v python) || { echo "Installa Python 3"; exit 1; }
 [ -d .venv-build ] || "$PY" -m venv .venv-build || exit 1

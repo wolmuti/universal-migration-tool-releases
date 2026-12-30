@@ -108,7 +108,7 @@ class PagineDominio:
         self.lbl_stato = self._e("", "sottotitolo")
         self.lbl_stato.setTextFormat(Qt.RichText)
         p.lay.addWidget(self.lbl_stato)
-        self.btn_admin = self._b(_("Riavvia Universal Migration Tool come amministratore"))
+        self.btn_admin = self._b(_("Riavvia Wolmuti Migration Tool come amministratore"))
         self.btn_admin.clicked.connect(self._come_admin)
         p.lay.addWidget(self.btn_admin)
 
@@ -327,7 +327,7 @@ class PagineDominio:
 
     def _mostra_piano(self):
         if not self.stato.admin:
-            QMessageBox.warning(self.f, NOME_APP, _("Riavvia Universal Migration Tool come amministratore."))
+            QMessageBox.warning(self.f, NOME_APP, _("Riavvia Wolmuti Migration Tool come amministratore."))
             return
         if self._op() in (D.ESCI, D.LOCALE) and self.cb_profilo.currentData() is not None and not self.ed_pwloc.text():
             QMessageBox.warning(self.f, NOME_APP, _("Scegli una password per il nuovo account locale."))

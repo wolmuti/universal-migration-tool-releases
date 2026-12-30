@@ -1,5 +1,5 @@
 @echo off
-rem Crea dist\UniversalMigrationTool.exe: un unico file portatile da copiare sulla chiavetta.
+rem Crea dist\WolmutiMigrationTool.exe: un unico file portatile da copiare sulla chiavetta.
 chcp 65001 >nul
 cd /d "%~dp0"
 set PY=
@@ -18,7 +18,7 @@ echo [2/3] Compilazione (alcuni minuti)...
 ".venv-build\Scripts\python.exe" -m PyInstaller --noconfirm --log-level WARN --workpath build\tmp build\umt.spec || goto errore
 echo [3/3] Fatto!
 echo.
-echo   %CD%\dist\UniversalMigrationTool.exe
+echo   %CD%\dist\WolmutiMigrationTool.exe
 echo.
 echo Copialo sulla chiavetta: funziona su qualunque PC Windows 10/11 senza installare nulla.
 explorer dist

@@ -26,7 +26,7 @@ from pathlib import Path
 
 from . import __version__, NOME_APP, i18n, registro
 
-VERSIONE_CONDIZIONI = 1
+VERSIONE_CONDIZIONI = 2          # 2: titolare Fly System di Toto Alex, foro di Padova
 CONFIG = Path(__file__).resolve().parent / "dati" / "wolmuti.json"
 
 
@@ -40,7 +40,28 @@ def config() -> dict:
 
 def pagina() -> str:
     c = config()
-    return c.get("pagina_it" if i18n.LINGUA == "it" else "pagina_en") or c.get("pagina_it", "https://wolmuti.com")
+    return c.get(f"pagina_{i18n.LINGUA}") or c.get("pagina_en") or c.get("pagina_it", "https://wolmuti.com")
+
+
+def video() -> str:
+    """Video «Come iniziare» nella lingua del programma (si apre solo con un clic)."""
+    c = config()
+    return c.get(f"video_{i18n.LINGUA}") or c.get("video_en") or "https://www.youtube.com/@wolmuti"
+
+
+MANUALI = {"it": "Manuale-Wolmuti-Migration-Tool-{v}-ITA.pdf", "en": "User-Guide-Wolmuti-Migration-Tool-{v}-ENG.pdf",
+           "fr": "Guide-Wolmuti-Migration-Tool-{v}-FRA.pdf", "pt": "Manual-Wolmuti-Migration-Tool-{v}-POR.pdf",
+           "es": "Manual-Wolmuti-Migration-Tool-{v}-ESP.pdf"}
+
+
+def manuale() -> str:
+    nome = MANUALI.get(i18n.LINGUA, MANUALI["en"]).format(v=__version__)
+    return "https://wolmuti.com/scarica/" + nome
+
+
+def privacy() -> str:
+    c = config()
+    return c.get(f"privacy_{i18n.LINGUA}") or c.get("privacy", "https://wolmuti.com")
 
 
 # ---------------------------------------------------------------------------
@@ -67,8 +88,12 @@ def accetta_condizioni(statistiche_uso: bool) -> None:
     registro.info("Condizioni beta accettate")
 
 
+FILE_CONDIZIONI = {"it": "CONDIZIONI-IT.txt", "en": "CONDITIONS-EN.txt", "fr": "CONDITIONS-FR.txt",
+                   "pt": "CONDICOES-PT.txt", "es": "CONDICIONES-ES.txt"}
+
+
 def testo_condizioni(lingua: str | None = None) -> str:
-    nome = "CONDIZIONI-IT.txt" if (lingua or i18n.LINGUA) == "it" else "CONDITIONS-EN.txt"
+    nome = FILE_CONDIZIONI.get(lingua or i18n.LINGUA, FILE_CONDIZIONI["en"])
     try:
         return (Path(__file__).resolve().parent / "dati" / "legale" / nome).read_text(encoding="utf-8")
     except OSError:

@@ -1,11 +1,11 @@
-UNIVERSAL MIGRATION TOOL (BETA) by wolmuti
+WOLMUTI MIGRATION TOOL (BETA)
 BETA TERMS OF USE AND DISCLAIMER OF LIABILITY
-Terms version: 1 - December 2026
+Terms version: 2 - 30 December 2026
 
-By installing, launching or using Universal Migration Tool (the "Software") you accept these terms. If you do not accept them, do not use the Software.
+By installing, launching or using Wolmuti Migration Tool (the "Software") you accept these terms. If you do not accept them, do not use the Software.
 
 1. OWNER
-The Software is developed and distributed by wolmuti ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.
+The Software is developed and distributed under the wolmuti name by Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italy, VAT IT04244390284 ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.
 
 2. LICENSE
 The Software is free. Its source code is released under the GNU General Public License version 3 (GPL v3), included in the LICENSE file: you may use, study, modify and redistribute it under the terms of the GPL. These terms govern the use of the beta version distributed by wolmuti and do not restrict the rights granted to you by the GPL. The wolmuti name and logo are not licensed.
@@ -30,13 +30,13 @@ During this beta the executables for Windows, macOS and Linux are NOT yet digita
 
 9. DATA, STATISTICS AND REPORTS
 a) The data you migrate stays on your computers and on the storage you choose: wolmuti does not receive it.
-b) Every time the Software is installed or updated, on first launch it sends wolmuti an anonymous message used only for internal statistics: program name and version, previous version, operating system, processor architecture, language and the country set in the computer's regional settings. The IP address is not recorded and the message contains no identifier. You can turn it off from the "?" menu.
+b) Every time the Software is installed or updated, on first launch it sends wolmuti an anonymous message used only for internal statistics: program name and version, previous version, operating system, processor architecture, language and the country set in the computer's regional settings. The IP address is not recorded and the message contains no identifier. You can turn it off in Settings › Privacy.
 c) Daily usage statistics (with a random installation code) are sent only if you turn them on; you can turn them off at any time: the code is deleted and you can also ask for its deletion from the server.
 d) The Software checks wolmuti.com for a new version, without sending personal data.
 e) If you send a report ("Support & feedback"), wolmuti receives the text you write, the name and email you provide (optional), version and operating system and, only if you choose so, the program's error log. We use this data only to reply and improve the Software. Information or deletion requests: support@wolmuti.com.
 
 10. THIRD-PARTY COMPONENTS
-The Software includes open source components (including Python, Qt/PySide6, cryptography, regipy) distributed under their own licenses, which remain in force for those components.
+The Software includes open source components (including Python, Qt/PySide6, cryptography, regipy, Montserrat and Inter fonts) distributed under their own licenses, which remain in force for those components. The full list is in Support › License and components and in the THIRD-PARTY.txt file.
 
 11. CHANGES, UPDATES AND END OF BETA
 wolmuti may change, suspend or discontinue the Software or the beta at any time and may update these terms: the new terms will be shown in the program and must be accepted to keep using it. The Software is free: wolmuti has no obligation to provide support, fixes or updates.
@@ -45,7 +45,11 @@ wolmuti may change, suspend or discontinue the Software or the beta at any time 
 You agree to hold wolmuti harmless from third-party claims arising from your use of the Software in breach of these terms or of the law, including migrating third-party data without authorization.
 
 13. GOVERNING LAW AND JURISDICTION
-These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of wolmuti's registered office, unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid.
+These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of Padua (Italy), unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid.
 
 14. SPECIFIC APPROVAL
 Pursuant to articles 1341 and 1342 of the Italian Civil Code, the user specifically approves the following clauses: 3 (beta version), 4 (backups), 5 (no warranty), 6 (limitation of liability), 7 (user responsibility), 8 (code signing), 11 (changes and end of beta), 12 (indemnity), 13 (governing law and jurisdiction).
+
+These terms are also available in Italian, French, Portuguese and Spanish; in case of differences the Italian text prevails.
+
+© 2026 Fly System di Toto Alex – wolmuti. The Wolmuti name and logo are not licensed.

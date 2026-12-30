@@ -50,3 +50,36 @@ def coda(max_byte: int = 60_000) -> str:
         return dati.decode("utf-8", errors="replace")
     except OSError:
         return ""
+
+
+# ---------------------------------------------------------------------------
+# Storico delle operazioni (pagina «Registro»): solo data, tipo, esito e un riepilogo,
+# mai nomi di file o contenuti.
+# ---------------------------------------------------------------------------
+def file_storico() -> Path:
+    return file_registro().with_name("storico.json")
+
+
+def operazione(tipo: str, esito: str, riepilogo: str, report: str = "") -> None:
+    """tipo: raccolta | importazione | installazione | account; esito: ok | avvisi | errore."""
+    import datetime as dt
+    import json
+    try:
+        voci = storico()
+        voci.insert(0, {"quando": dt.datetime.now().isoformat(timespec="minutes"), "tipo": tipo,
+                        "esito": esito, "riepilogo": riepilogo, "report": report})
+        f = file_storico()
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(voci[:200], ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+    info(f"Operazione {tipo}: {esito} – {riepilogo}")
+
+
+def storico() -> list[dict]:
+    import json
+    try:
+        v = json.loads(file_storico().read_text(encoding="utf-8"))
+        return v if isinstance(v, list) else []
+    except (OSError, ValueError):
+        return []

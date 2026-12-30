@@ -145,7 +145,7 @@ def leggi_sessioni_putty(profilo) -> list[dict]:
 
 
 def ssh_config_da_putty(sessioni: list[dict]) -> str:
-    righe = [_(f"\n# --- Sessioni PuTTY migrate da Universal Migration Tool ({dt.date.today()}) ---")]
+    righe = [_(f"\n# --- Sessioni PuTTY migrate da Wolmuti Migration Tool ({dt.date.today()}) ---")]
     for s in sessioni:
         if s.get("protocollo", "ssh") != "ssh":
             continue

@@ -1,0 +1,55 @@
+WOLMUTI MIGRATION TOOL (BETA)
+CONDITIONS D'UTILISATION DE LA VERSION BÊTA ET EXCLUSION DE RESPONSABILITÉ
+Version des conditions : 2 - 30 décembre 2026
+
+En installant, lançant ou utilisant Wolmuti Migration Tool (le « Logiciel ») tu acceptes ces conditions. Si tu ne les acceptes pas, n'utilise pas le Logiciel.
+
+1. TITULAIRE
+Le Logiciel est développé et distribué sous le nom wolmuti par Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italie, TVA IT04244390284 (« wolmuti », « nous »). Contact : support@wolmuti.com - site : wolmuti.com.
+
+2. LICENCE
+Le Logiciel est gratuit. Son code source est distribué sous la licence GNU General Public License version 3 (GPL v3), fournie dans le fichier LICENSE : tu peux l'utiliser, l'étudier, le modifier et le redistribuer selon les conditions de la GPL. Ces conditions régissent l'utilisation de la version bêta distribuée par wolmuti et ne limitent pas les droits que la GPL te reconnaît. Le nom et le logo wolmuti ne sont pas concédés sous licence.
+
+3. VERSION BÊTA
+Le Logiciel est une version BÊTA, c'est-à-dire d'essai et encore en développement. Il peut contenir des erreurs, fonctionner autrement que prévu, ne pas copier tous les fichiers ou paramètres, ralentir ou bloquer l'ordinateur et provoquer la perte ou l'altération de données, de profils utilisateur ou de paramètres système.
+
+4. SAUVEGARDES OBLIGATOIRES
+Avant d'utiliser le Logiciel, fais une sauvegarde complète des données de l'ancien et du nouvel ordinateur sur un support externe et vérifie qu'elle est lisible. Les fonctions qui modifient le système (jonction à un domaine Active Directory ou Microsoft Entra ID, sortie du domaine, réattribution ou copie complète d'un profil utilisateur, création de comptes, installation de programmes) agissent sur le registre de Windows, les autorisations et la configuration de l'ordinateur : utilise-les seulement si tu sais ce qu'elles font, de préférence après les avoir essayées sur une machine de test, et garde un point de restauration du système.
+
+5. AUCUNE GARANTIE
+Le Logiciel est fourni gratuitement « tel quel » et « selon disponibilité ». Dans les limites maximales permises par la loi, wolmuti ne fournit aucune garantie, expresse ou implicite, notamment de fonctionnement sans erreurs ni interruptions, d'exhaustivité de la migration, d'adéquation à un usage particulier, de compatibilité avec ton ordinateur, ton domaine ou d'autres programmes.
+
+6. LIMITATION DE RESPONSABILITÉ
+Dans les limites maximales permises par la loi, wolmuti, ses titulaires, collaborateurs et fournisseurs ne sont pas responsables des dommages, directs ou indirects, découlant de l'installation, de l'utilisation ou de l'impossibilité d'utiliser le Logiciel, notamment : perte, altération ou divulgation de données, documents, e-mails, mots de passe ou profils utilisateur ; dommages à l'ordinateur, au système d'exploitation, au domaine ou à d'autres programmes ; impossibilité d'accéder à un compte ou à un ordinateur ; interruption d'activité, manque à gagner ou atteinte à l'image. Restent réservés les cas de dol ou de faute grave et tout autre cas où la responsabilité ne peut pas être exclue ou limitée par la loi, y compris les droits impératifs des consommateurs.
+
+7. RESPONSABILITÉ DE L'UTILISATEUR
+Tu es responsable du choix de ce que tu migres, des sauvegardes, de la garde du paquet de migration (il contient des données personnelles et, si tu les as choisis, des mots de passe et des clés enregistrés), du mot de passe qui le protège et des identifiants de domaine que tu saisis. Si tu perds le mot de passe du paquet, les données ne sont pas récupérables. Si tu migres les données d'autres personnes (par exemple comme technicien pour un client), tu dois y être autorisé.
+
+8. SIGNATURE DES EXÉCUTABLES
+Pendant cette bêta, les exécutables pour Windows, macOS et Linux ne sont PAS encore signés numériquement. C'est pourquoi Windows (SmartScreen) et macOS (Gatekeeper) peuvent afficher un avertissement comme « éditeur inconnu » ou « développeur non identifié » : c'est normal pour les programmes non signés. Les exécutables seront signés numériquement (Windows) et signés et notarisés par Apple (macOS) avec la version définitive. Télécharge le Logiciel seulement sur wolmuti.com : wolmuti ne répond pas des copies obtenues ailleurs ou modifiées par des tiers.
+
+9. DONNÉES, STATISTIQUES ET SIGNALEMENTS
+a) Les données que tu migres restent sur tes ordinateurs et sur le support que tu choisis : wolmuti ne les reçoit pas.
+b) À chaque installation ou mise à jour, au premier démarrage, le Logiciel envoie à wolmuti un message anonyme utilisé seulement pour des statistiques internes : nom et version du programme, version précédente, système d'exploitation, architecture du processeur, langue et pays réglé dans les paramètres régionaux de l'ordinateur. L'adresse IP n'est pas enregistrée et le message ne contient aucun identifiant. Tu peux le désactiver dans Paramètres › Confidentialité.
+c) Les statistiques d'utilisation quotidiennes (avec un code d'installation aléatoire) ne sont envoyées que si tu les actives ; tu peux les désactiver à tout moment : le code est effacé et tu peux aussi en demander la suppression sur le serveur.
+d) Le Logiciel vérifie sur wolmuti.com s'il existe une nouvelle version, sans envoyer de données personnelles.
+e) Si tu envoies un signalement (« Assistance »), wolmuti reçoit le texte que tu écris, le nom et l'e-mail que tu indiques (facultatifs), la version et le système d'exploitation et, seulement si tu le choisis, le journal des erreurs du programme. Nous utilisons ces données seulement pour répondre et améliorer le Logiciel. Demandes d'information ou de suppression : support@wolmuti.com.
+
+10. COMPOSANTS TIERS
+Le Logiciel inclut des composants open source (notamment Python, Qt/PySide6, cryptography, regipy, polices Montserrat et Inter) distribués sous leurs propres licences, qui restent valables pour ces composants. La liste complète se trouve dans Assistance › Licence et composants et dans le fichier THIRD-PARTY.txt.
+
+11. MODIFICATIONS, MISES À JOUR ET FIN DE LA BÊTA
+wolmuti peut modifier, suspendre ou arrêter le Logiciel ou la bêta à tout moment et peut mettre à jour ces conditions : les nouvelles conditions seront affichées dans le programme et devront être acceptées pour continuer à l'utiliser. Le Logiciel est gratuit : wolmuti n'a aucune obligation de fournir assistance, corrections ou mises à jour.
+
+12. GARANTIE
+Tu t'engages à garantir wolmuti contre les réclamations de tiers découlant d'une utilisation du Logiciel contraire à ces conditions ou à la loi, y compris la migration de données de tiers sans autorisation.
+
+13. LOI APPLICABLE ET TRIBUNAL COMPÉTENT
+Ces conditions sont régies par la loi italienne. Tout litige relève du tribunal de Padoue (Italie), sauf si tu es un consommateur : dans ce cas, le tribunal de ton lieu de résidence ou de domicile est compétent. Si une clause est jugée invalide, les autres restent valables.
+
+14. APPROBATION SPÉCIFIQUE
+Conformément aux articles 1341 et 1342 du Code civil italien, l'utilisateur approuve expressément les clauses suivantes : 3 (version bêta), 4 (sauvegardes), 5 (aucune garantie), 6 (limitation de responsabilité), 7 (responsabilité de l'utilisateur), 8 (signature des exécutables), 11 (modifications et fin de la bêta), 12 (garantie), 13 (loi applicable et tribunal compétent).
+
+Ces conditions sont traduites de l'italien ; en cas de différences, le texte italien prévaut.
+
+© 2026 Fly System di Toto Alex – wolmuti. Le nom et le logo Wolmuti ne sont pas concédés sous licence.

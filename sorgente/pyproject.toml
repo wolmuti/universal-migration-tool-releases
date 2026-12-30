@@ -1,6 +1,6 @@
 [project]
 name = "universal-migration-tool"
-version = "0.5.0b2"
+version = "0.6.0b1"
 description = "Migrazione guidata dell'utente tra Windows, macOS e Linux"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-or-later" }
@@ -10,7 +10,7 @@ dependencies = ["PySide6>=6.6", "cryptography>=42", "regipy>=4.0"]
 umt = "umt.__main__:main"
 
 [tool.setuptools.package-data]
-umt = ["dati/*.json", "dati/icone/*.png", "dati/legale/*.txt"]
+umt = ["dati/*.json", "dati/icone/*.png", "dati/legale/*.txt", "dati/marchio/*.png", "dati/caratteri/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

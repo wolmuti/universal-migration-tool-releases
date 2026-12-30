@@ -1,0 +1,62 @@
+{
+ "titolo": "Wolmuti Migration Tool",
+ "sotto": "Manual de utilização · versão {v} BETA",
+ "piede": "Wolmuti Migration Tool {v} BETA · wolmuti.com · página {p}",
+ "avviso": "<b>Versão beta.</b> O programa é gratuito e fornecido «tal como está», sem garantias. Antes de o usar faz sempre uma cópia de segurança completa dos dados: a wolmuti não responde por perdas de dados, danos ou interrupções (vê as condições de utilização aceites no primeiro arranque). Os executáveis desta beta <b>ainda não têm assinatura digital</b>: a assinatura para Windows e a assinatura com notarização para macOS chegam com a versão final. O Wolmuti Migration Tool pertence a Fly System di Toto Alex – wolmuti.",
+ "sezioni": [
+  ["1. Para que serve", [
+   "p:O Wolmuti Migration Tool (antes chamado Universal Migration Tool) transfere os dados de um utilizador do computador antigo para o novo, entre Windows, macOS e Linux em todas as direções: ficheiros pessoais, favoritos e perfis dos navegadores, e-mail, fundo e tipos de letra, programas (instalados automaticamente no novo PC) e as respetivas definições.",
+   "p:No Windows pode também copiar o <b>perfil de utilizador completo</b> (a pasta C:\\Users\\nome com AppData, NTUSER.DAT e tudo o resto) e associá-lo no novo PC a uma conta local, de domínio Active Directory ou Entra ID.",
+   "p:Se o PC antigo já não arrancar, liga o disco dele ao novo computador e recolhe os dados a partir daí.",
+   "p:Os ficheiros originais nunca são alterados nem substituídos: em caso de conflito o ficheiro importado é renomeado «(migrado)» e as definições substituídas ficam como cópia .bak-umt-…",
+   "p:O programa existe em italiano, inglês, francês, português e espanhol: arranca no idioma do computador e muda-se no fundo da janela ou em Definições."]],
+  ["2. Transferência e arranque", [
+   "p:Transfere o ficheiro para o teu sistema em <b>wolmuti.com</b>, página Wolmuti Migration Tool. Não é preciso instalar. Junto aos ficheiros encontras a licença e as impressões SHA-256 para verificar a transferência.",
+   "li:<b>Windows</b> (x64 ou ARM64): extrai o zip e abre o WolmutiMigrationTool.exe. Se aparecer «O Windows protegeu o computador», escolhe <i>Mais informações › Executar mesmo assim</i>: acontece porque a beta não está assinada. Para o perfil completo e o domínio abre-o como administrador.",
+   "li:<b>macOS</b> (um só ficheiro para Apple Silicon e Intel): extrai o zip, move a app para Aplicações, depois botão direito › Abrir › Abrir. Se o macOS a bloquear: Definições do Sistema › Privacidade e segurança › «Abrir mesmo assim». Dá o «Acesso total ao disco» para ler todas as pastas.",
+   "li:<b>Linux</b> (x64 ou ARM64): extrai o arquivo e abre o ficheiro WolmutiMigrationTool.",
+   "p:No primeiro arranque são mostradas as condições de utilização da beta: têm de ser lidas e aceites, incluindo as cláusulas específicas. Podes relê-las em Definições › Privacidade.",
+   "img:01_condizioni|Condições de utilização no primeiro arranque"]],
+  ["3. A janela", [
+   "p:À esquerda está o menu: <b>Início</b>, <b>Recolher os dados</b>, <b>Importar</b>, <b>Do disco do PC antigo</b>, <b>Conta e domínio</b> (só Windows), depois <b>Registo</b>, <b>Guia e vídeos</b>, <b>Definições</b> e no fundo <b>Assistência</b>. Em baixo encontras a versão, o estado das atualizações e o idioma.",
+   "img:02_benvenuto|A página Início",
+   "p:Em Definições escolhes o tema claro, escuro ou como o computador, o idioma e o que enviar à wolmuti de forma anónima.",
+   "img:16_impostazioni|Definições"]],
+  ["4. No computador antigo: recolher os dados", [
+   "p:Escolhe <b>Recolher os dados</b> (ou «Este é o computador ANTIGO» na página Início). O programa analisa o utilizador e mostra tudo o que se pode levar, já selecionado. Desmarca o que não precisas; na lista «Programas» escolhe um a um os que queres reinstalar. O campo de pesquisa filtra a lista.",
+   "img:03_scelta|Escolha do que transferir",
+   "p:«Perfil de utilizador do Windows completo» começa desligado: liga-o só se o novo PC for Windows e quiseres levar tudo. As pastas temporárias e as caches não são copiadas.",
+   "p:Depois escolhe onde guardar o pacote (disco externo ou pasta de rede) e, recomendado, uma palavra-passe: o pacote é cifrado com AES-256. <b>Sem a palavra-passe não se pode abrir</b>.",
+   "img:04_destinazione|Destino e palavra-passe",
+   "p:Antes de começar vês a pré-visualização do que vai ser copiado e do espaço necessário. Se um ficheiro não se puder copiar, o programa pergunta o que fazer: Tentar de novo, Ignorar, Ignorar todos ou Cancelar.",
+   "img:06_errore_copia|Um ficheiro que não se copia: decides tu"]],
+  ["5. O PC antigo já não arranca", [
+   "p:Retira o disco do computador antigo e liga-o ao novo (caixa USB ou adaptador), ou arranca o PC antigo a partir de uma pen Linux. Escolhe <b>Do disco do PC antigo</b> e indica o disco ou a pasta do utilizador. O programa reconhece discos Windows, macOS e Linux e lê o registo do Windows diretamente dos ficheiros.",
+   "p:Se o disco estiver ligado ao computador de destino, no fim carrega em <b>Importar já neste computador</b>.",
+   "p:Os discos cifrados com BitLocker ou FileVault têm de ser desbloqueados primeiro com a chave de recuperação."]],
+  ["6. No computador novo: importar", [
+   "p:Liga o disco com o pacote, abre o programa e escolhe <b>Importar</b>. Seleciona o pacote e escreve a palavra-passe.",
+   "img:11_pacchetto|Escolha do pacote",
+   "p:Ainda podes escolher o que importar. As pastas são adaptadas ao novo sistema e para os programas é proposto o equivalente, instalado com winget, Homebrew ou Flatpak.",
+   "img:13_anteprima_import|Pré-visualização da importação",
+   "img:14_fine_import|Fim: resumo e coisas a concluir manualmente"]],
+  ["7. Perfil completo, contas e domínio (Windows)", [
+   "p:Depois de importares um perfil completo carrega em <b>Associar o perfil a uma conta…</b>, ou abre <b>Conta e domínio</b>. O perfil copiado aparece no topo da lista. Podes atribuí-lo a uma conta de domínio Active Directory ou Entra ID (basta o nome do domínio), a uma nova conta local ou a uma conta já existente.",
+   "img:09_dominio|Conta e domínio",
+   "p:Antes de executar vês o plano completo. O programa guarda uma cópia de segurança do registo dos perfis e, se quiseres, cria um ponto de restauro. São precisos direitos de administrador e o utilizador de destino não pode ter sessão iniciada. Conselho: experimenta primeiro numa máquina virtual.",
+   "img:10_dominio_anteprima|O plano antes de executar"]],
+  ["8. Registo, guia e assistência", [
+   "p:<b>Registo</b> lista as operações feitas neste computador com o resultado; com duplo clique abres o relatório de uma importação. Os nomes dos teus ficheiros não são guardados.",
+   "img:17_registro|Registo",
+   "p:<b>Guia e vídeos</b> abre o vídeo «Como começar» (só quando carregas) e este manual.",
+   "p:<b>Assistência</b> envia um problema, uma opinião ou uma ideia para support@wolmuti.com. Com «Ver o que envio» lês todo o texto antes do envio; o registo técnico só é anexado se o marcares. Em «Licença e componentes» encontras a licença GPL v3 e os componentes de terceiros usados pelo programa.",
+   "img:08_feedback|Assistência",
+   "p:O programa envia à wolmuti apenas dados anónimos: a instalação (versão, sistema, idioma, país) e, se o permitires, um sinal diário de utilização. Nunca são enviados nomes, ficheiros ou conteúdos e o endereço IP não é registado."]],
+  ["9. Linha de comandos e problemas frequentes", [
+   "p:Para técnicos: <b>WolmutiMigrationTool scansiona</b> (análise), <b>esporta PASTA</b> (exportação; --moduli, --tutto, --password-env VARIÁVEL, --da-disco CAMINHO, --utente NOME) e <b>importa PACOTE</b> (importação; --password-env, --sottocartella). A palavra-passe passa só por uma variável de ambiente.",
+   "li:<b>Ficheiro em uso</b>: fecha o programa que o usa e carrega em Tentar de novo.",
+   "li:<b>Firefox ou Thunderbird</b>: fecha-os antes de recolher os dados.",
+   "li:<b>Palavra-passe do pacote esquecida</b>: não é recuperável, faz de novo a recolha.",
+   "li:<b>Palavras-passe do Chrome ou do Edge</b>: são cifradas pelo sistema; exporta-as a partir do navegador e volta a importá-las."]]
+ ]
+}

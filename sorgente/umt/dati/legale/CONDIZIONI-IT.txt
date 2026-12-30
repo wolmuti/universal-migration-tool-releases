@@ -1,11 +1,11 @@
-UNIVERSAL MIGRATION TOOL (BETA) by wolmuti
+WOLMUTI MIGRATION TOOL (BETA)
 CONDIZIONI D'USO DELLA VERSIONE BETA ED ESCLUSIONE DI RESPONSABILITÀ
-Versione delle condizioni: 1 - dicembre 2026
+Versione delle condizioni: 2 - 30 dicembre 2026
 
-Installando, avviando o usando Universal Migration Tool (il "Software") accetti queste condizioni. Se non le accetti, non usare il Software.
+Installando, avviando o usando Wolmuti Migration Tool (il "Software") accetti queste condizioni. Se non le accetti, non usare il Software.
 
 1. TITOLARE
-Il Software è sviluppato e distribuito da wolmuti ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.
+Il Software è sviluppato e distribuito con il nome wolmuti da Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, P.IVA IT04244390284 ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.
 
 2. LICENZA
 Il Software è gratuito. Il codice sorgente è distribuito con licenza GNU General Public License versione 3 (GPL v3), che trovi nel file LICENSE: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle condizioni della GPL. Queste condizioni regolano l'uso della versione beta distribuita da wolmuti e non limitano i diritti che la GPL ti riconosce. Il nome e il logo wolmuti non sono concessi in licenza.
@@ -30,13 +30,13 @@ In questa fase beta gli eseguibili per Windows, macOS e Linux NON sono ancora fi
 
 9. DATI, STATISTICHE E SEGNALAZIONI
 a) I dati che migri restano sui tuoi computer e sul supporto che scegli: wolmuti non li riceve.
-b) A ogni installazione o aggiornamento, al primo avvio il Software invia a wolmuti un messaggio anonimo usato solo per statistiche interne: nome e versione del programma, versione precedente, sistema operativo, architettura del processore, lingua e il paese indicato nelle impostazioni internazionali del computer. L'indirizzo IP non viene registrato e il messaggio non contiene codici identificativi. Puoi disattivarlo dal menu "?".
+b) A ogni installazione o aggiornamento, al primo avvio il Software invia a wolmuti un messaggio anonimo usato solo per statistiche interne: nome e versione del programma, versione precedente, sistema operativo, architettura del processore, lingua e il paese indicato nelle impostazioni internazionali del computer. L'indirizzo IP non viene registrato e il messaggio non contiene codici identificativi. Puoi disattivarlo in Impostazioni › Privacy.
 c) Le statistiche d'uso giornaliere (con un codice casuale dell'installazione) vengono inviate solo se le attivi tu; puoi disattivarle quando vuoi: il codice viene cancellato e puoi chiederne la cancellazione anche dal server.
 d) Il Software controlla sul sito wolmuti.com se è disponibile una nuova versione, senza inviare dati personali.
 e) Se invii una segnalazione ("Assistenza e feedback"), wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o cancellazione: support@wolmuti.com.
 
 10. COMPONENTI DI TERZE PARTI
-Il Software include componenti open source (tra cui Python, Qt/PySide6, cryptography, regipy) distribuiti con le rispettive licenze, che restano valide per tali componenti.
+Il Software include componenti open source (tra cui Python, Qt/PySide6, cryptography, regipy, caratteri Montserrat e Inter) distribuiti con le rispettive licenze, che restano valide per tali componenti. L'elenco completo è in Assistenza › Licenza e componenti e nel file THIRD-PARTY.txt.
 
 11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
 wolmuti può modificare, sospendere o interrompere il Software o la versione beta in qualsiasi momento e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.
@@ -45,7 +45,11 @@ wolmuti può modificare, sospendere o interrompere il Software o la versione bet
 Ti impegni a tenere indenne wolmuti da pretese di terzi derivanti da un tuo uso del Software contrario a queste condizioni o alla legge, compresa la migrazione di dati di terzi senza autorizzazione.
 
 13. LEGGE APPLICABILE E FORO
-Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro della sede di wolmuti, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide.
+Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro di Padova, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide.
 
 14. APPROVAZIONE SPECIFICA
 Ai sensi degli articoli 1341 e 1342 del Codice Civile, l'utente dichiara di approvare specificamente le seguenti clausole: 3 (versione beta), 4 (copie di sicurezza), 5 (nessuna garanzia), 6 (limitazione di responsabilità), 7 (responsabilità dell'utente), 8 (firma digitale), 11 (modifiche e fine della beta), 12 (manleva), 13 (legge applicabile e foro).
+
+In caso di differenze tra le traduzioni vale il testo italiano.
+
+© 2026 Fly System di Toto Alex – wolmuti. Il nome e il logo Wolmuti non sono concessi in licenza.

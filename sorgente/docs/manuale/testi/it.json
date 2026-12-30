@@ -1,0 +1,62 @@
+{
+ "titolo": "Wolmuti Migration Tool",
+ "sotto": "Manuale d'uso · versione {v} BETA",
+ "piede": "Wolmuti Migration Tool {v} BETA · wolmuti.com · pagina {p}",
+ "avviso": "<b>Versione beta.</b> Il programma è gratuito e fornito «così com'è», senza garanzie. Prima di usarlo fai sempre un backup completo dei dati: wolmuti non risponde di perdite di dati, danni o interruzioni (vedi le condizioni d'uso accettate al primo avvio). Gli eseguibili di questa beta <b>non sono ancora firmati digitalmente</b>: la firma per Windows e la firma con notarizzazione per macOS arriveranno con la versione definitiva. Wolmuti Migration Tool è di Fly System di Toto Alex – wolmuti.",
+ "sezioni": [
+  ["1. A cosa serve", [
+   "p:Wolmuti Migration Tool (prima si chiamava Universal Migration Tool) trasferisce i dati di un utente dal computer vecchio a quello nuovo, tra Windows, macOS e Linux in tutte le direzioni: file personali, preferiti e profili dei browser, posta, sfondo e font, programmi (installati da solo sul nuovo PC) e le loro impostazioni.",
+   "p:Su Windows può copiare anche l'<b>intero profilo utente</b> (la cartella C:\\Users\\nome con AppData, NTUSER.DAT e tutto il resto) e associarlo sul nuovo PC a un account locale, di dominio Active Directory o Entra ID.",
+   "p:Se il vecchio PC non si avvia più, puoi collegarne il disco al nuovo computer e prendere i dati da lì.",
+   "p:I file originali non vengono mai modificati né sovrascritti: in caso di conflitto il file importato viene rinominato «(migrato)» e le configurazioni sostituite restano come copia .bak-umt-…",
+   "p:Il programma è in italiano, inglese, francese, portoghese e spagnolo: parte nella lingua del computer e si cambia in fondo alla finestra o in Impostazioni."]],
+  ["2. Download e avvio", [
+   "p:Scarica il file per il tuo sistema da <b>wolmuti.com</b>, pagina Wolmuti Migration Tool. Non serve installarlo. Accanto ai file trovi la licenza e le impronte SHA-256 per controllare che il download sia integro.",
+   "li:<b>Windows</b> (x64 o ARM64): estrai lo zip e avvia WolmutiMigrationTool.exe. Se compare «Windows ha protetto il PC» scegli <i>Ulteriori informazioni › Esegui comunque</i>: succede perché la beta non è firmata. Per il profilo completo e il dominio avvialo come amministratore.",
+   "li:<b>macOS</b> (un solo file per Apple Silicon e Intel): estrai lo zip, sposta l'app in Applicazioni, poi tasto destro › Apri › Apri. Se macOS la blocca: Impostazioni di Sistema › Privacy e sicurezza › «Apri comunque». Per leggere tutte le cartelle concedi l'«Accesso completo al disco».",
+   "li:<b>Linux</b> (x64 o ARM64): estrai l'archivio e avvia il file WolmutiMigrationTool.",
+   "p:Al primo avvio vengono mostrate le condizioni d'uso della beta: vanno lette e accettate, comprese le clausole specifiche. Puoi rileggerle in Impostazioni › Privacy.",
+   "img:01_condizioni|Condizioni d'uso al primo avvio"]],
+  ["3. La finestra", [
+   "p:A sinistra c'è il menu: <b>Inizio</b>, <b>Raccogli i dati</b>, <b>Importa</b>, <b>Dal disco del vecchio PC</b>, <b>Account e dominio</b> (solo Windows), poi <b>Registro</b>, <b>Guida e video</b>, <b>Impostazioni</b> e in fondo <b>Assistenza</b>. In basso trovi la versione, lo stato degli aggiornamenti e la lingua.",
+   "img:02_benvenuto|La pagina Inizio",
+   "p:In Impostazioni scegli il tema chiaro, scuro o come il computer, la lingua e che cosa inviare a wolmuti in forma anonima.",
+   "img:16_impostazioni|Impostazioni"]],
+  ["4. Sul computer vecchio: raccogliere i dati", [
+   "p:Scegli <b>Raccogli i dati</b> (oppure «Questo è il computer VECCHIO» nella pagina Inizio). Il programma analizza l'utente e mostra tutto quello che si può portare, già selezionato. Togli la spunta a ciò che non serve; nell'elenco «Programmi» scegli uno a uno quelli da reinstallare. Il campo di ricerca filtra l'elenco.",
+   "img:03_scelta|Scelta di cosa trasferire",
+   "p:«Intero profilo utente Windows» è spento in partenza: accendilo solo se il nuovo PC è Windows e vuoi portare tutto. Le cartelle temporanee e le cache non vengono copiate.",
+   "p:Poi scegli dove salvare il pacchetto (disco esterno o cartella di rete) e, consigliato, una password: il pacchetto viene cifrato con AES-256. <b>Senza la password non si può aprire</b>.",
+   "img:04_destinazione|Destinazione e password",
+   "p:Prima di partire vedi l'anteprima di cosa verrà copiato e dello spazio necessario. Se un file non si può copiare il programma chiede che cosa fare: Riprova, Ignora, Ignora tutti oppure Annulla.",
+   "img:06_errore_copia|Un file non copiabile: decidi tu"]],
+  ["5. Il vecchio PC non si avvia più", [
+   "p:Togli il disco dal vecchio computer e collegalo al nuovo (box USB o adattatore), oppure avvia il vecchio PC da una chiavetta Linux. Scegli <b>Dal disco del vecchio PC</b> e indica il disco o la cartella dell'utente. Il programma riconosce dischi Windows, macOS e Linux e legge il registro di Windows direttamente dai file.",
+   "p:Se il disco è collegato al computer di destinazione, alla fine premi <b>Importa subito su questo computer</b>.",
+   "p:Dischi cifrati con BitLocker o FileVault vanno prima sbloccati con la chiave di ripristino."]],
+  ["6. Sul computer nuovo: importare", [
+   "p:Collega il disco con il pacchetto, avvia il programma e scegli <b>Importa</b>. Seleziona il pacchetto e inserisci la password.",
+   "img:11_pacchetto|Scelta del pacchetto",
+   "p:Puoi ancora scegliere cosa importare. Le cartelle vengono adattate al nuovo sistema e per i programmi viene proposto l'equivalente, installato con winget, Homebrew o Flatpak.",
+   "img:13_anteprima_import|Anteprima dell'importazione",
+   "img:14_fine_import|Fine: riepilogo e cose da completare a mano"]],
+  ["7. Profilo completo, account e dominio (Windows)", [
+   "p:Dopo aver importato un profilo completo premi <b>Associa il profilo a un account…</b>, oppure apri <b>Account e dominio</b>. Il profilo copiato compare in cima all'elenco. Puoi assegnarlo a un account di dominio Active Directory o Entra ID (basta il nome del dominio), a un nuovo account locale o a un account già presente.",
+   "img:09_dominio|Account e dominio",
+   "p:Prima di eseguire vedi il piano completo. Il programma salva una copia di sicurezza del registro dei profili e, se vuoi, crea un punto di ripristino. Servono i diritti di amministratore e l'utente di destinazione non deve essere connesso. Consiglio: prova prima su una macchina virtuale.",
+   "img:10_dominio_anteprima|Il piano prima di eseguire"]],
+  ["8. Registro, guida e assistenza", [
+   "p:<b>Registro</b> elenca le operazioni fatte su questo computer con il loro esito; con un doppio clic apri il report di un'importazione. I nomi dei tuoi file non vengono salvati.",
+   "img:17_registro|Registro",
+   "p:<b>Guida e video</b> apre il video «Come iniziare» (solo quando lo premi) e questo manuale.",
+   "p:<b>Assistenza</b> invia un problema, un'opinione o un'idea a support@wolmuti.com. Con «Vedi che cosa invio» leggi tutto il testo prima dell'invio; il registro tecnico si allega solo se lo spunti. In «Licenza e componenti» trovi la licenza GPL v3 e i componenti di altri usati dal programma.",
+   "img:08_feedback|Assistenza",
+   "p:Il programma invia a wolmuti solo dati anonimi: l'installazione (versione, sistema, lingua, paese) e, se lo consenti, un segnale giornaliero d'uso. Non vengono mai inviati nomi, file o contenuti e l'indirizzo IP non si registra."]],
+  ["9. Riga di comando e problemi frequenti", [
+   "p:Per i tecnici: <b>WolmutiMigrationTool scansiona</b>, <b>esporta CARTELLA</b> (--moduli, --tutto, --password-env VARIABILE, --da-disco PERCORSO, --utente NOME) e <b>importa PACCHETTO</b> (--password-env, --sottocartella). La password passa solo da una variabile d'ambiente.",
+   "li:<b>File in uso</b>: chiudi il programma che lo usa e premi Riprova.",
+   "li:<b>Firefox o Thunderbird</b>: chiudili prima di raccogliere i dati.",
+   "li:<b>Password del pacchetto dimenticata</b>: non è recuperabile, rifai la raccolta.",
+   "li:<b>Password di Chrome o Edge</b>: sono cifrate dal sistema; esportale dal browser e reimportale."]]
+ ]
+}

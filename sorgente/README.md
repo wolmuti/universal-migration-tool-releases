@@ -1,14 +1,24 @@
-# Universal Migration Tool
+# Wolmuti Migration Tool
+
+*(già Universal Migration Tool · formerly Universal Migration Tool)*
 
 Migrazione guidata tra Windows, macOS e Linux · *Guided user migration between Windows, macOS and Linux*
 
 Software libero e gratuito, licenza **GPL v3** · *Free and open-source software, licensed under the **GPL v3***
 
-Universal Migration Tool porta i dati di una persona dal vecchio computer al nuovo, anche quando
+Wolmuti Migration Tool porta i dati di una persona dal vecchio computer al nuovo, anche quando
 cambia il sistema operativo: tutte le combinazioni Windows ⇄ Mac ⇄ Linux.
 Lo usano sia il tecnico sia l'utente finale.
 
-**Download:** https://wolmuti.com/it/universal-migration-tool/ (versioni pubbliche in *wolmuti/universal-migration-tool-releases*)
+**Download:** https://wolmuti.com/it/universal-migration-tool/ · © 2026 Fly System di Toto Alex – wolmuti (versioni pubbliche in *wolmuti/universal-migration-tool-releases*)
+
+## Novità 0.6.0-beta.1
+
+- 🇮🇹 Nuovo nome **Wolmuti Migration Tool** · nuova finestra con menu a sinistra, tema chiaro e scuro, pagine Registro, Guida e video, Impostazioni e Assistenza · programma, condizioni e manuale in **italiano, inglese, francese, portoghese e spagnolo** · versioni per **Windows x64 e ARM64, macOS universale (Apple Silicon e Intel), Linux x64 e ARM64** · condizioni d'uso aggiornate (titolare Fly System di Toto Alex, foro di Padova): vanno riaccettate · nelle segnalazioni il registro non è più allegato in automatico e puoi vedere che cosa invii · elenco dei componenti con le loro licenze · licenza e impronte SHA-256 accanto ai file.
+- 🇬🇧 New name **Wolmuti Migration Tool** · new window with a left menu, light and dark theme, Log, Guide and videos, Settings and Support pages · program, terms and guide in **Italian, English, French, Portuguese and Spanish** · builds for **Windows x64 and ARM64, universal macOS (Apple Silicon and Intel), Linux x64 and ARM64** · updated terms of use (owner Fly System di Toto Alex, court of Padua): they must be accepted again · reports no longer attach the log automatically and you can see what you send · list of components with their licenses · license and SHA-256 checksums next to the files.
+- 🇫🇷 Nouveau nom **Wolmuti Migration Tool** · nouvelle fenêtre avec menu à gauche, thème clair et sombre, pages Journal, Guide et vidéos, Paramètres et Assistance · programme, conditions et guide en **italien, anglais, français, portugais et espagnol** · versions pour **Windows x64 et ARM64, macOS universel (Apple Silicon et Intel), Linux x64 et ARM64** · conditions d'utilisation mises à jour (titulaire Fly System di Toto Alex, tribunal de Padoue) : elles doivent être acceptées à nouveau · le journal n'est plus joint automatiquement aux signalements et tu peux voir ce que tu envoies · liste des composants avec leurs licences · licence et empreintes SHA-256 à côté des fichiers.
+- 🇵🇹 Novo nome **Wolmuti Migration Tool** · nova janela com menu à esquerda, tema claro e escuro, páginas Registo, Guia e vídeos, Definições e Assistência · programa, condições e manual em **italiano, inglês, francês, português e espanhol** · versões para **Windows x64 e ARM64, macOS universal (Apple Silicon e Intel), Linux x64 e ARM64** · condições de utilização atualizadas (titular Fly System di Toto Alex, foro de Pádua): têm de ser aceites de novo · o registo já não é anexado automaticamente às comunicações e podes ver o que envias · lista dos componentes com as respetivas licenças · licença e impressões SHA-256 junto aos ficheiros.
+- 🇪🇸 Nuevo nombre **Wolmuti Migration Tool** · nueva ventana con menú a la izquierda, tema claro y oscuro, páginas Registro, Guía y vídeos, Ajustes y Asistencia · programa, condiciones y manual en **italiano, inglés, francés, portugués y español** · versiones para **Windows x64 y ARM64, macOS universal (Apple Silicon e Intel), Linux x64 y ARM64** · condiciones de uso actualizadas (titular Fly System di Toto Alex, tribunal de Padua): hay que volver a aceptarlas · los avisos ya no adjuntan el registro automáticamente y puedes ver qué envías · lista de componentes con sus licencias · licencia y huellas SHA-256 junto a los archivos.
 
 **Novità 0.5.0-beta.2 (BETA):** versione Linux ricompilata su un sistema Ubuntu pulito con GitHub Actions; nessuna modifica alle funzioni.
 
@@ -30,7 +40,7 @@ migrazione dei programmi (installazione automatica + loro impostazioni) ·
 
 ## Come funziona
 
-1. **Vecchio computer** → «Questo è il computer VECCHIO»: Universal Migration Tool analizza il PC,
+1. **Vecchio computer** → «Questo è il computer VECCHIO»: Wolmuti Migration Tool analizza il PC,
    mostra cosa trova (con le dimensioni) e chi fa la migrazione sceglie cosa portare.
    Crea poi un *pacchetto* su un disco esterno o in una cartella di rete.
 2. **Nuovo computer** → «Questo è il computer NUOVO»: scegli il pacchetto e cosa
@@ -54,10 +64,10 @@ viene rinominata, per esempio `Preventivo (migrato).docx`.
 | Impostazioni dei programmi | VS Code (+ estensioni), LibreOffice, modelli Office, firme Outlook, dizionario Office, FileZilla, Notepad++, KeePassXC, PuTTY (→ `~/.ssh/config` su Mac/Linux), chiavi SSH, Git | Le configurazioni già presenti restano come `.bak-umt`; ciò che non si applica al nuovo sistema finisce in Documenti con istruzioni |
 
 ### Pacchetto cifrato
-Spuntando «Proteggi con password», ogni file viene cifrato con AES-256-GCM (chiave da password con scrypt), anche i **nomi** dei file sono nascosti e il manifest è cifrato. File manomessi o troncati vengono riconosciuti. All'importazione Universal Migration Tool chiede la password, decifra in una cartella temporanea sullo stesso disco (i file poi vengono spostati, non duplicati) e la cancella alla fine. Senza password i dati non sono recuperabili.
+Spuntando «Proteggi con password», ogni file viene cifrato con AES-256-GCM (chiave da password con scrypt), anche i **nomi** dei file sono nascosti e il manifest è cifrato. File manomessi o troncati vengono riconosciuti. All'importazione Wolmuti Migration Tool chiede la password, decifra in una cartella temporanea sullo stesso disco (i file poi vengono spostati, non duplicati) e la cancella alla fine. Senza password i dati non sono recuperabili.
 
 ### Anteprima
-Prima di esportare e prima di importare Universal Migration Tool mostra cosa farà: destinazione di ogni cartella, quanti file con lo stesso nome verranno rinominati, quale profilo Firefox/Thunderbird diventa predefinito, quali configurazioni vengono sostituite, quali programmi installare (con le caselle).
+Prima di esportare e prima di importare Wolmuti Migration Tool mostra cosa farà: destinazione di ogni cartella, quanti file con lo stesso nome verranno rinominati, quale profilo Firefox/Thunderbird diventa predefinito, quali configurazioni vengono sostituite, quali programmi installare (con le caselle).
 
 ### Account e dominio (Windows)
 Terzo pulsante nella schermata iniziale (serve l'avvio come amministratore; il pulsante «Riavvia come amministratore» apre la finestra UAC):
@@ -103,10 +113,10 @@ Per aggiungere una lingua: copia `umt/dati/en.json` in `umt/dati/<codice>.json`,
 
 | | Provarlo subito (serve Python) | Creare l'eseguibile da distribuire |
 |---|---|---|
-| **Windows** | doppio clic su `AVVIA (Windows).bat` | doppio clic su `CREA EXE (Windows).bat` → `dist\UniversalMigrationTool.exe` |
+| **Windows** | doppio clic su `AVVIA (Windows).bat` | doppio clic su `CREA EXE (Windows).bat` → `dist\WolmutiMigrationTool.exe` |
 | **Mac / Linux** | `./avvia.sh` | `./crea-eseguibile.sh` |
 
-`UniversalMigrationTool.exe` è un **unico file portatile**: copialo sulla stessa chiavetta del pacchetto e lancialo su qualsiasi PC Windows 10/11, senza installare niente.
+`WolmutiMigrationTool.exe` è un **unico file portatile**: copialo sulla stessa chiavetta del pacchetto e lancialo su qualsiasi PC Windows 10/11, senza installare niente.
 Con GitHub, il file `.github/workflows/compila.yml` compila in automatico le versioni per Windows, Mac e Linux.
 
 ## Avvio in sviluppo
@@ -118,7 +128,7 @@ python -m umt                 # interfaccia grafica
 python -m umt scansiona       # riga di comando: cosa c'è da migrare
 python -m umt esporta /media/usb --cifra
 python -m umt --dominio       # apre subito «Account e dominio» (Windows)
-python -m umt importa /media/usb/Universal Migration Tool-PC-UFFICIO-2026-12-10_2215
+python -m umt importa /media/usb/Wolmuti Migration Tool-PC-UFFICIO-2026-12-10_2215
 python -m pytest                    # test con home simulate Windows/Mac/Linux
 ```
 
@@ -131,9 +141,9 @@ pip install pyinstaller
 pyinstaller build/umt.spec
 ```
 
-- **Windows** → `dist/Universal Migration Tool/UniversalMigrationTool.exe`. Per evitare gli avvisi di SmartScreen serve una firma digitale (certificato di firma del codice).
-- **macOS** → `dist/UniversalMigrationTool.app`. Per distribuirla serve firmarla e notarizzarla con un Apple Developer ID. Per leggere i preferiti di Safari l'utente deve concedere «Accesso completo al disco».
-- **Linux** → `dist/Universal Migration Tool/Universal Migration Tool`. In alternativa si può distribuire come AppImage.
+- **Windows** → `dist/WolmutiMigrationTool.exe`. Per evitare gli avvisi di SmartScreen serve una firma digitale (certificato di firma del codice).
+- **macOS** → `dist/WolmutiMigrationTool.app`. Per distribuirla serve firmarla e notarizzarla con un Apple Developer ID. Per leggere i preferiti di Safari l'utente deve concedere «Accesso completo al disco».
+- **Linux** → `dist/Wolmuti Migration Tool/Wolmuti Migration Tool`. In alternativa si può distribuire come AppImage.
 
 ## Personalizzazione
 

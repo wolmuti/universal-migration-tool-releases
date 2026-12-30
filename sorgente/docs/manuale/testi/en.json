@@ -1,0 +1,62 @@
+{
+ "titolo": "Wolmuti Migration Tool",
+ "sotto": "User guide · version {v} BETA",
+ "piede": "Wolmuti Migration Tool {v} BETA · wolmuti.com · page {p}",
+ "avviso": "<b>Beta version.</b> The program is free and provided “as is”, without warranty. Always make a full backup before using it: wolmuti is not liable for data loss, damage or downtime (see the terms of use accepted at first start). The executables of this beta are <b>not yet digitally signed</b>: Windows signing and macOS signing with notarization will come with the final release. Wolmuti Migration Tool belongs to Fly System di Toto Alex – wolmuti.",
+ "sezioni": [
+  ["1. What it does", [
+   "p:Wolmuti Migration Tool (formerly Universal Migration Tool) moves a user's data from the old computer to the new one, between Windows, macOS and Linux in every direction: personal files, browser bookmarks and profiles, email, wallpaper and fonts, programs (installed automatically on the new PC) and their settings.",
+   "p:On Windows it can also copy the <b>whole user profile</b> (the C:\\Users\\name folder with AppData, NTUSER.DAT and everything else) and assign it on the new PC to a local, Active Directory or Entra ID account.",
+   "p:If the old PC no longer starts, connect its disk to the new computer and take the data from there.",
+   "p:Original files are never changed or overwritten: on a conflict the imported file is renamed “(migrated)” and replaced settings are kept as a .bak-umt-… copy.",
+   "p:The program is in Italian, English, French, Portuguese and Spanish: it starts in the computer's language and you can change it at the bottom of the window or in Settings."]],
+  ["2. Download and start", [
+   "p:Download the file for your system from <b>wolmuti.com</b>, Wolmuti Migration Tool page. No installation is needed. Next to the files you find the license and the SHA-256 checksums to verify the download.",
+   "li:<b>Windows</b> (x64 or ARM64): extract the zip and run WolmutiMigrationTool.exe. If “Windows protected your PC” appears, choose <i>More info › Run anyway</i>: it happens because the beta is unsigned. For the whole profile and domain features run it as administrator.",
+   "li:<b>macOS</b> (one file for Apple Silicon and Intel): extract the zip, move the app to Applications, then right click › Open › Open. If macOS blocks it: System Settings › Privacy &amp; Security › “Open Anyway”. Grant “Full Disk Access” so it can read every folder.",
+   "li:<b>Linux</b> (x64 or ARM64): extract the archive and run the WolmutiMigrationTool file.",
+   "p:At first start the beta terms of use are shown: read and accept them, including the specific clauses. You can read them again in Settings › Privacy.",
+   "img:01_condizioni|Terms of use at first start"]],
+  ["3. The window", [
+   "p:On the left is the menu: <b>Home</b>, <b>Collect data</b>, <b>Import</b>, <b>From the old PC's disk</b>, <b>Account and domain</b> (Windows only), then <b>Log</b>, <b>Guide and videos</b>, <b>Settings</b> and at the bottom <b>Support</b>. At the bottom you find the version, the update status and the language.",
+   "img:02_benvenuto|The Home page",
+   "p:In Settings you choose the light, dark or system theme, the language and what to send anonymously to wolmuti.",
+   "img:16_impostazioni|Settings"]],
+  ["4. On the old computer: collect the data", [
+   "p:Choose <b>Collect data</b> (or “This is the OLD computer” on the Home page). The program scans the user and shows everything that can be moved, already selected. Untick what you don't need; under “Programs” pick the ones to reinstall one by one. The search box filters the list.",
+   "img:03_scelta|Choosing what to transfer",
+   "p:“Whole Windows user profile” is off by default: turn it on only if the new PC runs Windows and you want to bring everything. Temporary folders and caches are not copied.",
+   "p:Then choose where to save the package (external drive or network folder) and, recommended, a password: the package is encrypted with AES-256. <b>It cannot be opened without the password</b>.",
+   "img:04_destinazione|Destination and password",
+   "p:Before starting you see a preview of what will be copied and the space needed. If a file cannot be copied the program asks what to do: Retry, Skip, Skip all or Cancel.",
+   "img:06_errore_copia|A file that can't be copied: you decide"]],
+  ["5. The old PC won't start", [
+   "p:Remove the disk from the old computer and connect it to the new one (USB enclosure or adapter), or boot the old PC from a Linux USB stick. Choose <b>From the old PC's disk</b> and select the disk or the user folder. Windows, macOS and Linux disks are recognised and the Windows registry is read straight from the files.",
+   "p:If the disk is connected to the destination computer, at the end press <b>Import now on this computer</b>.",
+   "p:BitLocker or FileVault disks must be unlocked first with the recovery key."]],
+  ["6. On the new computer: import", [
+   "p:Connect the drive with the package, start the program and choose <b>Import</b>. Select the package and enter the password.",
+   "img:11_pacchetto|Choosing the package",
+   "p:You can still choose what to import. Folders are adapted to the new system and for programs the equivalent is proposed and installed with winget, Homebrew or Flatpak.",
+   "img:13_anteprima_import|Import preview",
+   "img:14_fine_import|Done: summary and things to finish by hand"]],
+  ["7. Whole profile, accounts and domain (Windows)", [
+   "p:After importing a whole profile press <b>Associate the profile with an account…</b>, or open <b>Account and domain</b>. The copied profile is at the top of the list. You can assign it to an Active Directory or Entra ID account (the domain name is enough), to a new local account or to an existing account.",
+   "img:09_dominio|Account and domain",
+   "p:Before running you see the full plan. The program backs up the profile registry and, if you want, creates a restore point. Administrator rights are needed and the destination user must not be signed in. Tip: try it on a virtual machine first.",
+   "img:10_dominio_anteprima|The plan before running"]],
+  ["8. Log, guide and support", [
+   "p:<b>Log</b> lists the operations done on this computer with their result; double-click to open an import report. The names of your files are not stored.",
+   "img:17_registro|Log",
+   "p:<b>Guide and videos</b> opens the “Getting started” video (only when you press it) and this guide.",
+   "p:<b>Support</b> sends a problem, an opinion or an idea to support@wolmuti.com. With “See what I send” you read the whole text before sending; the technical log is attached only if you tick it. “License and components” shows the GPL v3 license and the third-party components used by the program.",
+   "img:08_feedback|Support",
+   "p:The program sends wolmuti anonymous data only: the installation (version, system, language, country) and, if you allow it, a daily usage signal. Names, files or contents are never sent and the IP address is not recorded."]],
+  ["9. Command line and common problems", [
+   "p:For technicians: <b>WolmutiMigrationTool scansiona</b> (scan), <b>esporta FOLDER</b> (export; --moduli, --tutto, --password-env VARIABLE, --da-disco PATH, --utente NAME) and <b>importa PACKAGE</b> (import; --password-env, --sottocartella). The password is passed only through an environment variable.",
+   "li:<b>File in use</b>: close the program using it and press Retry.",
+   "li:<b>Firefox or Thunderbird</b>: close them before collecting.",
+   "li:<b>Forgotten package password</b>: it cannot be recovered, collect again.",
+   "li:<b>Chrome or Edge passwords</b>: they are encrypted by the system; export them from the browser and import them again."]]
+ ]
+}

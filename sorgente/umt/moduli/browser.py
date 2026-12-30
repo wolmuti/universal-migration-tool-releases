@@ -178,7 +178,7 @@ class ModuloBrowser(Modulo):
                                     dettagli={"tipo": "safari", "browser": "Safari", "file": str(f)}))
             except PermissionError:
                 out.append(Elemento(id="safari", nome=_("Safari – preferiti"), predefinito=False,
-                                    nota=_("macOS blocca l'accesso: concedi a Universal Migration Tool "
+                                    nota=_("macOS blocca l'accesso: concedi a Wolmuti Migration Tool "
                                          "'Accesso completo al disco' in Impostazioni › Privacy e sicurezza."),
                                     dettagli={"tipo": "safari", "browser": "Safari", "file": str(f),
                                               "bloccato": True}))

@@ -1,6 +1,7 @@
-"""Lingua dell'interfaccia: italiano sui PC in italiano, inglese nel resto del mondo.
+"""Lingua dell'interfaccia: le cinque lingue del sito wolmuti.com (italiano, inglese, francese,
+portoghese, spagnolo). Si parte nella lingua del computer, in inglese se non è tra queste.
 
-* La lingua si sceglie dal menu «Lingua / Language» (Automatica, Italiano, English) e
+* La lingua si sceglie in Impostazioni o in fondo alla finestra e
   viene ricordata nelle impostazioni dell'utente.
 * Il testo di riferimento nel codice è l'italiano, avvolto in _("…"). Le traduzioni
   sono in dati/<lingua>.json (chiave = testo italiano).
@@ -21,7 +22,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-LINGUE = {"it": "Italiano", "en": "English"}
+LINGUE = {"it": "Italiano", "en": "English", "fr": "Français", "pt": "Português", "es": "Español"}
 PREDEFINITA_ESTERO = "en"
 DATI = Path(__file__).resolve().parent / "dati"
 
@@ -87,7 +88,7 @@ def _codice(s: str) -> str:
 
 
 def scelta_utente() -> str:
-    """'auto', 'it' o 'en'."""
+    """'auto' o uno dei codici di LINGUE."""
     v = leggi_impostazioni().get("lingua", "auto")
     return v if v in LINGUE or v == "auto" else "auto"
 
@@ -149,6 +150,11 @@ def traduci(testo, lingua: str | None = None):
 
 
 _ = traduci
+
+
+def N_(testo: str) -> str:
+    """Segna un testo da tradurre più tardi (liste costanti): il controllo delle traduzioni lo trova."""
+    return testo
 
 
 def imposta(lingua: str) -> None:

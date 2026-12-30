@@ -292,7 +292,7 @@ SCRIPT_VERIFICA_ENTRA = (r"$ds = (& dsregcmd /status) -join ""`n""" "\n"
 
 def script_punto_ripristino() -> str:
     return ("Enable-ComputerRestore -Drive $env:SystemDrive -ErrorAction SilentlyContinue\n"
-            "Checkpoint-Computer -Description 'Universal Migration Tool - prima della migrazione del profilo' "
+            "Checkpoint-Computer -Description 'Wolmuti Migration Tool - prima della migrazione del profilo' "
             "-RestorePointType MODIFY_SETTINGS\n'ok'")
 
 
@@ -496,7 +496,7 @@ def account_accesso(r: Richiesta, stato: StatoPC) -> str:
 def valida(r: Richiesta, stato: StatoPC) -> list[str]:
     err = []
     if not stato.admin:
-        err.append(_("Universal Migration Tool deve essere avviato come amministratore."))
+        err.append(_("Wolmuti Migration Tool deve essere avviato come amministratore."))
     if r.operazione == AD:
         if not r.dominio.strip():
             err.append(_("Indica il nome del dominio (es. studio.local)."))
@@ -678,7 +678,7 @@ def backup_disponibili(base: Path = CARTELLA_BACKUP) -> list[Path]:
 
 
 def riavvia() -> None:
-    subprocess.run(["shutdown", "/r", "/t", "10", "/c", _("Universal Migration Tool: riavvio per completare la migrazione")])
+    subprocess.run(["shutdown", "/r", "/t", "10", "/c", _("Wolmuti Migration Tool: riavvio per completare la migrazione")])
 
 
 def e_amministratore() -> bool:
@@ -690,7 +690,7 @@ def e_amministratore() -> bool:
 
 
 def riavvia_come_admin(argomenti: str = "--dominio") -> bool:
-    """Riapre Universal Migration Tool con i privilegi di amministratore (finestra UAC)."""
+    """Riapre Wolmuti Migration Tool con i privilegi di amministratore (finestra UAC)."""
     import sys
     import ctypes
     if getattr(sys, "frozen", False):

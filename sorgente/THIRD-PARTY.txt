@@ -1,0 +1,29 @@
+WOLMUTI MIGRATION TOOL – COMPONENTI DI ALTRI / THIRD-PARTY COMPONENTS
+======================================================================
+
+Wolmuti Migration Tool © 2026 Fly System di Toto Alex – wolmuti, licenza GNU GPL v3 (file LICENSE).
+Il programma include questi componenti, ognuno con la propria licenza. I loro autori restano
+titolari dei diritti. Il codice sorgente del programma è in
+https://github.com/wolmuti/universal-migration-tool-releases (cartella sorgente/).
+
+This program includes the following components, each under its own license.
+
+Nome / Name           | Versione minima | Autore / Author                          | Licenza / License                      | Provenienza / Source
+----------------------|-----------------|------------------------------------------|----------------------------------------|--------------------------------------------
+Python                | 3.12            | Python Software Foundation               | PSF License 2.0                        | https://www.python.org
+Qt for Python (PySide6, shiboken6) | 6.6 | The Qt Company                          | GPL-3.0 (usata qui / used here; anche LGPL-3.0) | https://pyside.org
+Qt 6 (librerie incluse in PySide6) | 6.6 | The Qt Company e collaboratori          | GPL-3.0 / LGPL-3.0                     | https://www.qt.io
+cryptography          | 42              | The Python Cryptographic Authority       | Apache-2.0 OR BSD-3-Clause             | https://github.com/pyca/cryptography
+OpenSSL (in cryptography) | 3         | The OpenSSL Project Authors              | Apache-2.0                             | https://www.openssl.org
+regipy                | 4.0             | Martin Korman                            | MIT                                    | https://github.com/mkorman90/regipy
+construct             | 2.10            | Tomer Filiba, Arkadiusz Bulski e altri   | MIT                                    | https://github.com/construct/construct
+inflection            | 0.5             | Janne Vanhala                            | MIT                                    | https://github.com/jpvanhala/inflection
+pytz                  | 2024            | Stuart Bishop                            | MIT                                    | https://pythonhosted.org/pytz
+Montserrat (carattere / font) | 8     | The Montserrat Project Authors           | SIL Open Font License 1.1              | https://github.com/JulietaUla/Montserrat
+Inter (carattere / font) | 4          | The Inter Project Authors                | SIL Open Font License 1.1              | https://github.com/rsms/inter
+PyInstaller (bootloader nell'eseguibile / in the executable) | 6 | PyInstaller Development Team | GPL-2.0 con eccezione per il bootloader / with bootloader exception | https://pyinstaller.org
+
+I testi delle licenze OFL dei caratteri sono in umt/dati/caratteri/. Le licenze MIT, Apache-2.0, BSD
+e PSF permettono la ridistribuzione con l'avviso di copyright, riportato qui sopra.
+The OFL texts for the fonts are in umt/dati/caratteri/. Icons and the Wolmuti logo are original works
+of wolmuti and are not covered by the GPL.

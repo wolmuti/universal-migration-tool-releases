@@ -1,0 +1,55 @@
+WOLMUTI MIGRATION TOOL (BETA)
+CONDIÇÕES DE UTILIZAÇÃO DA VERSÃO BETA E EXCLUSÃO DE RESPONSABILIDADE
+Versão das condições: 2 - 30 de dezembro de 2026
+
+Ao instalar, abrir ou usar o Wolmuti Migration Tool (o «Software») aceitas estas condições. Se não as aceitas, não uses o Software.
+
+1. TITULAR
+O Software é desenvolvido e distribuído com o nome wolmuti por Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Itália, IVA IT04244390284 («wolmuti», «nós»). Contactos: support@wolmuti.com - site: wolmuti.com.
+
+2. LICENÇA
+O Software é gratuito. O código-fonte é distribuído com a licença GNU General Public License versão 3 (GPL v3), incluída no ficheiro LICENSE: podes usá-lo, estudá-lo, modificá-lo e redistribuí-lo nas condições da GPL. Estas condições regulam a utilização da versão beta distribuída pela wolmuti e não limitam os direitos que a GPL te reconhece. O nome e o logótipo wolmuti não são licenciados.
+
+3. VERSÃO BETA
+O Software é uma versão BETA, isto é, de teste e ainda em desenvolvimento. Pode conter erros, funcionar de forma diferente do previsto, não copiar todos os ficheiros ou definições, tornar lento ou bloquear o computador e causar a perda ou a danificação de dados, perfis de utilizador ou definições do sistema.
+
+4. CÓPIAS DE SEGURANÇA OBRIGATÓRIAS
+Antes de usar o Software faz uma cópia de segurança completa dos dados do computador antigo e do novo num suporte externo e verifica que se consegue ler. As funções que alteram o sistema (associação a um domínio Active Directory ou Microsoft Entra ID, saída do domínio, reatribuição ou cópia completa de um perfil de utilizador, criação de contas, instalação de programas) atuam sobre o registo do Windows, as permissões e a configuração do computador: usa-as só se souberes o que fazem, de preferência depois de as experimentares numa máquina de teste, e guarda um ponto de restauro do sistema.
+
+5. NENHUMA GARANTIA
+O Software é fornecido gratuitamente «tal como está» e «conforme disponível». Nos limites máximos permitidos por lei, a wolmuti não presta qualquer garantia, expressa ou implícita, incluindo garantias de funcionamento sem erros ou interrupções, de integralidade da migração, de adequação a um fim específico, de compatibilidade com o teu computador, o teu domínio ou outros programas.
+
+6. LIMITAÇÃO DE RESPONSABILIDADE
+Nos limites máximos permitidos por lei, a wolmuti, os seus titulares, colaboradores e fornecedores não são responsáveis por danos, diretos ou indiretos, resultantes da instalação, da utilização ou da impossibilidade de utilizar o Software, incluindo por exemplo: perda, alteração ou divulgação de dados, documentos, e-mails, palavras-passe ou perfis de utilizador; danos no computador, no sistema operativo, no domínio ou noutros programas; impossibilidade de aceder a uma conta ou a um computador; interrupção da atividade, lucros cessantes ou danos de imagem. Ficam ressalvados os casos de dolo ou culpa grave e qualquer outro caso em que a responsabilidade não possa ser excluída ou limitada por lei, incluindo os direitos imperativos dos consumidores.
+
+7. RESPONSABILIDADE DO UTILIZADOR
+És responsável pela escolha do que migras, pelas cópias de segurança, pela guarda do pacote de migração (contém dados pessoais e, se os escolheres, palavras-passe e chaves guardadas), pela palavra-passe que o protege e pelas credenciais de domínio que introduzes. Se perderes a palavra-passe do pacote, os dados não são recuperáveis. Se migrares dados de outras pessoas (por exemplo como técnico para um cliente) tens de estar autorizado a fazê-lo.
+
+8. ASSINATURA DOS EXECUTÁVEIS
+Nesta fase beta os executáveis para Windows, macOS e Linux AINDA NÃO têm assinatura digital. Por isso o Windows (SmartScreen) e o macOS (Gatekeeper) podem mostrar um aviso como «editor desconhecido» ou «programador não identificado»: é normal nos programas não assinados. Os executáveis terão assinatura digital (Windows) e serão assinados e notarizados pela Apple (macOS) com a versão final. Transfere o Software apenas de wolmuti.com: a wolmuti não responde por cópias obtidas noutras fontes ou modificadas por terceiros.
+
+9. DADOS, ESTATÍSTICAS E COMUNICAÇÕES
+a) Os dados que migras ficam nos teus computadores e no suporte que escolheres: a wolmuti não os recebe.
+b) Em cada instalação ou atualização, no primeiro arranque, o Software envia à wolmuti uma mensagem anónima usada apenas para estatísticas internas: nome e versão do programa, versão anterior, sistema operativo, arquitetura do processador, idioma e país definido nas definições regionais do computador. O endereço IP não é registado e a mensagem não contém identificadores. Podes desativá-la em Definições › Privacidade.
+c) As estatísticas de utilização diárias (com um código de instalação aleatório) só são enviadas se as ativares; podes desativá-las a qualquer momento: o código é apagado e podes também pedir a sua eliminação no servidor.
+d) O Software verifica em wolmuti.com se há uma nova versão, sem enviar dados pessoais.
+e) Se enviares uma comunicação («Assistência»), a wolmuti recebe o texto que escreves, o nome e o e-mail que indicares (opcionais), a versão e o sistema operativo e, só se o escolheres, o registo de erros do programa. Usamos estes dados apenas para responder e melhorar o Software. Pedidos de informação ou de eliminação: support@wolmuti.com.
+
+10. COMPONENTES DE TERCEIROS
+O Software inclui componentes open source (entre os quais Python, Qt/PySide6, cryptography, regipy, tipos de letra Montserrat e Inter) distribuídos com as suas próprias licenças, que continuam válidas para esses componentes. A lista completa está em Assistência › Licença e componentes e no ficheiro THIRD-PARTY.txt.
+
+11. ALTERAÇÕES, ATUALIZAÇÕES E FIM DA BETA
+A wolmuti pode alterar, suspender ou terminar o Software ou a beta a qualquer momento e pode atualizar estas condições: as novas condições serão mostradas no programa e terão de ser aceites para continuar a usá-lo. O Software é gratuito: a wolmuti não tem obrigação de prestar assistência, correções ou atualizações.
+
+12. INDEMNIZAÇÃO
+Comprometes-te a manter a wolmuti indemne de reclamações de terceiros resultantes de uma utilização do Software contrária a estas condições ou à lei, incluindo a migração de dados de terceiros sem autorização.
+
+13. LEI APLICÁVEL E FORO
+Estas condições regem-se pela lei italiana. Para qualquer litígio é competente o foro de Pádua (Itália), salvo se fores consumidor: nesse caso é competente o foro do teu lugar de residência ou domicílio. Se uma cláusula for considerada inválida, as restantes continuam válidas.
+
+14. APROVAÇÃO ESPECÍFICA
+Nos termos dos artigos 1341 e 1342 do Código Civil italiano, o utilizador aprova especificamente as seguintes cláusulas: 3 (versão beta), 4 (cópias de segurança), 5 (nenhuma garantia), 6 (limitação de responsabilidade), 7 (responsabilidade do utilizador), 8 (assinatura dos executáveis), 11 (alterações e fim da beta), 12 (indemnização), 13 (lei aplicável e foro).
+
+Estas condições são traduzidas do italiano; em caso de diferenças prevalece o texto italiano.
+
+© 2026 Fly System di Toto Alex – wolmuti. O nome e o logótipo Wolmuti não são licenciados.
