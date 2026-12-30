@@ -1,0 +1,94 @@
+1
+00:00:00,400 --> 00:00:06,550
+Here is how to move your data with
+Wolmuti Migration Tool, step by step.
+
+2
+00:00:07,400 --> 00:00:09,650
+First make a full backup.
+
+3
+00:00:09,700 --> 00:00:16,550
+Then get an external drive with enough
+space, and close browsers and email.
+
+4
+00:00:17,400 --> 00:00:23,573
+Download the file for your system from
+wolmuti.com, extract it and start it.
+
+5
+00:00:23,623 --> 00:00:29,550
+Windows and macOS may show a warning,
+because the beta is not signed yet.
+
+6
+00:00:30,400 --> 00:00:33,415
+The first time, read the terms,
+
+7
+00:00:33,465 --> 00:00:39,050
+tick the first two boxes and
+press “Accept and continue”.
+
+8
+00:00:39,900 --> 00:00:44,550
+Start from the old computer
+and choose the first option.
+
+9
+00:00:45,400 --> 00:00:50,050
+Untick what you don't
+need, then press “Next”.
+
+10
+00:00:50,900 --> 00:00:54,173
+Choose the external drive and a password.
+
+11
+00:00:54,223 --> 00:00:58,550
+Keep it safe: without it,
+the data can't be recovered.
+
+12
+00:00:59,400 --> 00:01:04,050
+Check the preview and
+press “Start export”.
+
+13
+00:01:04,900 --> 00:01:07,402
+When the collection is complete,
+
+14
+00:01:07,452 --> 00:01:11,550
+unplug the drive and connect
+it to the new computer.
+
+15
+00:01:12,400 --> 00:01:18,550
+Start the program on the new computer
+too and choose the second option.
+
+16
+00:01:19,400 --> 00:01:26,050
+Select the package on the drive,
+press “Next” and type the password.
+
+17
+00:01:26,900 --> 00:01:33,550
+Choose what to import, check the
+preview and press “Start import”.
+
+18
+00:01:34,400 --> 00:01:41,550
+Done. The report on the Desktop lists what
+was done and what is left to do by hand.
+
+19
+00:01:42,400 --> 00:01:45,819
+If you need help, open “Guide and videos”
+
+20
+00:01:45,869 --> 00:01:50,050
+or “Support” in the program,
+or visit wolmuti.com.

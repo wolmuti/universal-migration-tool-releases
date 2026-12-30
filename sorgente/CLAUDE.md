@@ -38,6 +38,11 @@ e utenti finali. Pubblicato su wolmuti.com.
 - `umt/moduli/profilo_completo.py`: intero profilo Windows, poi associato in «Account e dominio».
 - `umt/dati/equivalenti.json`: catalogo dei programmi e degli equivalenti per ogni sistema.
 
+- Video (`docs/video/`): `genera_video.py` crea presentazione e «Come iniziare» in 5 lingue da `testi/*.json` e dalle
+  schermate vere, con il personaggio Wolmuti (`wolmuti/`, non si ridisegna), sottotitoli, miniature e testi per YouTube.
+  I file `.mp4` non vanno nel repository; `video/` contiene miniature, sottotitoli e `youtube.md`. Per ora senza voce.
+  Dopo il caricamento su YouTube si aggiornano i `video_*` di `umt/dati/wolmuti.json` («Come iniziare») e il sito.
+
 ## Regole
 - Mai sovrascrivere i file dell'utente: in caso di conflitto si rinomina «(migrato)»; le
   configurazioni sostituite restano come `.bak-umt-…`.

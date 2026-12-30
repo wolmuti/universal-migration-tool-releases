@@ -1,0 +1,100 @@
+1
+00:00:00,400 --> 00:00:06,550
+Ecco come trasferire i tuoi dati con
+Wolmuti Migration Tool, passo per passo.
+
+2
+00:00:07,400 --> 00:00:09,867
+Prima fai un backup completo.
+
+3
+00:00:09,917 --> 00:00:16,550
+Poi prepara un disco esterno con spazio
+sufficiente e chiudi browser e posta.
+
+4
+00:00:17,400 --> 00:00:23,082
+Scarica il file per il tuo sistema
+da wolmuti.com, estrailo e avvialo.
+
+5
+00:00:23,132 --> 00:00:26,602
+Windows e macOS possono
+mostrare un avviso,
+
+6
+00:00:26,652 --> 00:00:29,550
+perché la beta non è ancora firmata.
+
+7
+00:00:30,400 --> 00:00:34,616
+Al primo avvio leggi le
+condizioni, metti la spunta
+
+8
+00:00:34,666 --> 00:00:39,050
+sulle prime due caselle e
+premi «Accetta e continua».
+
+9
+00:00:39,900 --> 00:00:44,550
+Comincia dal computer vecchio
+e scegli la prima voce.
+
+10
+00:00:45,400 --> 00:00:50,050
+Togli la spunta a ciò che non
+ti serve, poi premi «Avanti».
+
+11
+00:00:50,900 --> 00:00:53,978
+Scegli il disco esterno e una password.
+
+12
+00:00:54,028 --> 00:00:58,550
+Conservala bene: senza, i dati
+non si possono recuperare.
+
+13
+00:00:59,400 --> 00:01:04,050
+Controlla l'anteprima e
+premi «Avvia esportazione».
+
+14
+00:01:04,900 --> 00:01:11,550
+Quando la raccolta è completata, scollega
+il disco e collegalo al computer nuovo.
+
+15
+00:01:12,400 --> 00:01:18,550
+Avvia il programma anche sul computer
+nuovo e scegli la seconda voce.
+
+16
+00:01:19,400 --> 00:01:26,050
+Seleziona il pacchetto sul disco,
+premi «Avanti» e scrivi la password.
+
+17
+00:01:26,900 --> 00:01:33,550
+Scegli che cosa importare, controlla
+l'anteprima e premi «Avvia importazione».
+
+18
+00:01:34,400 --> 00:01:37,989
+Finito. Il report sulla
+Scrivania dice che cosa
+
+19
+00:01:38,039 --> 00:01:41,550
+è stato fatto e che cosa
+resta da fare a mano.
+
+20
+00:01:42,400 --> 00:01:46,727
+Se ti serve aiuto, apri «Guida
+e video» o «Assistenza»
+
+21
+00:01:46,777 --> 00:01:50,050
+nel programma, oppure visita wolmuti.com.

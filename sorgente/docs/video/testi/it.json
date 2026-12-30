@@ -1,0 +1,80 @@
+{
+ "presentazione": {
+  "miniatura": [
+   "Vecchio PC\n→ PC nuovo",
+   "GRATIS"
+  ],
+  "scene": [
+   {"titolo": "Wolmuti Migration Tool", "testo": "Dal vecchio al nuovo computer.\nWindows, Mac e Linux. Gratis.", "sottotitolo": "Computer nuovo? Con Wolmuti Migration Tool porti con te i tuoi dati, gratis."},
+   {"titolo": "Due passaggi", "sottotitolo": "Bastano due passaggi: sul computer vecchio raccogli i dati, sul computer nuovo li importi."},
+   {"titolo": "Scegli che cosa portare", "sottotitolo": "Scegli che cosa portare: file, preferiti, posta, sfondo, programmi e impostazioni. Su Windows puoi copiare anche l'intero profilo utente."},
+   {"titolo": "Un pacchetto cifrato", "sottotitolo": "Tutto finisce in un pacchetto protetto da password, su un disco esterno o in una cartella di rete."},
+   {"titolo": "Prima l'anteprima", "sottotitolo": "Prima di partire vedi l'anteprima: finché non confermi, non succede nulla."},
+   {"titolo": "Un file bloccato?", "sottotitolo": "Se un file è in uso decidi tu: riprovi, lo ignori oppure annulli."},
+   {"titolo": "Sul computer nuovo", "sottotitolo": "Sul computer nuovo apri il pacchetto. Cartelle e nomi dei file si adattano al sistema, anche se è diverso."},
+   {"titolo": "Niente viene sovrascritto", "sottotitolo": "Nessun file viene sovrascritto. Alla fine un riepilogo ti dice che cosa completare a mano."},
+   {"titolo": "Profilo, account e dominio", "sottotitolo": "Su Windows assegni il profilo copiato a un account locale, Active Directory o Entra ID."},
+   {"titolo": "Il vecchio PC non si avvia più?", "sottotitolo": "Il vecchio PC non si avvia più? Collega il suo disco al nuovo computer e prendi i dati direttamente da lì."},
+   {"titolo": "Scaricalo gratis su wolmuti.com", "testo": "Versione BETA: fai sempre un backup prima di usarla.\nI programmi non sono ancora firmati digitalmente", "sottotitolo": "Scaricalo gratis su wolmuti.com. È una versione beta: fai sempre un backup prima di usarla."}
+  ],
+  "capitoli": [
+   "Wolmuti Migration Tool",
+   "Scegli che cosa portare",
+   "Pacchetto cifrato e anteprima",
+   "Sul computer nuovo",
+   "Il vecchio PC non si avvia più?"
+  ],
+  "titolo": "Passare a un nuovo PC senza perdere i dati: Windows, Mac, Linux | Wolmuti Migration Tool BETA",
+  "descrizione": "Wolmuti Migration Tool trasferisce i tuoi dati dal vecchio al nuovo computer, anche tra sistemi diversi: Windows, macOS e Linux, in tutte le direzioni. È gratuito e open source (GPL v3). Prima si chiamava Universal Migration Tool."
+ },
+ "come-iniziare": {
+  "miniatura": [
+   "Come\niniziare",
+   "PASSO PER PASSO"
+  ],
+  "scene": [
+   {"titolo": "Come iniziare", "testo": "Trasferisci i tuoi dati con Wolmuti Migration Tool, passo per passo", "sottotitolo": "Ecco come trasferire i tuoi dati con Wolmuti Migration Tool, passo per passo."},
+   {"titolo": "Prima di partire", "testo": "Fai un backup completo.\nPrepara un disco esterno con spazio sufficiente.\nChiudi browser e posta", "sottotitolo": "Prima fai un backup completo. Poi prepara un disco esterno con spazio sufficiente e chiudi browser e posta."},
+   {"titolo": "Scarica il programma", "testo": "Vai su wolmuti.com.\nEstrai il file e avvialo: non si installa", "sottotitolo": "Scarica il file per il tuo sistema da wolmuti.com, estrailo e avvialo. Windows e macOS possono mostrare un avviso, perché la beta non è ancora firmata."},
+   {"titolo": "Accetta le condizioni", "sottotitolo": "Al primo avvio leggi le condizioni, metti la spunta sulle prime due caselle e premi «Accetta e continua»."},
+   {"titolo": "1. Sul computer vecchio", "sottotitolo": "Comincia dal computer vecchio e scegli la prima voce."},
+   {"titolo": "2. Scegli che cosa portare", "sottotitolo": "Togli la spunta a ciò che non ti serve, poi premi «Avanti»."},
+   {"titolo": "3. Disco e password", "sottotitolo": "Scegli il disco esterno e una password. Conservala bene: senza, i dati non si possono recuperare."},
+   {"titolo": "4. Controlla e avvia", "sottotitolo": "Controlla l'anteprima e premi «Avvia esportazione»."},
+   {"titolo": "5. Cambia computer", "sottotitolo": "Quando la raccolta è completata, scollega il disco e collegalo al computer nuovo."},
+   {"titolo": "6. Sul computer nuovo", "sottotitolo": "Avvia il programma anche sul computer nuovo e scegli la seconda voce."},
+   {"titolo": "7. Apri il pacchetto", "sottotitolo": "Seleziona il pacchetto sul disco, premi «Avanti» e scrivi la password."},
+   {"titolo": "8. Importa", "sottotitolo": "Scegli che cosa importare, controlla l'anteprima e premi «Avvia importazione»."},
+   {"titolo": "9. Finito", "sottotitolo": "Finito. Il report sulla Scrivania dice che cosa è stato fatto e che cosa resta da fare a mano."},
+   {"titolo": "Serve aiuto?", "testo": "Apri «Guida e video» o «Assistenza» nel programma, oppure visita wolmuti.com", "sottotitolo": "Se ti serve aiuto, apri «Guida e video» o «Assistenza» nel programma, oppure visita wolmuti.com."}
+  ],
+  "capitoli": [
+   "Prima di partire",
+   "Scarica e avvia",
+   "Sul computer vecchio",
+   "Disco, password e anteprima",
+   "Sul computer nuovo",
+   "Il report e l'assistenza"
+  ],
+  "titolo": "Come trasferire i dati sul nuovo PC, passo per passo | Wolmuti Migration Tool BETA",
+  "descrizione": "Guida passo per passo a Wolmuti Migration Tool: raccogli i dati sul vecchio computer, collega il disco al nuovo e importali. Funziona tra Windows, macOS e Linux. È gratuito e open source (GPL v3)."
+ },
+ "youtube": {
+  "scarica": "Scarica gratis:",
+  "capitoli": "Capitoli",
+  "fa": "Che cosa fa",
+  "punti": [
+   "file personali, preferiti e profili dei browser, posta (Thunderbird, PST), sfondo e font",
+   "programmi: propone l'equivalente per il nuovo sistema e lo installa (winget, Homebrew, Flatpak), con le impostazioni supportate",
+   "Windows: copia l'intero profilo utente (AppData compresa) e lo assegna a un account locale, Active Directory o Entra ID",
+   "legge i dati anche dal disco di un PC che non si avvia più",
+   "pacchetto cifrato AES-256 con password, anteprima prima di ogni operazione, nessun file sovrascritto",
+   "italiano, inglese, francese, portoghese e spagnolo"
+  ],
+  "avviso": "⚠️ Versione BETA: fai sempre un backup completo prima di usarla. Il programma è fornito senza garanzie e wolmuti non risponde di perdite di dati o danni (vedi le condizioni d'uso). I programmi non sono ancora firmati digitalmente: Windows e macOS possono mostrare un avviso. La firma arriverà con la versione definitiva.",
+  "aiuto": "Assistenza: support@wolmuti.com o la voce «Assistenza» nel programma",
+  "tag": "trasferire dati nuovo pc, migrazione dati, cambiare computer, migrazione profilo utente, da windows a mac, da windows a linux, active directory, entra id, backup, software gratis, open source, wolmuti, wolmuti migration tool",
+  "ia": "Personaggio creato con l'intelligenza artificiale. I dati mostrati sono di fantasia.",
+  "hashtag": "#nuovocomputer #Windows #Mac #Linux #opensource"
+ }
+}

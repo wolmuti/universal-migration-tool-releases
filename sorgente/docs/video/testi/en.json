@@ -1,0 +1,80 @@
+{
+ "presentazione": {
+  "miniatura": [
+   "Old PC\n→ new PC",
+   "FREE"
+  ],
+  "scene": [
+   {"titolo": "Wolmuti Migration Tool", "testo": "From the old to the new computer.\nWindows, Mac and Linux. Free.", "sottotitolo": "New computer? With Wolmuti Migration Tool you take your data with you, for free."},
+   {"titolo": "Two steps", "sottotitolo": "It takes two steps: collect the data on the old computer, then import it on the new one."},
+   {"titolo": "Choose what to bring", "sottotitolo": "Choose what to bring: files, bookmarks, email, wallpaper, programs and settings. On Windows you can also copy the whole user profile."},
+   {"titolo": "An encrypted package", "sottotitolo": "Everything goes into a password-protected package, on an external drive or in a network folder."},
+   {"titolo": "Preview first", "sottotitolo": "Before starting you see a preview: nothing happens until you confirm."},
+   {"titolo": "A locked file?", "sottotitolo": "If a file is in use, you decide: retry, skip it or cancel."},
+   {"titolo": "On the new computer", "sottotitolo": "On the new computer, open the package. Folders and file names adapt to the system, even a different one."},
+   {"titolo": "Nothing is overwritten", "sottotitolo": "No file is overwritten. At the end, a summary tells you what to finish by hand."},
+   {"titolo": "Profile, account and domain", "sottotitolo": "On Windows you can assign the copied profile to a local, Active Directory or Entra ID account."},
+   {"titolo": "Old PC won't start?", "sottotitolo": "Old PC won't start? Connect its disk to the new computer and take the data straight from there."},
+   {"titolo": "Download it free at wolmuti.com", "testo": "BETA version: always make a backup before using it.\nThe programs are not digitally signed yet", "sottotitolo": "Download it free at wolmuti.com. It is a beta version: always make a backup before using it."}
+  ],
+  "capitoli": [
+   "Wolmuti Migration Tool",
+   "Choose what to bring",
+   "Encrypted package and preview",
+   "On the new computer",
+   "Old PC won't start?"
+  ],
+  "titolo": "Move to a new PC without losing data: Windows, Mac, Linux | Wolmuti Migration Tool BETA",
+  "descrizione": "Wolmuti Migration Tool moves your data from the old computer to the new one, even across different systems: Windows, macOS and Linux, in every direction. It is free and open source (GPL v3). It was formerly called Universal Migration Tool."
+ },
+ "come-iniziare": {
+  "miniatura": [
+   "Getting\nstarted",
+   "STEP BY STEP"
+  ],
+  "scene": [
+   {"titolo": "Getting started", "testo": "Move your data with Wolmuti Migration Tool, step by step", "sottotitolo": "Here is how to move your data with Wolmuti Migration Tool, step by step."},
+   {"titolo": "Before you start", "testo": "Make a full backup.\nGet an external drive with enough space.\nClose browsers and email", "sottotitolo": "First make a full backup. Then get an external drive with enough space, and close browsers and email."},
+   {"titolo": "Download the program", "testo": "Go to wolmuti.com.\nExtract the file and start it: no installation", "sottotitolo": "Download the file for your system from wolmuti.com, extract it and start it. Windows and macOS may show a warning, because the beta is not signed yet."},
+   {"titolo": "Accept the terms", "sottotitolo": "The first time, read the terms, tick the first two boxes and press “Accept and continue”."},
+   {"titolo": "1. On the old computer", "sottotitolo": "Start from the old computer and choose the first option."},
+   {"titolo": "2. Choose what to bring", "sottotitolo": "Untick what you don't need, then press “Next”."},
+   {"titolo": "3. Drive and password", "sottotitolo": "Choose the external drive and a password. Keep it safe: without it, the data can't be recovered."},
+   {"titolo": "4. Check and start", "sottotitolo": "Check the preview and press “Start export”."},
+   {"titolo": "5. Switch computers", "sottotitolo": "When the collection is complete, unplug the drive and connect it to the new computer."},
+   {"titolo": "6. On the new computer", "sottotitolo": "Start the program on the new computer too and choose the second option."},
+   {"titolo": "7. Open the package", "sottotitolo": "Select the package on the drive, press “Next” and type the password."},
+   {"titolo": "8. Import", "sottotitolo": "Choose what to import, check the preview and press “Start import”."},
+   {"titolo": "9. Done", "sottotitolo": "Done. The report on the Desktop lists what was done and what is left to do by hand."},
+   {"titolo": "Need help?", "testo": "Open “Guide and videos” or “Support” in the program, or visit wolmuti.com", "sottotitolo": "If you need help, open “Guide and videos” or “Support” in the program, or visit wolmuti.com."}
+  ],
+  "capitoli": [
+   "Before you start",
+   "Download and start",
+   "On the old computer",
+   "Drive, password and preview",
+   "On the new computer",
+   "Report and support"
+  ],
+  "titolo": "How to transfer your data to a new PC, step by step | Wolmuti Migration Tool BETA",
+  "descrizione": "A step-by-step guide to Wolmuti Migration Tool: collect the data on the old computer, connect the drive to the new one and import it. It works across Windows, macOS and Linux. It is free and open source (GPL v3)."
+ },
+ "youtube": {
+  "scarica": "Free download:",
+  "capitoli": "Chapters",
+  "fa": "What it does",
+  "punti": [
+   "personal files, browser bookmarks and profiles, email (Thunderbird, PST), wallpaper and fonts",
+   "programs: suggests the equivalent for the new system and installs it (winget, Homebrew, Flatpak), with the supported settings",
+   "Windows: copies the whole user profile (AppData included) and assigns it to a local, Active Directory or Entra ID account",
+   "also reads the data from the disk of a PC that no longer starts",
+   "AES-256 encrypted package with password, preview before every operation, no file overwritten",
+   "Italian, English, French, Portuguese and Spanish"
+  ],
+  "avviso": "⚠️ BETA version: always make a full backup before using it. The program comes without warranty and wolmuti is not liable for data loss or damage (see the terms of use). The programs are not digitally signed yet: Windows and macOS may show a warning. Signing will come with the final release.",
+  "aiuto": "Support: support@wolmuti.com or “Support” in the program",
+  "tag": "transfer data to new pc, data migration, new computer, user profile migration, windows to mac, windows to linux, active directory, entra id, backup, free software, open source, wolmuti, wolmuti migration tool",
+  "ia": "Character created with artificial intelligence. The data shown is fictional.",
+  "hashtag": "#newcomputer #Windows #Mac #Linux #opensource"
+ }
+}

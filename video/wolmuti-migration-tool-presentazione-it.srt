@@ -1,0 +1,88 @@
+1
+00:00:00,400 --> 00:00:06,550
+Computer nuovo? Con Wolmuti Migration
+Tool porti con te i tuoi dati, gratis.
+
+2
+00:00:07,400 --> 00:00:12,454
+Bastano due passaggi: sul
+computer vecchio raccogli i dati,
+
+3
+00:00:12,504 --> 00:00:15,050
+sul computer nuovo li importi.
+
+4
+00:00:15,900 --> 00:00:22,603
+Scegli che cosa portare: file, preferiti,
+posta, sfondo, programmi e impostazioni.
+
+5
+00:00:22,653 --> 00:00:27,050
+Su Windows puoi copiare anche
+l'intero profilo utente.
+
+6
+00:00:27,900 --> 00:00:31,898
+Tutto finisce in un pacchetto
+protetto da password,
+
+7
+00:00:31,948 --> 00:00:35,550
+su un disco esterno o in
+una cartella di rete.
+
+8
+00:00:36,400 --> 00:00:43,050
+Prima di partire vedi l'anteprima:
+finché non confermi, non succede nulla.
+
+9
+00:00:43,900 --> 00:00:50,050
+Se un file è in uso decidi tu:
+riprovi, lo ignori oppure annulli.
+
+10
+00:00:50,900 --> 00:00:54,092
+Sul computer nuovo apri il pacchetto.
+
+11
+00:00:54,142 --> 00:01:00,050
+Cartelle e nomi dei file si adattano
+al sistema, anche se è diverso.
+
+12
+00:01:00,900 --> 00:01:03,184
+Nessun file viene sovrascritto.
+
+13
+00:01:03,234 --> 00:01:07,550
+Alla fine un riepilogo ti dice
+che cosa completare a mano.
+
+14
+00:01:08,400 --> 00:01:13,206
+Su Windows assegni il profilo
+copiato a un account locale,
+
+15
+00:01:13,256 --> 00:01:15,550
+Active Directory o Entra ID.
+
+16
+00:01:16,400 --> 00:01:18,771
+Il vecchio PC non si avvia più?
+
+17
+00:01:18,821 --> 00:01:24,550
+Collega il suo disco al nuovo computer
+e prendi i dati direttamente da lì.
+
+18
+00:01:25,400 --> 00:01:28,266
+Scaricalo gratis su wolmuti.com.
+
+19
+00:01:28,316 --> 00:01:33,550
+È una versione beta: fai sempre
+un backup prima di usarla.

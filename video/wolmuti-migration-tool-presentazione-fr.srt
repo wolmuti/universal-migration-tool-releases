@@ -1,0 +1,101 @@
+1
+00:00:00,400 --> 00:00:06,550
+Nouvel ordinateur ? Avec Wolmuti Migration
+Tool, emporte tes données, gratuitement.
+
+2
+00:00:07,400 --> 00:00:12,610
+Deux étapes suffisent : collecte les
+données sur l'ancien ordinateur,
+
+3
+00:00:12,660 --> 00:00:15,050
+puis importe-les sur le nouveau.
+
+4
+00:00:15,900 --> 00:00:18,945
+Choisis quoi emporter : fichiers, favoris,
+
+5
+00:00:18,995 --> 00:00:22,482
+e-mails, fond d'écran,
+programmes et paramètres.
+
+6
+00:00:22,532 --> 00:00:27,050
+Sous Windows, tu peux aussi copier
+tout le profil utilisateur.
+
+7
+00:00:27,900 --> 00:00:31,817
+Tout va dans un paquet
+protégé par un mot de passe,
+
+8
+00:00:31,867 --> 00:00:35,550
+sur un disque externe ou
+dans un dossier réseau.
+
+9
+00:00:36,400 --> 00:00:39,461
+Avant de commencer, tu vois un aperçu :
+
+10
+00:00:39,511 --> 00:00:43,050
+rien n'est fait tant que
+tu ne confirmes pas.
+
+11
+00:00:43,900 --> 00:00:50,050
+Si un fichier est utilisé, c'est toi qui
+décides : réessayer, l'ignorer ou annuler.
+
+12
+00:00:50,900 --> 00:00:54,153
+Sur le nouvel ordinateur, ouvre le paquet.
+
+13
+00:00:54,203 --> 00:01:00,050
+Les dossiers et les noms de fichiers
+s'adaptent au système, même différent.
+
+14
+00:01:00,900 --> 00:01:02,929
+Aucun fichier n'est écrasé.
+
+15
+00:01:02,979 --> 00:01:07,550
+À la fin, un résumé te dit ce
+qu'il reste à faire à la main.
+
+16
+00:01:08,400 --> 00:01:13,122
+Sous Windows, attribue le
+profil copié à un compte local,
+
+17
+00:01:13,172 --> 00:01:15,550
+Active Directory ou Entra ID.
+
+18
+00:01:16,400 --> 00:01:18,593
+L'ancien PC ne démarre plus ?
+
+19
+00:01:18,643 --> 00:01:21,920
+Branche son disque sur
+le nouvel ordinateur
+
+20
+00:01:21,970 --> 00:01:24,550
+et prends les données directement.
+
+21
+00:01:25,400 --> 00:01:28,773
+Télécharge-le gratuitement
+sur wolmuti.com.
+
+22
+00:01:28,823 --> 00:01:33,550
+C'est une version bêta : fais
+toujours une sauvegarde avant.
