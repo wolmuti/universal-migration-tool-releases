@@ -1,0 +1,85 @@
+1
+00:00:00,400 --> 00:00:06,550
+¿Ordenador nuevo? Con Wolmuti Migration
+Tool te llevas tus datos, gratis.
+
+2
+00:00:07,400 --> 00:00:10,504
+Bastan dos pasos: recoge los datos
+
+3
+00:00:10,554 --> 00:00:15,050
+en el ordenador antiguo e
+impórtalos en el nuevo.
+
+4
+00:00:15,900 --> 00:00:21,974
+Elige qué llevarte: archivos, favoritos,
+correo, fondo, programas y ajustes.
+
+5
+00:00:22,024 --> 00:00:27,050
+En Windows también puedes copiar
+el perfil de usuario completo.
+
+6
+00:00:27,900 --> 00:00:31,827
+Todo va en un paquete
+protegido con contraseña,
+
+7
+00:00:31,877 --> 00:00:35,550
+en un disco externo o
+en una carpeta de red.
+
+8
+00:00:36,400 --> 00:00:43,050
+Antes de empezar ves una vista previa:
+no pasa nada hasta que confirmes.
+
+9
+00:00:43,900 --> 00:00:50,050
+Si un archivo está en uso, tú decides:
+reintentar, omitirlo o cancelar.
+
+10
+00:00:50,900 --> 00:00:53,744
+En el ordenador nuevo, abre el paquete.
+
+11
+00:00:53,794 --> 00:00:56,860
+Las carpetas y los nombres de los archivos
+
+12
+00:00:56,910 --> 00:01:00,050
+se adaptan al sistema,
+aunque sea distinto.
+
+13
+00:01:00,900 --> 00:01:07,550
+Ningún archivo se sobrescribe. Al final,
+un resumen te dice qué completar a mano.
+
+14
+00:01:08,400 --> 00:01:15,550
+En Windows, asigna el perfil copiado a una
+cuenta local, Active Directory o Entra ID.
+
+15
+00:01:16,400 --> 00:01:18,853
+¿El PC antiguo ya no arranca?
+
+16
+00:01:18,903 --> 00:01:24,550
+Conecta su disco al ordenador nuevo
+y toma los datos directamente.
+
+17
+00:01:25,400 --> 00:01:29,567
+Descárgalo gratis en wolmuti.com.
+Es una versión beta:
+
+18
+00:01:29,617 --> 00:01:33,550
+haz siempre una copia de
+seguridad antes de usarla.

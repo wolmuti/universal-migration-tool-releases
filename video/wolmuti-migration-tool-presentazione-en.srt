@@ -1,0 +1,84 @@
+1
+00:00:00,400 --> 00:00:06,550
+New computer? With Wolmuti Migration Tool
+you take your data with you, for free.
+
+2
+00:00:07,400 --> 00:00:12,395
+It takes two steps: collect
+the data on the old computer,
+
+3
+00:00:12,445 --> 00:00:15,050
+then import it on the new one.
+
+4
+00:00:15,900 --> 00:00:22,638
+Choose what to bring: files, bookmarks,
+email, wallpaper, programs and settings.
+
+5
+00:00:22,688 --> 00:00:27,050
+On Windows you can also copy
+the whole user profile.
+
+6
+00:00:27,900 --> 00:00:31,946
+Everything goes into a
+password-protected package,
+
+7
+00:00:31,996 --> 00:00:35,550
+on an external drive or
+in a network folder.
+
+8
+00:00:36,400 --> 00:00:43,050
+Before starting you see a preview:
+nothing happens until you confirm.
+
+9
+00:00:43,900 --> 00:00:50,050
+If a file is in use, you decide:
+retry, skip it or cancel.
+
+10
+00:00:50,900 --> 00:00:54,244
+On the new computer, open the package.
+
+11
+00:00:54,294 --> 00:01:00,050
+Folders and file names adapt to
+the system, even a different one.
+
+12
+00:01:00,900 --> 00:01:07,550
+No file is overwritten. At the end, a
+summary tells you what to finish by hand.
+
+13
+00:01:08,400 --> 00:01:12,685
+On Windows you can assign the
+copied profile to a local,
+
+14
+00:01:12,735 --> 00:01:15,550
+Active Directory or Entra ID account.
+
+15
+00:01:16,400 --> 00:01:18,007
+Old PC won't start?
+
+16
+00:01:18,057 --> 00:01:24,550
+Connect its disk to the new computer
+and take the data straight from there.
+
+17
+00:01:25,400 --> 00:01:28,234
+Download it free at wolmuti.com.
+
+18
+00:01:28,284 --> 00:01:33,550
+It is a beta version: always
+make a backup before using it.

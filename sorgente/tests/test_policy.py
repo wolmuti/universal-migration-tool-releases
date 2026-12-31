@@ -110,3 +110,16 @@ def test_finestra_errore_copia(monkeypatch):
     f = Finta(); f.setStyleSheet(gui_tema.foglio_di_stile("chiaro"))
     gui.Finestra._chiedi_errore(f, "/x/Preventivo.docx", "msg")
     assert "Caminho: /x/Preventivo.docx" in visti["testo"] and visti["tagliati"] == []
+
+
+def test_testi_dei_video():
+    """Policy 13 e 17: video in 5 lingue, stesse scene e capitoli, con il nome nuovo."""
+    cartella = RADICE / "docs" / "video" / "testi"
+    t = {l: json.loads((cartella / f"{l}.json").read_text(encoding="utf-8")) for l in ("it", "en", "fr", "pt", "es")}
+    for lingua, voci in t.items():
+        for video in ("presentazione", "come-iniziare"):
+            v, it = voci[video], t["it"][video]
+            assert [set(s) for s in v["scene"]] == [set(s) for s in it["scene"]], (lingua, video)
+            assert len(v["capitoli"]) == len(it["capitoli"]), (lingua, video)
+            assert "Wolmuti Migration Tool" in v["titolo"] and len(v["titolo"]) <= 100, (lingua, video)
+            assert "Universal" not in json.dumps(v["scene"]) + v["titolo"], (lingua, video)

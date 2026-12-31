@@ -1,0 +1,95 @@
+1
+00:00:00,400 --> 00:00:06,550
+Así se transfieren tus datos con
+Wolmuti Migration Tool, paso a paso.
+
+2
+00:00:07,400 --> 00:00:10,668
+Primero haz una copia
+de seguridad completa.
+
+3
+00:00:10,718 --> 00:00:16,550
+Prepara un disco externo con espacio
+suficiente y cierra navegadores y correo.
+
+4
+00:00:17,400 --> 00:00:23,285
+Descarga el archivo para tu sistema
+en wolmuti.com, extráelo e inícialo.
+
+5
+00:00:23,335 --> 00:00:29,550
+Windows y macOS pueden mostrar un aviso,
+porque la beta aún no está firmada.
+
+6
+00:00:30,400 --> 00:00:33,546
+La primera vez, lee las condiciones,
+
+7
+00:00:33,596 --> 00:00:39,050
+marca las dos primeras casillas
+y pulsa «Aceptar y continuar».
+
+8
+00:00:39,900 --> 00:00:44,550
+Empieza por el ordenador antiguo
+y elige la primera opción.
+
+9
+00:00:45,400 --> 00:00:50,050
+Desmarca lo que no necesites
+y pulsa «Siguiente».
+
+10
+00:00:50,900 --> 00:00:54,025
+Elige el disco externo y una contraseña.
+
+11
+00:00:54,075 --> 00:00:58,550
+Guárdala bien: sin ella no se
+pueden recuperar los datos.
+
+12
+00:00:59,400 --> 00:01:04,050
+Comprueba la vista previa y
+pulsa «Iniciar exportación».
+
+13
+00:01:04,900 --> 00:01:11,550
+Cuando termine la recogida, desconecta
+el disco y conéctalo al ordenador nuevo.
+
+14
+00:01:12,400 --> 00:01:18,550
+Inicia el programa también en el ordenador
+nuevo y elige la segunda opción.
+
+15
+00:01:19,400 --> 00:01:26,050
+Selecciona el paquete en el disco, pulsa
+«Siguiente» y escribe la contraseña.
+
+16
+00:01:26,900 --> 00:01:33,550
+Elige qué importar, comprueba la vista
+previa y pulsa «Iniciar importación».
+
+17
+00:01:34,400 --> 00:01:37,693
+Listo. El informe en el Escritorio dice
+
+18
+00:01:37,743 --> 00:01:41,550
+qué se ha hecho y qué
+queda por hacer a mano.
+
+19
+00:01:42,400 --> 00:01:45,698
+Si necesitas ayuda, abre «Guía y vídeos»
+
+20
+00:01:45,748 --> 00:01:50,050
+o «Asistencia» en el programa,
+o visita wolmuti.com.

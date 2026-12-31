@@ -1,0 +1,106 @@
+1
+00:00:00,400 --> 00:00:06,550
+Vê como transferir os teus dados com o
+Wolmuti Migration Tool, passo a passo.
+
+2
+00:00:07,400 --> 00:00:10,771
+Primeiro faz uma cópia
+de segurança completa.
+
+3
+00:00:10,821 --> 00:00:16,550
+Prepara um disco externo com espaço
+suficiente e fecha navegadores e e-mail.
+
+4
+00:00:17,400 --> 00:00:23,175
+Transfere o ficheiro para o teu sistema
+em wolmuti.com, extrai-o e abre-o.
+
+5
+00:00:23,225 --> 00:00:26,559
+O Windows e o macOS
+podem mostrar um aviso,
+
+6
+00:00:26,609 --> 00:00:29,550
+porque a beta ainda não está assinada.
+
+7
+00:00:30,400 --> 00:00:33,529
+No primeiro arranque, lê as condições,
+
+8
+00:00:33,579 --> 00:00:39,050
+marca as duas primeiras caixas e
+carrega em «Aceitar e continuar».
+
+9
+00:00:39,900 --> 00:00:44,550
+Começa pelo computador antigo
+e escolhe a primeira opção.
+
+10
+00:00:45,400 --> 00:00:50,050
+Desmarca o que não precisas
+e carrega em «Seguinte».
+
+11
+00:00:50,900 --> 00:00:54,493
+Escolhe o disco externo
+e uma palavra-passe.
+
+12
+00:00:54,543 --> 00:00:58,550
+Guarda-a bem: sem ela, os
+dados não se recuperam.
+
+13
+00:00:59,400 --> 00:01:04,050
+Verifica a pré-visualização e
+carrega em «Iniciar exportação».
+
+14
+00:01:04,900 --> 00:01:11,550
+Quando a recolha terminar, desliga o
+disco e liga-o ao computador novo.
+
+15
+00:01:12,400 --> 00:01:18,550
+Abre o programa também no computador
+novo e escolhe a segunda opção.
+
+16
+00:01:19,400 --> 00:01:26,050
+Seleciona o pacote no disco, carrega em
+«Seguinte» e escreve a palavra-passe.
+
+17
+00:01:26,900 --> 00:01:28,663
+Escolhe o que importar,
+
+18
+00:01:28,713 --> 00:01:33,550
+verifica a pré-visualização e
+carrega em «Iniciar importação».
+
+19
+00:01:34,400 --> 00:01:37,950
+Concluído. O relatório
+no Ambiente de trabalho
+
+20
+00:01:38,000 --> 00:01:41,550
+diz o que foi feito e o
+que falta fazer à mão.
+
+21
+00:01:42,400 --> 00:01:45,879
+Se precisares de ajuda,
+abre «Guia e vídeos»
+
+22
+00:01:45,929 --> 00:01:50,050
+ou «Assistência» no programa,
+ou visita wolmuti.com.
