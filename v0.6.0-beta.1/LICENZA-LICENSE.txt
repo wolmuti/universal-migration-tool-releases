@@ -1,0 +1,1016 @@
+WOLMUTI MIGRATION TOOL – LICENZA / LICENSE / LICENCE / LICENÇA / LICENCIA
+© 2026 Fly System di Toto Alex – wolmuti · support@wolmuti.com · https://wolmuti.com
+In caso di differenze tra le lingue vale il testo italiano. / In case of differences the Italian text prevails.
+
+==============================================================================
+CONDIZIONI-IT.txt
+==============================================================================
+
+WOLMUTI MIGRATION TOOL (BETA)
+CONDIZIONI D'USO DELLA VERSIONE BETA ED ESCLUSIONE DI RESPONSABILITÀ
+Versione delle condizioni: 2 - 30 dicembre 2026
+
+Installando, avviando o usando Wolmuti Migration Tool (il "Software") accetti queste condizioni. Se non le accetti, non usare il Software.
+
+1. TITOLARE
+Il Software è sviluppato e distribuito con il nome wolmuti da Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, P.IVA IT04244390284 ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.
+
+2. LICENZA
+Il Software è gratuito. Il codice sorgente è distribuito con licenza GNU General Public License versione 3 (GPL v3), che trovi nel file LICENSE: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle condizioni della GPL. Queste condizioni regolano l'uso della versione beta distribuita da wolmuti e non limitano i diritti che la GPL ti riconosce. Il nome e il logo wolmuti non sono concessi in licenza.
+
+3. VERSIONE BETA
+Il Software è una versione BETA, cioè di prova e ancora in sviluppo. Può contenere errori, funzionare in modo diverso dal previsto, non copiare tutti i file o le impostazioni, rallentare o bloccare il computer e causare la perdita o il danneggiamento di dati, di profili utente o di impostazioni di sistema.
+
+4. COPIE DI SICUREZZA OBBLIGATORIE
+Prima di usare il Software fai una copia di sicurezza completa (backup) dei dati del vecchio e del nuovo computer su un supporto esterno, e verifica che sia leggibile. Le funzioni che modificano il sistema (unione a un dominio Active Directory o Microsoft Entra ID, uscita dal dominio, riassegnazione o copia completa di un profilo utente, creazione di account, installazione di programmi) agiscono sul registro di Windows, sui permessi e sulla configurazione del computer: usale solo se sai cosa fanno, preferibilmente dopo averle provate su una macchina di prova, e conserva un punto di ripristino del sistema.
+
+5. NESSUNA GARANZIA
+Il Software è fornito gratuitamente "così com'è" e "come disponibile". Nei limiti massimi consentiti dalla legge, wolmuti non fornisce alcuna garanzia, espressa o implicita, tra cui garanzie di funzionamento senza errori o interruzioni, di completezza della migrazione, di idoneità a uno scopo particolare, di compatibilità con il tuo computer, con il tuo dominio o con altri programmi.
+
+6. LIMITAZIONE DI RESPONSABILITÀ
+Nei limiti massimi consentiti dalla legge, wolmuti, i suoi titolari, collaboratori e fornitori non sono responsabili per alcun danno, diretto o indiretto, derivante dall'installazione, dall'uso o dall'impossibilità di usare il Software, compresi a titolo di esempio: perdita, alterazione o divulgazione di dati, documenti, email, password o profili utente; danni al computer, al sistema operativo, al dominio o ad altri programmi; impossibilità di accedere a un account o a un computer; interruzione dell'attività, mancato guadagno o danni d'immagine. Restano salvi i casi di dolo o colpa grave e ogni altro caso in cui la responsabilità non può essere esclusa o limitata per legge, compresi i diritti inderogabili riconosciuti ai consumatori.
+
+7. RESPONSABILITÀ DELL'UTENTE
+Sei responsabile della scelta di cosa migrare, dei backup, della custodia del pacchetto di migrazione (che contiene dati personali e, se scelti, password salvate e chiavi), della password con cui lo proteggi e delle credenziali di dominio che inserisci. Se perdi la password del pacchetto i dati non sono recuperabili. Se migri i dati di altre persone (per esempio come tecnico per un cliente) devi essere autorizzato a farlo.
+
+8. FIRMA DIGITALE DEL PROGRAMMA
+In questa fase beta gli eseguibili per Windows, macOS e Linux NON sono ancora firmati digitalmente. Per questo Windows (SmartScreen) e macOS (Gatekeeper) possono mostrare un avviso come "editore sconosciuto" o "sviluppatore non identificato": è normale per i programmi non firmati. Gli eseguibili saranno firmati digitalmente (Windows) e firmati e notarizzati da Apple (macOS) con l'uscita della versione definitiva. Scarica il Software solo da wolmuti.com: wolmuti non risponde di copie ottenute da altre fonti o modificate da terzi.
+
+9. DATI, STATISTICHE E SEGNALAZIONI
+a) I dati che migri restano sui tuoi computer e sul supporto che scegli: wolmuti non li riceve.
+b) A ogni installazione o aggiornamento, al primo avvio il Software invia a wolmuti un messaggio anonimo usato solo per statistiche interne: nome e versione del programma, versione precedente, sistema operativo, architettura del processore, lingua e il paese indicato nelle impostazioni internazionali del computer. L'indirizzo IP non viene registrato e il messaggio non contiene codici identificativi. Puoi disattivarlo in Impostazioni › Privacy.
+c) Le statistiche d'uso giornaliere (con un codice casuale dell'installazione) vengono inviate solo se le attivi tu; puoi disattivarle quando vuoi: il codice viene cancellato e puoi chiederne la cancellazione anche dal server.
+d) Il Software controlla sul sito wolmuti.com se è disponibile una nuova versione, senza inviare dati personali.
+e) Se invii una segnalazione ("Assistenza e feedback"), wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o cancellazione: support@wolmuti.com.
+
+10. COMPONENTI DI TERZE PARTI
+Il Software include componenti open source (tra cui Python, Qt/PySide6, cryptography, regipy, caratteri Montserrat e Inter) distribuiti con le rispettive licenze, che restano valide per tali componenti. L'elenco completo è in Assistenza › Licenza e componenti e nel file THIRD-PARTY.txt.
+
+11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
+wolmuti può modificare, sospendere o interrompere il Software o la versione beta in qualsiasi momento e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.
+
+12. MANLEVA
+Ti impegni a tenere indenne wolmuti da pretese di terzi derivanti da un tuo uso del Software contrario a queste condizioni o alla legge, compresa la migrazione di dati di terzi senza autorizzazione.
+
+13. LEGGE APPLICABILE E FORO
+Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro di Padova, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide.
+
+14. APPROVAZIONE SPECIFICA
+Ai sensi degli articoli 1341 e 1342 del Codice Civile, l'utente dichiara di approvare specificamente le seguenti clausole: 3 (versione beta), 4 (copie di sicurezza), 5 (nessuna garanzia), 6 (limitazione di responsabilità), 7 (responsabilità dell'utente), 8 (firma digitale), 11 (modifiche e fine della beta), 12 (manleva), 13 (legge applicabile e foro).
+
+In caso di differenze tra le traduzioni vale il testo italiano.
+
+© 2026 Fly System di Toto Alex – wolmuti. Il nome e il logo Wolmuti non sono concessi in licenza.
+
+==============================================================================
+CONDITIONS-EN.txt
+==============================================================================
+
+WOLMUTI MIGRATION TOOL (BETA)
+BETA TERMS OF USE AND DISCLAIMER OF LIABILITY
+Terms version: 2 - 30 December 2026
+
+By installing, launching or using Wolmuti Migration Tool (the "Software") you accept these terms. If you do not accept them, do not use the Software.
+
+1. OWNER
+The Software is developed and distributed under the wolmuti name by Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italy, VAT IT04244390284 ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.
+
+2. LICENSE
+The Software is free. Its source code is released under the GNU General Public License version 3 (GPL v3), included in the LICENSE file: you may use, study, modify and redistribute it under the terms of the GPL. These terms govern the use of the beta version distributed by wolmuti and do not restrict the rights granted to you by the GPL. The wolmuti name and logo are not licensed.
+
+3. BETA VERSION
+The Software is a BETA version, i.e. a test version still under development. It may contain bugs, behave unexpectedly, fail to copy some files or settings, slow down or freeze the computer and cause loss or corruption of data, user profiles or system settings.
+
+4. MANDATORY BACKUPS
+Before using the Software, make a complete backup of the data on both the old and the new computer to external storage, and check that it can be read. The features that change the system (joining an Active Directory or Microsoft Entra ID domain, leaving a domain, reassigning or fully copying a user profile, creating accounts, installing programs) act on the Windows registry, on permissions and on the computer configuration: use them only if you understand what they do, preferably after trying them on a test machine, and keep a system restore point.
+
+5. NO WARRANTY
+The Software is provided free of charge "as is" and "as available". To the maximum extent permitted by law, wolmuti gives no warranty of any kind, express or implied, including warranties of error-free or uninterrupted operation, completeness of the migration, fitness for a particular purpose, or compatibility with your computer, your domain or other software.
+
+6. LIMITATION OF LIABILITY
+To the maximum extent permitted by law, wolmuti, its owners, contributors and suppliers are not liable for any damage, direct or indirect, arising from installing, using or being unable to use the Software, including for example: loss, alteration or disclosure of data, documents, email, passwords or user profiles; damage to the computer, operating system, domain or other software; inability to access an account or a computer; business interruption, loss of profit or reputational damage. Liability for wilful misconduct or gross negligence, and any other liability that cannot be excluded or limited by law, including mandatory consumer rights, is not affected.
+
+7. USER RESPONSIBILITY
+You are responsible for choosing what to migrate, for backups, for keeping the migration package safe (it contains personal data and, if selected, saved passwords and keys), for the password protecting it and for the domain credentials you enter. If you lose the package password the data cannot be recovered. If you migrate other people's data (for example as a technician for a customer) you must be authorized to do so.
+
+8. CODE SIGNING
+During this beta the executables for Windows, macOS and Linux are NOT yet digitally signed. For this reason Windows (SmartScreen) and macOS (Gatekeeper) may show a warning such as "unknown publisher" or "unidentified developer": this is normal for unsigned programs. The executables will be digitally signed (Windows) and signed and notarized by Apple (macOS) when the final version is released. Download the Software only from wolmuti.com: wolmuti is not responsible for copies obtained elsewhere or modified by third parties.
+
+9. DATA, STATISTICS AND REPORTS
+a) The data you migrate stays on your computers and on the storage you choose: wolmuti does not receive it.
+b) Every time the Software is installed or updated, on first launch it sends wolmuti an anonymous message used only for internal statistics: program name and version, previous version, operating system, processor architecture, language and the country set in the computer's regional settings. The IP address is not recorded and the message contains no identifier. You can turn it off in Settings › Privacy.
+c) Daily usage statistics (with a random installation code) are sent only if you turn them on; you can turn them off at any time: the code is deleted and you can also ask for its deletion from the server.
+d) The Software checks wolmuti.com for a new version, without sending personal data.
+e) If you send a report ("Support & feedback"), wolmuti receives the text you write, the name and email you provide (optional), version and operating system and, only if you choose so, the program's error log. We use this data only to reply and improve the Software. Information or deletion requests: support@wolmuti.com.
+
+10. THIRD-PARTY COMPONENTS
+The Software includes open source components (including Python, Qt/PySide6, cryptography, regipy, Montserrat and Inter fonts) distributed under their own licenses, which remain in force for those components. The full list is in Support › License and components and in the THIRD-PARTY.txt file.
+
+11. CHANGES, UPDATES AND END OF BETA
+wolmuti may change, suspend or discontinue the Software or the beta at any time and may update these terms: the new terms will be shown in the program and must be accepted to keep using it. The Software is free: wolmuti has no obligation to provide support, fixes or updates.
+
+12. INDEMNITY
+You agree to hold wolmuti harmless from third-party claims arising from your use of the Software in breach of these terms or of the law, including migrating third-party data without authorization.
+
+13. GOVERNING LAW AND JURISDICTION
+These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of Padua (Italy), unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid.
+
+14. SPECIFIC APPROVAL
+Pursuant to articles 1341 and 1342 of the Italian Civil Code, the user specifically approves the following clauses: 3 (beta version), 4 (backups), 5 (no warranty), 6 (limitation of liability), 7 (user responsibility), 8 (code signing), 11 (changes and end of beta), 12 (indemnity), 13 (governing law and jurisdiction).
+
+These terms are also available in Italian, French, Portuguese and Spanish; in case of differences the Italian text prevails.
+
+© 2026 Fly System di Toto Alex – wolmuti. The Wolmuti name and logo are not licensed.
+
+==============================================================================
+CONDITIONS-FR.txt
+==============================================================================
+
+WOLMUTI MIGRATION TOOL (BETA)
+CONDITIONS D'UTILISATION DE LA VERSION BÊTA ET EXCLUSION DE RESPONSABILITÉ
+Version des conditions : 2 - 30 décembre 2026
+
+En installant, lançant ou utilisant Wolmuti Migration Tool (le « Logiciel ») tu acceptes ces conditions. Si tu ne les acceptes pas, n'utilise pas le Logiciel.
+
+1. TITULAIRE
+Le Logiciel est développé et distribué sous le nom wolmuti par Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italie, TVA IT04244390284 (« wolmuti », « nous »). Contact : support@wolmuti.com - site : wolmuti.com.
+
+2. LICENCE
+Le Logiciel est gratuit. Son code source est distribué sous la licence GNU General Public License version 3 (GPL v3), fournie dans le fichier LICENSE : tu peux l'utiliser, l'étudier, le modifier et le redistribuer selon les conditions de la GPL. Ces conditions régissent l'utilisation de la version bêta distribuée par wolmuti et ne limitent pas les droits que la GPL te reconnaît. Le nom et le logo wolmuti ne sont pas concédés sous licence.
+
+3. VERSION BÊTA
+Le Logiciel est une version BÊTA, c'est-à-dire d'essai et encore en développement. Il peut contenir des erreurs, fonctionner autrement que prévu, ne pas copier tous les fichiers ou paramètres, ralentir ou bloquer l'ordinateur et provoquer la perte ou l'altération de données, de profils utilisateur ou de paramètres système.
+
+4. SAUVEGARDES OBLIGATOIRES
+Avant d'utiliser le Logiciel, fais une sauvegarde complète des données de l'ancien et du nouvel ordinateur sur un support externe et vérifie qu'elle est lisible. Les fonctions qui modifient le système (jonction à un domaine Active Directory ou Microsoft Entra ID, sortie du domaine, réattribution ou copie complète d'un profil utilisateur, création de comptes, installation de programmes) agissent sur le registre de Windows, les autorisations et la configuration de l'ordinateur : utilise-les seulement si tu sais ce qu'elles font, de préférence après les avoir essayées sur une machine de test, et garde un point de restauration du système.
+
+5. AUCUNE GARANTIE
+Le Logiciel est fourni gratuitement « tel quel » et « selon disponibilité ». Dans les limites maximales permises par la loi, wolmuti ne fournit aucune garantie, expresse ou implicite, notamment de fonctionnement sans erreurs ni interruptions, d'exhaustivité de la migration, d'adéquation à un usage particulier, de compatibilité avec ton ordinateur, ton domaine ou d'autres programmes.
+
+6. LIMITATION DE RESPONSABILITÉ
+Dans les limites maximales permises par la loi, wolmuti, ses titulaires, collaborateurs et fournisseurs ne sont pas responsables des dommages, directs ou indirects, découlant de l'installation, de l'utilisation ou de l'impossibilité d'utiliser le Logiciel, notamment : perte, altération ou divulgation de données, documents, e-mails, mots de passe ou profils utilisateur ; dommages à l'ordinateur, au système d'exploitation, au domaine ou à d'autres programmes ; impossibilité d'accéder à un compte ou à un ordinateur ; interruption d'activité, manque à gagner ou atteinte à l'image. Restent réservés les cas de dol ou de faute grave et tout autre cas où la responsabilité ne peut pas être exclue ou limitée par la loi, y compris les droits impératifs des consommateurs.
+
+7. RESPONSABILITÉ DE L'UTILISATEUR
+Tu es responsable du choix de ce que tu migres, des sauvegardes, de la garde du paquet de migration (il contient des données personnelles et, si tu les as choisis, des mots de passe et des clés enregistrés), du mot de passe qui le protège et des identifiants de domaine que tu saisis. Si tu perds le mot de passe du paquet, les données ne sont pas récupérables. Si tu migres les données d'autres personnes (par exemple comme technicien pour un client), tu dois y être autorisé.
+
+8. SIGNATURE DES EXÉCUTABLES
+Pendant cette bêta, les exécutables pour Windows, macOS et Linux ne sont PAS encore signés numériquement. C'est pourquoi Windows (SmartScreen) et macOS (Gatekeeper) peuvent afficher un avertissement comme « éditeur inconnu » ou « développeur non identifié » : c'est normal pour les programmes non signés. Les exécutables seront signés numériquement (Windows) et signés et notarisés par Apple (macOS) avec la version définitive. Télécharge le Logiciel seulement sur wolmuti.com : wolmuti ne répond pas des copies obtenues ailleurs ou modifiées par des tiers.
+
+9. DONNÉES, STATISTIQUES ET SIGNALEMENTS
+a) Les données que tu migres restent sur tes ordinateurs et sur le support que tu choisis : wolmuti ne les reçoit pas.
+b) À chaque installation ou mise à jour, au premier démarrage, le Logiciel envoie à wolmuti un message anonyme utilisé seulement pour des statistiques internes : nom et version du programme, version précédente, système d'exploitation, architecture du processeur, langue et pays réglé dans les paramètres régionaux de l'ordinateur. L'adresse IP n'est pas enregistrée et le message ne contient aucun identifiant. Tu peux le désactiver dans Paramètres › Confidentialité.
+c) Les statistiques d'utilisation quotidiennes (avec un code d'installation aléatoire) ne sont envoyées que si tu les actives ; tu peux les désactiver à tout moment : le code est effacé et tu peux aussi en demander la suppression sur le serveur.
+d) Le Logiciel vérifie sur wolmuti.com s'il existe une nouvelle version, sans envoyer de données personnelles.
+e) Si tu envoies un signalement (« Assistance »), wolmuti reçoit le texte que tu écris, le nom et l'e-mail que tu indiques (facultatifs), la version et le système d'exploitation et, seulement si tu le choisis, le journal des erreurs du programme. Nous utilisons ces données seulement pour répondre et améliorer le Logiciel. Demandes d'information ou de suppression : support@wolmuti.com.
+
+10. COMPOSANTS TIERS
+Le Logiciel inclut des composants open source (notamment Python, Qt/PySide6, cryptography, regipy, polices Montserrat et Inter) distribués sous leurs propres licences, qui restent valables pour ces composants. La liste complète se trouve dans Assistance › Licence et composants et dans le fichier THIRD-PARTY.txt.
+
+11. MODIFICATIONS, MISES À JOUR ET FIN DE LA BÊTA
+wolmuti peut modifier, suspendre ou arrêter le Logiciel ou la bêta à tout moment et peut mettre à jour ces conditions : les nouvelles conditions seront affichées dans le programme et devront être acceptées pour continuer à l'utiliser. Le Logiciel est gratuit : wolmuti n'a aucune obligation de fournir assistance, corrections ou mises à jour.
+
+12. GARANTIE
+Tu t'engages à garantir wolmuti contre les réclamations de tiers découlant d'une utilisation du Logiciel contraire à ces conditions ou à la loi, y compris la migration de données de tiers sans autorisation.
+
+13. LOI APPLICABLE ET TRIBUNAL COMPÉTENT
+Ces conditions sont régies par la loi italienne. Tout litige relève du tribunal de Padoue (Italie), sauf si tu es un consommateur : dans ce cas, le tribunal de ton lieu de résidence ou de domicile est compétent. Si une clause est jugée invalide, les autres restent valables.
+
+14. APPROBATION SPÉCIFIQUE
+Conformément aux articles 1341 et 1342 du Code civil italien, l'utilisateur approuve expressément les clauses suivantes : 3 (version bêta), 4 (sauvegardes), 5 (aucune garantie), 6 (limitation de responsabilité), 7 (responsabilité de l'utilisateur), 8 (signature des exécutables), 11 (modifications et fin de la bêta), 12 (garantie), 13 (loi applicable et tribunal compétent).
+
+Ces conditions sont traduites de l'italien ; en cas de différences, le texte italien prévaut.
+
+© 2026 Fly System di Toto Alex – wolmuti. Le nom et le logo Wolmuti ne sont pas concédés sous licence.
+
+==============================================================================
+CONDICOES-PT.txt
+==============================================================================
+
+WOLMUTI MIGRATION TOOL (BETA)
+CONDIÇÕES DE UTILIZAÇÃO DA VERSÃO BETA E EXCLUSÃO DE RESPONSABILIDADE
+Versão das condições: 2 - 30 de dezembro de 2026
+
+Ao instalar, abrir ou usar o Wolmuti Migration Tool (o «Software») aceitas estas condições. Se não as aceitas, não uses o Software.
+
+1. TITULAR
+O Software é desenvolvido e distribuído com o nome wolmuti por Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Itália, IVA IT04244390284 («wolmuti», «nós»). Contactos: support@wolmuti.com - site: wolmuti.com.
+
+2. LICENÇA
+O Software é gratuito. O código-fonte é distribuído com a licença GNU General Public License versão 3 (GPL v3), incluída no ficheiro LICENSE: podes usá-lo, estudá-lo, modificá-lo e redistribuí-lo nas condições da GPL. Estas condições regulam a utilização da versão beta distribuída pela wolmuti e não limitam os direitos que a GPL te reconhece. O nome e o logótipo wolmuti não são licenciados.
+
+3. VERSÃO BETA
+O Software é uma versão BETA, isto é, de teste e ainda em desenvolvimento. Pode conter erros, funcionar de forma diferente do previsto, não copiar todos os ficheiros ou definições, tornar lento ou bloquear o computador e causar a perda ou a danificação de dados, perfis de utilizador ou definições do sistema.
+
+4. CÓPIAS DE SEGURANÇA OBRIGATÓRIAS
+Antes de usar o Software faz uma cópia de segurança completa dos dados do computador antigo e do novo num suporte externo e verifica que se consegue ler. As funções que alteram o sistema (associação a um domínio Active Directory ou Microsoft Entra ID, saída do domínio, reatribuição ou cópia completa de um perfil de utilizador, criação de contas, instalação de programas) atuam sobre o registo do Windows, as permissões e a configuração do computador: usa-as só se souberes o que fazem, de preferência depois de as experimentares numa máquina de teste, e guarda um ponto de restauro do sistema.
+
+5. NENHUMA GARANTIA
+O Software é fornecido gratuitamente «tal como está» e «conforme disponível». Nos limites máximos permitidos por lei, a wolmuti não presta qualquer garantia, expressa ou implícita, incluindo garantias de funcionamento sem erros ou interrupções, de integralidade da migração, de adequação a um fim específico, de compatibilidade com o teu computador, o teu domínio ou outros programas.
+
+6. LIMITAÇÃO DE RESPONSABILIDADE
+Nos limites máximos permitidos por lei, a wolmuti, os seus titulares, colaboradores e fornecedores não são responsáveis por danos, diretos ou indiretos, resultantes da instalação, da utilização ou da impossibilidade de utilizar o Software, incluindo por exemplo: perda, alteração ou divulgação de dados, documentos, e-mails, palavras-passe ou perfis de utilizador; danos no computador, no sistema operativo, no domínio ou noutros programas; impossibilidade de aceder a uma conta ou a um computador; interrupção da atividade, lucros cessantes ou danos de imagem. Ficam ressalvados os casos de dolo ou culpa grave e qualquer outro caso em que a responsabilidade não possa ser excluída ou limitada por lei, incluindo os direitos imperativos dos consumidores.
+
+7. RESPONSABILIDADE DO UTILIZADOR
+És responsável pela escolha do que migras, pelas cópias de segurança, pela guarda do pacote de migração (contém dados pessoais e, se os escolheres, palavras-passe e chaves guardadas), pela palavra-passe que o protege e pelas credenciais de domínio que introduzes. Se perderes a palavra-passe do pacote, os dados não são recuperáveis. Se migrares dados de outras pessoas (por exemplo como técnico para um cliente) tens de estar autorizado a fazê-lo.
+
+8. ASSINATURA DOS EXECUTÁVEIS
+Nesta fase beta os executáveis para Windows, macOS e Linux AINDA NÃO têm assinatura digital. Por isso o Windows (SmartScreen) e o macOS (Gatekeeper) podem mostrar um aviso como «editor desconhecido» ou «programador não identificado»: é normal nos programas não assinados. Os executáveis terão assinatura digital (Windows) e serão assinados e notarizados pela Apple (macOS) com a versão final. Transfere o Software apenas de wolmuti.com: a wolmuti não responde por cópias obtidas noutras fontes ou modificadas por terceiros.
+
+9. DADOS, ESTATÍSTICAS E COMUNICAÇÕES
+a) Os dados que migras ficam nos teus computadores e no suporte que escolheres: a wolmuti não os recebe.
+b) Em cada instalação ou atualização, no primeiro arranque, o Software envia à wolmuti uma mensagem anónima usada apenas para estatísticas internas: nome e versão do programa, versão anterior, sistema operativo, arquitetura do processador, idioma e país definido nas definições regionais do computador. O endereço IP não é registado e a mensagem não contém identificadores. Podes desativá-la em Definições › Privacidade.
+c) As estatísticas de utilização diárias (com um código de instalação aleatório) só são enviadas se as ativares; podes desativá-las a qualquer momento: o código é apagado e podes também pedir a sua eliminação no servidor.
+d) O Software verifica em wolmuti.com se há uma nova versão, sem enviar dados pessoais.
+e) Se enviares uma comunicação («Assistência»), a wolmuti recebe o texto que escreves, o nome e o e-mail que indicares (opcionais), a versão e o sistema operativo e, só se o escolheres, o registo de erros do programa. Usamos estes dados apenas para responder e melhorar o Software. Pedidos de informação ou de eliminação: support@wolmuti.com.
+
+10. COMPONENTES DE TERCEIROS
+O Software inclui componentes open source (entre os quais Python, Qt/PySide6, cryptography, regipy, tipos de letra Montserrat e Inter) distribuídos com as suas próprias licenças, que continuam válidas para esses componentes. A lista completa está em Assistência › Licença e componentes e no ficheiro THIRD-PARTY.txt.
+
+11. ALTERAÇÕES, ATUALIZAÇÕES E FIM DA BETA
+A wolmuti pode alterar, suspender ou terminar o Software ou a beta a qualquer momento e pode atualizar estas condições: as novas condições serão mostradas no programa e terão de ser aceites para continuar a usá-lo. O Software é gratuito: a wolmuti não tem obrigação de prestar assistência, correções ou atualizações.
+
+12. INDEMNIZAÇÃO
+Comprometes-te a manter a wolmuti indemne de reclamações de terceiros resultantes de uma utilização do Software contrária a estas condições ou à lei, incluindo a migração de dados de terceiros sem autorização.
+
+13. LEI APLICÁVEL E FORO
+Estas condições regem-se pela lei italiana. Para qualquer litígio é competente o foro de Pádua (Itália), salvo se fores consumidor: nesse caso é competente o foro do teu lugar de residência ou domicílio. Se uma cláusula for considerada inválida, as restantes continuam válidas.
+
+14. APROVAÇÃO ESPECÍFICA
+Nos termos dos artigos 1341 e 1342 do Código Civil italiano, o utilizador aprova especificamente as seguintes cláusulas: 3 (versão beta), 4 (cópias de segurança), 5 (nenhuma garantia), 6 (limitação de responsabilidade), 7 (responsabilidade do utilizador), 8 (assinatura dos executáveis), 11 (alterações e fim da beta), 12 (indemnização), 13 (lei aplicável e foro).
+
+Estas condições são traduzidas do italiano; em caso de diferenças prevalece o texto italiano.
+
+© 2026 Fly System di Toto Alex – wolmuti. O nome e o logótipo Wolmuti não são licenciados.
+
+==============================================================================
+CONDICIONES-ES.txt
+==============================================================================
+
+WOLMUTI MIGRATION TOOL (BETA)
+CONDICIONES DE USO DE LA VERSIÓN BETA Y EXCLUSIÓN DE RESPONSABILIDAD
+Versión de las condiciones: 2 - 30 de diciembre de 2026
+
+Al instalar, abrir o usar Wolmuti Migration Tool (el «Software») aceptas estas condiciones. Si no las aceptas, no uses el Software.
+
+1. TITULAR
+El Software lo desarrolla y distribuye con el nombre wolmuti Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, IVA IT04244390284 («wolmuti», «nosotros»). Contacto: support@wolmuti.com - web: wolmuti.com.
+
+2. LICENCIA
+El Software es gratuito. Su código fuente se distribuye con la licencia GNU General Public License versión 3 (GPL v3), incluida en el archivo LICENSE: puedes usarlo, estudiarlo, modificarlo y redistribuirlo según las condiciones de la GPL. Estas condiciones regulan el uso de la versión beta distribuida por wolmuti y no limitan los derechos que te reconoce la GPL. El nombre y el logotipo wolmuti no se conceden en licencia.
+
+3. VERSIÓN BETA
+El Software es una versión BETA, es decir, de prueba y todavía en desarrollo. Puede contener errores, funcionar de forma distinta a la prevista, no copiar todos los archivos o ajustes, ralentizar o bloquear el ordenador y causar la pérdida o el daño de datos, perfiles de usuario o ajustes del sistema.
+
+4. COPIAS DE SEGURIDAD OBLIGATORIAS
+Antes de usar el Software haz una copia de seguridad completa de los datos del ordenador antiguo y del nuevo en un soporte externo y comprueba que se puede leer. Las funciones que modifican el sistema (unión a un dominio Active Directory o Microsoft Entra ID, salida del dominio, reasignación o copia completa de un perfil de usuario, creación de cuentas, instalación de programas) actúan sobre el registro de Windows, los permisos y la configuración del ordenador: úsalas solo si sabes lo que hacen, preferiblemente después de probarlas en una máquina de pruebas, y conserva un punto de restauración del sistema.
+
+5. NINGUNA GARANTÍA
+El Software se ofrece gratuitamente «tal cual» y «según disponibilidad». En la máxima medida permitida por la ley, wolmuti no ofrece ninguna garantía, expresa o implícita, incluidas las de funcionamiento sin errores ni interrupciones, integridad de la migración, idoneidad para un fin concreto o compatibilidad con tu ordenador, tu dominio u otros programas.
+
+6. LIMITACIÓN DE RESPONSABILIDAD
+En la máxima medida permitida por la ley, wolmuti, sus titulares, colaboradores y proveedores no son responsables de ningún daño, directo o indirecto, derivado de la instalación, el uso o la imposibilidad de usar el Software, incluidos por ejemplo: pérdida, alteración o divulgación de datos, documentos, correos, contraseñas o perfiles de usuario; daños al ordenador, al sistema operativo, al dominio o a otros programas; imposibilidad de acceder a una cuenta o a un ordenador; interrupción de la actividad, lucro cesante o daños a la imagen. Quedan a salvo los casos de dolo o culpa grave y cualquier otro caso en que la responsabilidad no pueda excluirse o limitarse por ley, incluidos los derechos irrenunciables de los consumidores.
+
+7. RESPONSABILIDAD DEL USUARIO
+Eres responsable de elegir qué migras, de las copias de seguridad, de la custodia del paquete de migración (contiene datos personales y, si los eliges, contraseñas y claves guardadas), de la contraseña que lo protege y de las credenciales de dominio que introduces. Si pierdes la contraseña del paquete, los datos no se pueden recuperar. Si migras datos de otras personas (por ejemplo como técnico para un cliente) debes estar autorizado para hacerlo.
+
+8. FIRMA DE LOS EJECUTABLES
+En esta fase beta los ejecutables para Windows, macOS y Linux TODAVÍA NO están firmados digitalmente. Por eso Windows (SmartScreen) y macOS (Gatekeeper) pueden mostrar un aviso como «editor desconocido» o «desarrollador no identificado»: es normal en los programas sin firmar. Los ejecutables estarán firmados digitalmente (Windows) y firmados y notarizados por Apple (macOS) con la versión definitiva. Descarga el Software solo desde wolmuti.com: wolmuti no responde de copias obtenidas en otras fuentes o modificadas por terceros.
+
+9. DATOS, ESTADÍSTICAS Y AVISOS
+a) Los datos que migras se quedan en tus ordenadores y en el soporte que elijas: wolmuti no los recibe.
+b) Con cada instalación o actualización, en el primer inicio el Software envía a wolmuti un mensaje anónimo usado solo para estadísticas internas: nombre y versión del programa, versión anterior, sistema operativo, arquitectura del procesador, idioma y país configurado en los ajustes regionales del ordenador. La dirección IP no se registra y el mensaje no contiene identificadores. Puedes desactivarlo en Ajustes › Privacidad.
+c) Las estadísticas de uso diarias (con un código de instalación aleatorio) solo se envían si las activas; puedes desactivarlas en cualquier momento: el código se borra y también puedes pedir su eliminación en el servidor.
+d) El Software comprueba en wolmuti.com si hay una versión nueva, sin enviar datos personales.
+e) Si envías un aviso («Asistencia»), wolmuti recibe el texto que escribes, el nombre y el correo que indiques (opcionales), la versión y el sistema operativo y, solo si lo eliges, el registro de errores del programa. Usamos estos datos solo para responder y mejorar el Software. Solicitudes de información o de eliminación: support@wolmuti.com.
+
+10. COMPONENTES DE TERCEROS
+El Software incluye componentes de código abierto (entre ellos Python, Qt/PySide6, cryptography, regipy, fuentes Montserrat e Inter) distribuidos con sus propias licencias, que siguen vigentes para esos componentes. La lista completa está en Asistencia › Licencia y componentes y en el archivo THIRD-PARTY.txt.
+
+11. CAMBIOS, ACTUALIZACIONES Y FIN DE LA BETA
+wolmuti puede cambiar, suspender o terminar el Software o la beta en cualquier momento y puede actualizar estas condiciones: las nuevas condiciones se mostrarán en el programa y habrá que aceptarlas para seguir usándolo. El Software es gratuito: wolmuti no tiene obligación de ofrecer asistencia, correcciones ni actualizaciones.
+
+12. INDEMNIDAD
+Te comprometes a mantener indemne a wolmuti frente a reclamaciones de terceros derivadas de un uso del Software contrario a estas condiciones o a la ley, incluida la migración de datos de terceros sin autorización.
+
+13. LEY APLICABLE Y FUERO
+Estas condiciones se rigen por la ley italiana. Para cualquier controversia es competente el tribunal de Padua (Italia), salvo que seas consumidor: en ese caso es competente el tribunal de tu lugar de residencia o domicilio. Si una cláusula se considera inválida, las demás siguen siendo válidas.
+
+14. APROBACIÓN ESPECÍFICA
+Conforme a los artículos 1341 y 1342 del Código Civil italiano, el usuario aprueba específicamente las siguientes cláusulas: 3 (versión beta), 4 (copias de seguridad), 5 (ninguna garantía), 6 (limitación de responsabilidad), 7 (responsabilidad del usuario), 8 (firma de los ejecutables), 11 (cambios y fin de la beta), 12 (indemnidad), 13 (ley aplicable y fuero).
+
+Estas condiciones están traducidas del italiano; en caso de diferencias prevalece el texto italiano.
+
+© 2026 Fly System di Toto Alex – wolmuti. El nombre y el logotipo Wolmuti no se conceden en licencia.
+
+==============================================================================
+THIRD-PARTY.txt
+==============================================================================
+
+WOLMUTI MIGRATION TOOL – COMPONENTI DI ALTRI / THIRD-PARTY COMPONENTS
+======================================================================
+
+Wolmuti Migration Tool © 2026 Fly System di Toto Alex – wolmuti, licenza GNU GPL v3 (file LICENSE).
+Il programma include questi componenti, ognuno con la propria licenza. I loro autori restano
+titolari dei diritti. Il codice sorgente del programma è in
+https://github.com/wolmuti/wolmuti-migration-tool-releases (cartella sorgente/).
+
+This program includes the following components, each under its own license.
+
+Nome / Name           | Versione minima | Autore / Author                          | Licenza / License                      | Provenienza / Source
+----------------------|-----------------|------------------------------------------|----------------------------------------|--------------------------------------------
+Python                | 3.12            | Python Software Foundation               | PSF License 2.0                        | https://www.python.org
+Qt for Python (PySide6, shiboken6) | 6.6 | The Qt Company                          | GPL-3.0 (usata qui / used here; anche LGPL-3.0) | https://pyside.org
+Qt 6 (librerie incluse in PySide6) | 6.6 | The Qt Company e collaboratori          | GPL-3.0 / LGPL-3.0                     | https://www.qt.io
+cryptography          | 42              | The Python Cryptographic Authority       | Apache-2.0 OR BSD-3-Clause             | https://github.com/pyca/cryptography
+OpenSSL (in cryptography) | 3         | The OpenSSL Project Authors              | Apache-2.0                             | https://www.openssl.org
+regipy                | 4.0             | Martin Korman                            | MIT                                    | https://github.com/mkorman90/regipy
+construct             | 2.10            | Tomer Filiba, Arkadiusz Bulski e altri   | MIT                                    | https://github.com/construct/construct
+inflection            | 0.5             | Janne Vanhala                            | MIT                                    | https://github.com/jpvanhala/inflection
+pytz                  | 2024            | Stuart Bishop                            | MIT                                    | https://pythonhosted.org/pytz
+Montserrat (carattere / font) | 8     | The Montserrat Project Authors           | SIL Open Font License 1.1              | https://github.com/JulietaUla/Montserrat
+Inter (carattere / font) | 4          | The Inter Project Authors                | SIL Open Font License 1.1              | https://github.com/rsms/inter
+PyInstaller (bootloader nell'eseguibile / in the executable) | 6 | PyInstaller Development Team | GPL-2.0 con eccezione per il bootloader / with bootloader exception | https://pyinstaller.org
+
+I testi delle licenze OFL dei caratteri sono in umt/dati/caratteri/. Le licenze MIT, Apache-2.0, BSD
+e PSF permettono la ridistribuzione con l'avviso di copyright, riportato qui sopra.
+The OFL texts for the fonts are in umt/dati/caratteri/. Icons and the Wolmuti logo are original works
+of wolmuti and are not covered by the GPL.
+
+==============================================================================
+LICENSE-GPL3.txt
+==============================================================================
+
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  "This License" refers to version 3 of the GNU General Public License.
+
+  "Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  "The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+  To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+  A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+  To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+  A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    "keep intact all notices".
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  "Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  "Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+  A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others' Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+    <one line to give the program's name and a brief idea of what it does.>
+    Copyright (C) <year>  <name of author>
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Also add information on how to contact you by electronic and paper mail.
+
+  If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+    <program>  Copyright (C) <year>  <name of author>
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, your program's commands
+might be different; for a GUI interface, you would use an "about box".
+
+  You should also get your employer (if you work as a programmer) or school,
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+<https://www.gnu.org/licenses/>.
+
+  The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+<https://www.gnu.org/licenses/why-not-lgpl.html>.

@@ -1,0 +1,11 @@
+f51d1afb80b6c0718c57fdab4e5d856da7963526badc7bb732fe9ebe98e20e71  Guide-Wolmuti-Migration-Tool-0.6.0-beta.1-FRA.pdf
+8a95e1e714abcd62a58102014bf9d71ce54cbacffe52b87c60ea5a2227d79f6a  LICENZA-LICENSE.txt
+880e31c9e40057fe2de86e5e90ef0ab92c9e8455b24e39d28a9c5a0551c31ce4  Manual-Wolmuti-Migration-Tool-0.6.0-beta.1-ESP.pdf
+8b66d2928d72a383674a466dbac172e35be5d910a892e4557919e2a4c6464a6b  Manual-Wolmuti-Migration-Tool-0.6.0-beta.1-POR.pdf
+7ded8bfff979d91f839c7c5a21a46519e2b42376343a0fbb9be3adc145a19810  Manuale-Wolmuti-Migration-Tool-0.6.0-beta.1-ITA.pdf
+52cca96591be7132440c5c5bb44e3227d7c2e10b2f830c226d07f246aaf4d1d2  User-Guide-Wolmuti-Migration-Tool-0.6.0-beta.1-ENG.pdf
+d68b9837d4a11d0356dff34a5fd780958e0aa198ac6ba8c3553df9ce30bf44a4  WolmutiMigrationTool_0.6.0-beta.1_Linux-arm64.tar.gz
+1d120ce2fa722d984c138303d3273cbe2e7e4c372ca2a7818e4c7b09f31000d3  WolmutiMigrationTool_0.6.0-beta.1_Linux-x64.tar.gz
+7b46ace7f18cbcfd9b6e54430e24c2cdf0907f3fb5c5aae8992262a72070ffd2  WolmutiMigrationTool_0.6.0-beta.1_Windows-arm64.zip
+e9557db99457a804593e7d5ee5063cf6aeffb2893655903664ce39821bd3509d  WolmutiMigrationTool_0.6.0-beta.1_Windows-x64.zip
+c1897765d7f678a5127fdc46f442afe13b04a0ca9dc07f5d41502f7a1f67a647  WolmutiMigrationTool_0.6.0-beta.1_macOS-universal.zip
