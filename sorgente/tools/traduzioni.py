@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -31,9 +32,35 @@ def testi() -> dict[str, str]:
     return out
 
 
+# errori scritti negli script PowerShell: throw 'testo' oppure throw ('testo' + $valore + 'testo')
+_THROW = re.compile(r"throw\s+(\((?:'(?:[^']|'')*'|[^()'])*\)|'(?:[^']|'')*')")
+
+
+def testi_powershell() -> list[str]:
+    """Messaggi d'errore degli script PowerShell, che la finestra mostra con _(): {} = valore."""
+    out = []
+    for f in sorted((RADICE / "umt" / "windows").glob("*.py")):
+        for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            for m in _THROW.finditer(_modello(n) or ""):
+                pezzi = [p.strip() for p in re.split(r"('(?:[^']|'')*')", m.group(1).strip("()")) if p.strip()]
+                t = "".join(p[1:-1].replace("''", "'") if p[0] == "'" else "{}" for p in pezzi if p != "+")
+                if t not in out:
+                    out.append(t)
+    return out
+
+
+def testi_catalogo() -> list[str]:
+    """Note e nomi con una spiegazione tra parentesi nel catalogo dei programmi."""
+    out = []
+    for v in json.loads((DATI / "equivalenti.json").read_text(encoding="utf-8"))["app"]:
+        out += (v.get("nota") or {}).values()
+        out += [n for o in ("windows", "mac", "linux") if "(" in (n := (v.get(o) or {}).get("nome", ""))]
+    return list(dict.fromkeys(out))
+
+
 def mancanti() -> dict[str, list[str]]:
     from umt.i18n import LINGUE
-    tutti = testi()
+    tutti = [*testi(), *testi_powershell(), *testi_catalogo()]
     out = {}
     for lingua in LINGUE:
         if lingua == "it":

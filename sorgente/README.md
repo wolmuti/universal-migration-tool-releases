@@ -10,7 +10,7 @@ Wolmuti Migration Tool porta i dati di una persona dal vecchio computer al nuovo
 cambia il sistema operativo: tutte le combinazioni Windows ⇄ Mac ⇄ Linux.
 Lo usano sia il tecnico sia l'utente finale.
 
-**Download:** https://wolmuti.com/it/universal-migration-tool/ · © 2026 Fly System di Toto Alex – wolmuti (versioni pubbliche in *wolmuti/universal-migration-tool-releases*)
+**Download:** https://wolmuti.com/it/wolmuti-migration-tool/ · © 2026 Fly System di Toto Alex – wolmuti (versioni pubbliche in *wolmuti/wolmuti-migration-tool-releases*)
 
 ## Novità 0.6.0-beta.1
 
@@ -103,7 +103,7 @@ Riassegnazione: backup di `ProfileList` → permessi sulla cartella (icacls) →
 
 ## Lingua / Language
 
-La lingua si sceglie da sola in base a quella del sistema operativo: italiano se Windows/macOS/Linux è in italiano, inglese altrimenti. Dal menu **Lingua / Language** si può forzare *Italiano* o *English* (o tornare ad *Automatica*); la scelta viene ricordata e il programma si riavvia nella nuova lingua. Anche il report, il LEGGIMI/README del pacchetto e i messaggi di errore seguono la lingua.
+Italiano, inglese, francese, portoghese e spagnolo. Il programma parte nella lingua del computer, in inglese se non è tra queste. Si cambia in fondo alla finestra o in **Impostazioni**; la scelta viene ricordata e il programma si riavvia nella nuova lingua. Anche il report, il LEGGIMI/README del pacchetto e i messaggi di errore seguono la lingua.
 
 Per aggiungere una lingua: copia `umt/dati/en.json` in `umt/dati/<codice>.json`, traduci i valori (le chiavi sono i testi italiani; `{}` è il valore inserito dal programma) e aggiungi il codice a `LINGUE` in `umt/i18n.py`.
 

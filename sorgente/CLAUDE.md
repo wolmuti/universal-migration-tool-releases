@@ -54,19 +54,22 @@ python -m umt scansiona        # riga di comando
 python -m pytest -q            # test (i test usano home simulate, UMT_LINGUA=it)
 pyinstaller build/umt.spec     # eseguibile (si compila su ogni sistema)
 ```
-Il codice vive ora in `wolmuti/universal-migration-tool-releases` (cartella `sorgente/`, repository
+Il codice vive ora in `wolmuti/wolmuti-migration-tool-releases` (cartella `sorgente/`, repository
 pubblico): `.github/workflows/compila.yml` lì esegue test e controlli di sicurezza, compila Windows x64/ARM64,
 macOS universale e Linux x64/ARM64 e mette i file in `v<versione>/` con licenza e SHA256 (`tools/file_versione.py`).
+Una pull request compila e prova tutto senza pubblicare; si pubblica solo da `main`.
+macOS: cryptography dalla 49 non esce più per Intel, quindi `build/macos-universale.sh` compila quella parte dal
+codice ufficiale. Se cambia l'OpenSSL dei file ufficiali (note di versione di cryptography), aggiornarlo anche lì.
 
 ## Stato (dicembre 2026) e da fare
 - Versione 0.6.0-beta.1 (nome Wolmuti Migration Tool, 5 lingue, nuova grafica). Prima: 0.5.0-beta.2. Test verdi su Windows/macOS/Linux; `prove.yml` (macchine vere): migrazioni
   incrociate cifrate verdi sui 3 sistemi. La prova del profilo Windows (`tests/e2e/profilo_windows.ps1`)
   ha trovato e fatto correggere 3 problemi; l'ultima correzione (permessi espliciti su NTUSER.DAT) va
   ancora verificata quando Actions riparte (minuti GitHub esauriti il 22/12).
-- Release: tag `v*` → `compila.yml` crea una bozza di release con i file; vanno copiati in
-  `wolmuti/universal-migration-tool-releases` nella cartella `v<versione>/` (wolmuti.com li scarica da lì).
+- Pubblicazione: ogni modifica a `sorgente/` su `main` fa partire `compila.yml`, che mette i file in `v<versione>/`
+  (wolmuti.com li scarica da lì, secondo la sua configurazione).
 - Sito: voce «universal-migration-tool» in Bacheca › Software wolmuti › Impostazioni; pagine
-  /it/universal-migration-tool/ e /en/universal-migration-tool-en/ (shortcode `wolmuti_download`).
+  /it/wolmuti-migration-tool/ e /en/wolmuti-migration-tool-en/ (e -fr, -pt, -es) (shortcode `wolmuti_download`).
 - **Da provare su macchine reali**: parte dominio (su VM con dominio di prova), installazione
   programmi, migrazione completa Windows ↔ Mac ↔ Linux.
 - Idee: trasferimento diretto in rete senza disco, Wi-Fi e stampanti, firma digitale degli

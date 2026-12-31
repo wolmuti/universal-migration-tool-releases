@@ -74,7 +74,7 @@ def cli(argv: list[str]) -> int:
         if a.cifra and not pw:
             import getpass
             pw = getpass.getpass(_("Password del pacchetto: "))
-            if pw != getpass.getpass("Ripeti: "):
+            if pw != getpass.getpass(_("Ripeti: ")):
                 print(_("Le password non coincidono.")); return 1
         a.destinazione.mkdir(parents=True, exist_ok=True)
         pkg = motore.esporta(prof, scelte, a.destinazione, ctx, password=pw)

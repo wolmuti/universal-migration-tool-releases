@@ -1,1 +1,2 @@
 pytest
+pillow  # converte logo.png nell'icona di .exe e .app

@@ -81,7 +81,7 @@ QFrame#piede QLabel {{ color: {tenue}; font-size: 13px; }}
 QPushButton {{ font-family: "{titoli}"; font-weight: 700; font-size: 14px; padding: 9px 16px; min-height: 22px;
               border-radius: 8px; border: none; background: {scelto}; color: {link}; }}
 QPushButton:hover {{ background: {linea}; }}
-QPushButton:focus {{ outline: none; border: 2px solid {chiaro}; }}
+QPushButton:focus {{ outline: none; border: 2px solid {chiaro}; padding: 7px 14px; }}
 QPushButton:disabled {{ color: {tenue}; background: {fondo}; }}
 QPushButton#primario {{ background: {blu}; color: white; }}
 QPushButton#primario:hover {{ background: #155C96; }}
@@ -100,6 +100,7 @@ QProgressBar {{ border: none; background: {linea}; border-radius: 5px; max-heigh
 QProgressBar::chunk {{ background: {blu}; border-radius: 5px; }}
 QLineEdit, QComboBox {{ padding: 8px 10px; border: 1px solid {bordo}; border-radius: 8px; background: {carta};
                        color: {testo}; font-size: 14px; min-height: 22px; }}
+QComboBox::drop-down {{ border: none; width: 30px; }}
 QComboBox QAbstractItemView {{ background: {carta}; color: {testo}; selection-background-color: {scelto}; }}
 QFrame#riquadro {{ background: {carta}; border: 1px solid {linea}; border-radius: 12px; }}
 QCheckBox, QRadioButton {{ color: {testo}; spacing: 8px; }}
@@ -117,13 +118,15 @@ QCheckBox::indicator:disabled:unchecked { image: url("{d}/vuota_disattiva.png");
 QRadioButton::indicator { width: 18px; height: 18px; }
 QRadioButton::indicator:checked { image: url("{d}/radio_on.png"); }
 QRadioButton::indicator:unchecked { image: url("{d}/radio_off.png"); }
+QComboBox::down-arrow { image: url("{d}/{freccia}.png"); width: 12px; height: 12px; }
 """
 
 
 def foglio_di_stile(tema: str = "chiaro") -> str:
     c = COLORI.get(tema, COLORI["chiaro"])
     d = (DATI / "icone").as_posix()
-    return STILE.format(titoli=TITOLI, testi=TESTI, **c) + STILE_CASELLE.replace("{d}", d)
+    return STILE.format(titoli=TITOLI, testi=TESTI, **c) + STILE_CASELLE.replace("{d}", d).replace(
+        "{freccia}", "freccia_scura" if tema == "scuro" else "freccia")
 
 
 def applica(app, scelta: str) -> str:

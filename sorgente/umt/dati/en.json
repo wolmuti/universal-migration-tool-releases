@@ -617,6 +617,17 @@
   "Componenti di altri": "Third-party components",
   "Licenza GPL v3": "GPL v3 license",
   "Condizioni della beta": "Beta terms",
-  "Invio non riuscito: forse manca Internet. Il messaggio non è andato perso: usa «Scrivi via email» oppure «Salva come file» e mandalo a support@wolmuti.com.": "Sending failed: maybe there is no Internet. Your message is not lost: use «Write by email» or «Save as file» and send it to support@wolmuti.com."
+  "Invio non riuscito: forse manca Internet. Il messaggio non è andato perso: usa «Scrivi via email» oppure «Salva come file» e mandalo a support@wolmuti.com.": "Sending failed: maybe there is no Internet. Your message is not lost: use «Write by email» or «Save as file» and send it to support@wolmuti.com.",
+  "Da <b>{}</b> a <b>{} ({})</b>": "From <b>{}</b> to <b>{} ({})</b>",
+  "<h2>Da verificare</h2>": "<h2>To check</h2>",
+  "<h2>Trasferito</h2>": "<h2>Transferred</h2>",
+  "Report di migrazione": "Migration report",
+  "vecchio PC": "old PC",
+  "nuovo PC": "new PC",
+  "Permessi non assegnati a {}": "Permissions not assigned to {}",
+  "Impossibile chiudere {}: riavvia il PC prima di accedere con il nuovo account": "Cannot close {}: restart the PC before signing in with the new account",
+  "Percorso:": "Path:",
+  "Il pacchetto è danneggiato (manifest.json): {}": "The package is damaged (manifest.json): {}",
+  "Ripeti: ": "Repeat: "
  }
 }

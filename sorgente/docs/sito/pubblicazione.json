@@ -1,0 +1,596 @@
+{
+ "config": {
+  "versione": "0.6.0-beta.1",
+  "tag": "v0.6.0-beta.1",
+  "descrizione_it": "Wolmuti Migration Tool, prima chiamato Universal Migration Tool, trasferisce i dati di un utente dal vecchio al nuovo computer, anche tra Windows, macOS e Linux in tutte le direzioni: file personali, browser, posta, sfondo, programmi (reinstallati con winget, Homebrew o Flatpak) e impostazioni. Su Windows copia anche l'intero profilo utente (AppData compresa) e lo associa a un account locale, Active Directory o Entra ID. Funziona anche con il disco di un PC che non si avvia più. Pacchetto cifrato AES-256, anteprima prima di ogni operazione, nessun file sovrascritto. Non serve installarlo. In italiano, inglese, francese, portoghese e spagnolo.",
+  "descrizione_en": "Wolmuti Migration Tool, formerly called Universal Migration Tool, moves a user's data from the old computer to the new one, even between Windows, macOS and Linux in every direction: personal files, browsers, email, wallpaper, programs (reinstalled with winget, Homebrew or Flatpak) and settings. On Windows it also copies the whole user profile (AppData included) and assigns it to a local, Active Directory or Entra ID account. Works with the disk of a PC that no longer starts, too. AES-256 encrypted package, preview before every operation, no file overwritten. No installation needed. In Italian, English, French, Portuguese and Spanish.",
+  "file": [
+   {
+    "os": "windows",
+    "nome": "WolmutiMigrationTool_0.6.0-beta.1_Windows-x64.zip",
+    "it": "Windows 10/11 (64 bit) – .zip, si avvia senza installare",
+    "en": "Windows 10/11 (64-bit) – .zip, runs without installing"
+   },
+   {
+    "os": "windows",
+    "nome": "WolmutiMigrationTool_0.6.0-beta.1_Windows-arm64.zip",
+    "it": "Windows 11 con processore ARM – .zip, si avvia senza installare",
+    "en": "Windows 11 with ARM processor – .zip, runs without installing"
+   },
+   {
+    "os": "macos",
+    "nome": "WolmutiMigrationTool_0.6.0-beta.1_macOS-universal.zip",
+    "it": "macOS 14 o successivo (Apple Silicon e Intel) – app in .zip",
+    "en": "macOS 14 or later (Apple Silicon and Intel) – app in .zip"
+   },
+   {
+    "os": "linux",
+    "nome": "WolmutiMigrationTool_0.6.0-beta.1_Linux-x64.tar.gz",
+    "it": "Linux 64 bit (Ubuntu 24.04, Debian 13, Fedora 40 o successivi) – .tar.gz",
+    "en": "Linux 64-bit (Ubuntu 24.04, Debian 13, Fedora 40 or later) – .tar.gz"
+   },
+   {
+    "os": "linux",
+    "nome": "WolmutiMigrationTool_0.6.0-beta.1_Linux-arm64.tar.gz",
+    "it": "Linux ARM 64 bit (Ubuntu 24.04, Debian 13, Fedora 40 o successivi) – .tar.gz",
+    "en": "Linux ARM 64-bit (Ubuntu 24.04, Debian 13, Fedora 40 or later) – .tar.gz"
+   },
+   {
+    "os": "manuale",
+    "lingua": "it",
+    "nome": "Manuale-Wolmuti-Migration-Tool-0.6.0-beta.1-ITA.pdf",
+    "it": "Manuale in italiano (PDF)",
+    "en": "Manuale in italiano (PDF)"
+   },
+   {
+    "os": "manuale",
+    "lingua": "en",
+    "nome": "User-Guide-Wolmuti-Migration-Tool-0.6.0-beta.1-ENG.pdf",
+    "it": "User guide in English (PDF)",
+    "en": "User guide in English (PDF)"
+   },
+   {
+    "os": "manuale",
+    "lingua": "fr",
+    "nome": "Guide-Wolmuti-Migration-Tool-0.6.0-beta.1-FRA.pdf",
+    "it": "Guide en français (PDF)",
+    "en": "Guide en français (PDF)"
+   },
+   {
+    "os": "manuale",
+    "lingua": "pt",
+    "nome": "Manual-Wolmuti-Migration-Tool-0.6.0-beta.1-POR.pdf",
+    "it": "Manual em português (PDF)",
+    "en": "Manual em português (PDF)"
+   },
+   {
+    "os": "manuale",
+    "lingua": "es",
+    "nome": "Manual-Wolmuti-Migration-Tool-0.6.0-beta.1-ESP.pdf",
+    "it": "Manual en español (PDF)",
+    "en": "Manual en español (PDF)"
+   }
+  ]
+ },
+ "dizionario": {
+  "Wolmuti Migration Tool, formerly called Universal Migration Tool, moves a user's data from the old computer to the new one, even between Windows, macOS and Linux in every direction: personal files, browsers, email, wallpaper, programs (reinstalled with winget, Homebrew or Flatpak) and settings. On Windows it also copies the whole user profile (AppData included) and assigns it to a local, Active Directory or Entra ID account. Works with the disk of a PC that no longer starts, too. AES-256 encrypted package, preview before every operation, no file overwritten. No installation needed. In Italian, English, French, Portuguese and Spanish.": [
+   "Wolmuti Migration Tool, anciennement Universal Migration Tool, transfère les données d'un utilisateur de l'ancien ordinateur vers le nouveau, même entre Windows, macOS et Linux dans tous les sens : fichiers personnels, navigateurs, e-mails, fond d'écran, programmes (réinstallés avec winget, Homebrew ou Flatpak) et réglages. Sous Windows, il copie aussi tout le profil utilisateur (AppData compris) et l'attribue à un compte local, Active Directory ou Entra ID. Fonctionne aussi avec le disque d'un PC qui ne démarre plus. Paquet chiffré AES-256, aperçu avant chaque opération, aucun fichier écrasé. Sans installation. En italien, anglais, français, portugais et espagnol.",
+   "Wolmuti Migration Tool, antes chamado Universal Migration Tool, transfere os dados de um utilizador do computador antigo para o novo, mesmo entre Windows, macOS e Linux em todas as direções: ficheiros pessoais, navegadores, e-mail, fundo do ambiente de trabalho, programas (reinstalados com winget, Homebrew ou Flatpak) e definições. No Windows copia também o perfil completo do utilizador (AppData incluída) e associa-o a uma conta local, Active Directory ou Entra ID. Funciona também com o disco de um PC que já não arranca. Pacote cifrado AES-256, pré-visualização antes de cada operação, nenhum ficheiro substituído. Sem instalação. Em italiano, inglês, francês, português e espanhol.",
+   "Wolmuti Migration Tool, antes llamado Universal Migration Tool, traspasa los datos de un usuario del ordenador antiguo al nuevo, también entre Windows, macOS y Linux en todas las direcciones: archivos personales, navegadores, correo, fondo de escritorio, programas (reinstalados con winget, Homebrew o Flatpak) y ajustes. En Windows copia también el perfil de usuario completo (AppData incluida) y lo asocia a una cuenta local, de Active Directory o de Entra ID. Funciona también con el disco de un PC que ya no arranca. Paquete cifrado AES-256, vista previa antes de cada operación, ningún archivo sobrescrito. Sin instalación. En italiano, inglés, francés, portugués y español."
+  ],
+  "Windows 11 with ARM processor – .zip, runs without installing": [
+   "Windows 11 avec processeur ARM – .zip, fonctionne sans installation",
+   "Windows 11 com processador ARM – .zip, funciona sem instalar",
+   "Windows 11 con procesador ARM – .zip, funciona sin instalar"
+  ],
+  "macOS 14 or later (Apple Silicon and Intel) – app in .zip": [
+   "macOS 14 ou ultérieur (Apple Silicon et Intel) – application en .zip",
+   "macOS 14 ou posterior (Apple Silicon e Intel) – app em .zip",
+   "macOS 14 o posterior (Apple Silicon e Intel) – app en .zip"
+  ],
+  "Linux ARM 64-bit (Ubuntu 24.04, Debian 13, Fedora 40 or later) – .tar.gz": [
+   "Linux ARM 64 bits (Ubuntu 24.04, Debian 13, Fedora 40 ou ultérieur) – .tar.gz",
+   "Linux ARM 64 bits (Ubuntu 24.04, Debian 13, Fedora 40 ou posterior) – .tar.gz",
+   "Linux ARM 64 bits (Ubuntu 24.04, Debian 13, Fedora 40 o posterior) – .tar.gz"
+  ]
+ },
+ "demo": [
+  {
+   "k": "start",
+   "t": [
+    "Inizio",
+    "Start",
+    "Début",
+    "Início",
+    "Inicio"
+   ],
+   "c": [
+    "Scegli se questo è il computer vecchio, quello nuovo o un PC da collegare a un dominio.",
+    "Choose whether this is the old computer, the new one or a PC to join to a domain.",
+    "Indique si c’est l’ancien ordinateur, le nouveau ou un PC à joindre à un domaine.",
+    "Indica se este é o computador antigo, o novo ou um PC a ligar a um domínio.",
+    "Indica si este es el ordenador antiguo, el nuevo o un PC que unir a un dominio."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     24.2,
+     16.1,
+     73.4,
+     10.0,
+     "choose"
+    ],
+    [
+     24.2,
+     27.4,
+     73.4,
+     10.0,
+     "pack"
+    ],
+    [
+     24.2,
+     50.0,
+     73.4,
+     10.1,
+     "dom"
+    ],
+    [
+     1.1,
+     15.5,
+     19.7,
+     5.9,
+     "choose"
+    ],
+    [
+     1.1,
+     21.6,
+     19.7,
+     5.9,
+     "pack"
+    ],
+    [
+     1.1,
+     33.8,
+     19.7,
+     5.9,
+     "dom"
+    ]
+   ]
+  },
+  {
+   "k": "choose",
+   "t": [
+    "Che cosa portare",
+    "What to bring",
+    "Quoi emporter",
+    "O que levar",
+    "Qué llevar"
+   ],
+   "c": [
+    "Spunti file, browser, posta, programmi e impostazioni da trasferire.",
+    "Tick the files, browsers, mail, programs and settings to transfer.",
+    "Coche les fichiers, navigateurs, e-mails, programmes et réglages à transférer.",
+    "Assinala ficheiros, navegadores, correio, programas e definições a transferir.",
+    "Marca los archivos, navegadores, correo, programas y ajustes que quieres pasar."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     88.4,
+     84.5,
+     9.2,
+     5.8,
+     "save"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "start"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ],
+    [
+     1.1,
+     21.6,
+     19.7,
+     5.9,
+     "pack"
+    ],
+    [
+     1.1,
+     33.8,
+     19.7,
+     5.9,
+     "dom"
+    ]
+   ]
+  },
+  {
+   "k": "save",
+   "t": [
+    "Dove salvare",
+    "Where to save",
+    "Où enregistrer",
+    "Onde guardar",
+    "Dónde guardar"
+   ],
+   "c": [
+    "Il pacchetto va su un disco esterno o in rete, protetto da password se vuoi.",
+    "The package goes to an external drive or the network, password protected if you wish.",
+    "Le paquet va sur un disque externe ou le réseau, protégé par mot de passe si tu veux.",
+    "O pacote vai para um disco externo ou para a rede, com palavra-passe se quiseres.",
+    "El paquete va a un disco externo o a la red, con contraseña si quieres."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     88.4,
+     84.5,
+     9.2,
+     5.8,
+     "prev"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "choose"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ],
+    [
+     1.1,
+     21.6,
+     19.7,
+     5.9,
+     "pack"
+    ],
+    [
+     1.1,
+     33.8,
+     19.7,
+     5.9,
+     "dom"
+    ]
+   ]
+  },
+  {
+   "k": "prev",
+   "t": [
+    "Anteprima",
+    "Preview",
+    "Aperçu",
+    "Pré-visualização",
+    "Vista previa"
+   ],
+   "c": [
+    "Prima di partire vedi tutto ciò che verrà raccolto. I dati originali non cambiano.",
+    "Before starting you see everything that will be collected. The original data does not change.",
+    "Avant de démarrer, tu vois tout ce qui sera collecté. Les données d’origine ne changent pas.",
+    "Antes de começar vês tudo o que será recolhido. Os dados originais não mudam.",
+    "Antes de empezar ves todo lo que se va a recoger. Los datos originales no cambian."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     81.7,
+     84.5,
+     16.0,
+     5.8,
+     "pack"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "save"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ],
+    [
+     1.1,
+     21.6,
+     19.7,
+     5.9,
+     "pack"
+    ],
+    [
+     1.1,
+     33.8,
+     19.7,
+     5.9,
+     "dom"
+    ]
+   ]
+  },
+  {
+   "k": "pack",
+   "t": [
+    "Sul computer nuovo",
+    "On the new computer",
+    "Sur le nouvel ordinateur",
+    "No computador novo",
+    "En el ordenador nuevo"
+   ],
+   "c": [
+    "Colleghi il disco e scegli il pacchetto creato sul computer vecchio.",
+    "Connect the drive and pick the package made on the old computer.",
+    "Branche le disque et choisis le paquet créé sur l’ancien ordinateur.",
+    "Liga o disco e escolhe o pacote criado no computador antigo.",
+    "Conecta el disco y elige el paquete creado en el ordenador antiguo."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     88.4,
+     84.5,
+     9.2,
+     5.8,
+     "imp"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "start"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ]
+   ]
+  },
+  {
+   "k": "imp",
+   "t": [
+    "Che cosa importare",
+    "What to import",
+    "Quoi importer",
+    "O que importar",
+    "Qué importar"
+   ],
+   "c": [
+    "Decidi che cosa portare qui. Nessun file esistente viene sovrascritto.",
+    "Decide what to bring here. No existing file is overwritten.",
+    "Décide quoi importer ici. Aucun fichier existant n’est écrasé.",
+    "Decide o que trazer para aqui. Nenhum ficheiro existente é substituído.",
+    "Decide qué traer aquí. No se sobrescribe ningún archivo existente."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     88.4,
+     84.5,
+     9.2,
+     5.8,
+     "prev2"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "pack"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ]
+   ]
+  },
+  {
+   "k": "prev2",
+   "t": [
+    "Controllo prima di importare",
+    "Check before importing",
+    "Vérifier avant d’importer",
+    "Verificar antes de importar",
+    "Comprobar antes de importar"
+   ],
+   "c": [
+    "Vedi dove finisce ogni cosa e scegli i programmi da installare.",
+    "See where everything goes and choose the programs to install.",
+    "Tu vois où va chaque élément et tu choisis les programmes à installer.",
+    "Vês para onde vai cada coisa e escolhes os programas a instalar.",
+    "Mira adónde va cada cosa y elige los programas que instalar."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     81.5,
+     84.5,
+     16.1,
+     5.8,
+     "done"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "imp"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ]
+   ]
+  },
+  {
+   "k": "done",
+   "t": [
+    "Fatto",
+    "Done",
+    "Terminé",
+    "Concluído",
+    "Listo"
+   ],
+   "c": [
+    "Alla fine c’è un resoconto con le operazioni riuscite, gli avvisi e le cose da fare.",
+    "At the end there is a report with successes, warnings and things left to do.",
+    "À la fin, un rapport indique les réussites, les avertissements et ce qu’il reste à faire.",
+    "No fim há um relatório com os êxitos, os avisos e o que falta fazer.",
+    "Al final hay un informe con lo conseguido, los avisos y lo que queda por hacer."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     88.7,
+     84.5,
+     8.9,
+     5.8,
+     "start"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ]
+   ]
+  },
+  {
+   "k": "dom",
+   "t": [
+    "Account e dominio",
+    "Accounts and domain",
+    "Comptes et domaine",
+    "Contas e domínio",
+    "Cuentas y dominio"
+   ],
+   "c": [
+    "Porti il profilo Windows su un account di dominio, Entra ID o locale.",
+    "Move the Windows profile to a domain, Entra ID or local account.",
+    "Passe le profil Windows à un compte de domaine, Entra ID ou local.",
+    "Passa o perfil do Windows para uma conta de domínio, Entra ID ou local.",
+    "Pasa el perfil de Windows a una cuenta de dominio, de Entra ID o local."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     88.4,
+     84.5,
+     9.2,
+     5.8,
+     "dom2"
+    ],
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "start"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ],
+    [
+     1.1,
+     15.5,
+     19.7,
+     5.9,
+     "choose"
+    ],
+    [
+     1.1,
+     21.6,
+     19.7,
+     5.9,
+     "pack"
+    ]
+   ]
+  },
+  {
+   "k": "dom2",
+   "t": [
+    "I passi previsti",
+    "The planned steps",
+    "Les étapes prévues",
+    "Os passos previstos",
+    "Los pasos previstos"
+   ],
+   "c": [
+    "Ogni passo è spiegato prima di eseguirlo e il registro del profilo viene salvato.",
+    "Every step is explained before it runs and the profile registry is backed up.",
+    "Chaque étape est expliquée avant son exécution et le registre du profil est sauvegardé.",
+    "Cada passo é explicado antes de ser executado e o registo do perfil é guardado.",
+    "Cada paso se explica antes de ejecutarlo y se guarda el registro del perfil."
+   ],
+   "w": 1140,
+   "h": 740,
+   "s": [
+    [
+     24.2,
+     84.5,
+     8.2,
+     5.8,
+     "dom"
+    ],
+    [
+     1.1,
+     9.3,
+     19.7,
+     5.9,
+     "start"
+    ],
+    [
+     1.1,
+     15.5,
+     19.7,
+     5.9,
+     "choose"
+    ],
+    [
+     1.1,
+     21.6,
+     19.7,
+     5.9,
+     "pack"
+    ]
+   ]
+  }
+ ]
+}

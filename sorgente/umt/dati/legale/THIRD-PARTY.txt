@@ -4,7 +4,7 @@ WOLMUTI MIGRATION TOOL – COMPONENTI DI ALTRI / THIRD-PARTY COMPONENTS
 Wolmuti Migration Tool © 2026 Fly System di Toto Alex – wolmuti, licenza GNU GPL v3 (file LICENSE).
 Il programma include questi componenti, ognuno con la propria licenza. I loro autori restano
 titolari dei diritti. Il codice sorgente del programma è in
-https://github.com/wolmuti/universal-migration-tool-releases (cartella sorgente/).
+https://github.com/wolmuti/wolmuti-migration-tool-releases (cartella sorgente/).
 
 This program includes the following components, each under its own license.
 

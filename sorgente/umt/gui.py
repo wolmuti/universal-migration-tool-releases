@@ -976,7 +976,7 @@ class Finestra(QMainWindow):
         box.setIcon(QMessageBox.Warning)
         box.setWindowTitle(_("Impossibile copiare un file"))
         box.setText(f"<b>{Path(nome).name or nome}</b>")
-        box.setInformativeText(f"{messaggio}\n\nPercorso: {nome}")
+        box.setInformativeText(f"{messaggio}\n\n{_('Percorso:')} {nome}")
         b_rip = box.addButton(_("Riprova"), QMessageBox.AcceptRole)
         b_ign = box.addButton(_("Ignora"), QMessageBox.AcceptRole)
         b_tut = box.addButton(_("Ignora tutti"), QMessageBox.AcceptRole)
@@ -1065,8 +1065,9 @@ class Finestra(QMainWindow):
         if it:
             pk = it.data(Qt.UserRole)
             o = pk.manifest["origine"]
-            self.lbl_pkg.setText(f"Da <b>{o.get('nome_os')}</b> ({o.get('utente', '')}) a "
-                                 f"<b>{NOMI_OS[self.profilo.os]}</b> ({self.profilo.utente})")
+            # l'utente di origine manca nei pacchetti cifrati, finché non si inserisce la password
+            da = str(o.get("nome_os") or "") + (f" ({o['utente']})" if o.get("utente") else "")
+            self.lbl_pkg.setText(_(f"Da <b>{da}</b> a <b>{NOMI_OS[self.profilo.os]} ({self.profilo.utente})</b>"))
 
     def _apri_pkg(self):
         it = self.lista_pkg.currentItem()

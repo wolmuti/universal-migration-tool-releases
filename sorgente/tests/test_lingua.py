@@ -59,7 +59,9 @@ rep = motore.importa(l, p, {{m: {{e.id for e in els}} for m, els in motore.conte
 print('REPORT', rep.name)
 print('README', sorted(x.name for x in pkg.cartella.iterdir()))
 """
-    env = dict(os.environ, UMT_LINGUA="en", PYTHONPATH=str(RADICE))
+    # si aggiunge a PYTHONPATH senza sostituirlo: la compilazione macOS universale tiene lì cryptography
+    percorsi = os.pathsep.join(filter(None, [str(RADICE), os.environ.get("PYTHONPATH")]))
+    env = dict(os.environ, UMT_LINGUA="en", PYTHONPATH=percorsi)
     r = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, env=env, cwd=RADICE)
     assert r.returncode == 0, r.stderr
     assert "'Desktop', 'Documents'" in r.stdout and "3 bookmarks" in r.stdout
