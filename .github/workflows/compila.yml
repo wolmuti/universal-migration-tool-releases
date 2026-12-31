@@ -2,7 +2,7 @@
 # - controlli di sicurezza (policy 10): vulnerabilità dei componenti, analisi del codice, chiavi dimenticate;
 #   ogni lunedì si ripetono da soli sui componenti
 # - compilazione con test per Windows x64 e ARM64, macOS universale (Apple Silicon + Intel), Linux x64 e ARM64
-# - pubblicazione in v<versione>/ con antivirus, licenza e impronte SHA-256 (wolmuti.com scarica da lì)
+# - pubblicazione, una sola volta per versione, in v<versione>/ con antivirus, licenza e impronte SHA-256 (wolmuti.com scarica da lì)
 name: Compila e pubblica
 on:
   workflow_dispatch:
@@ -138,15 +138,28 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - name: La versione è già pubblicata? (policy 21, una versione pubblicata non si modifica)
+        id: versione
+        run: |
+          V=$(python3 -c "import sys;sys.path.insert(0,'sorgente');import umt;print(umt.__version__)")
+          git pull -q --ff-only
+          if ls "v$V"/WolmutiMigrationTool_* > /dev/null 2>&1; then
+            echo "::notice::La $V è già pubblicata: i file non cambiano. Per pubblicare aumenta il numero di versione."
+          else
+            echo "nuova=si" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/download-artifact@v8
+        if: steps.versione.outputs.nuova == 'si'
         with: { path: arrivati, merge-multiple: true }
       - name: Antivirus (ClamAV)
+        if: steps.versione.outputs.nuova == 'si'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q clamav > /dev/null
           sudo systemctl stop clamav-freshclam || true
           sudo freshclam --quiet || sudo freshclam
           clamscan --infected --no-summary arrivati/ ; test $? -eq 0
       - name: Cartella della versione con licenza e impronte
+        if: steps.versione.outputs.nuova == 'si'
         run: |
           V=$(python3 -c "import sys;sys.path.insert(0,'sorgente');import umt;print(umt.__version__)")
           mkdir -p "v$V"

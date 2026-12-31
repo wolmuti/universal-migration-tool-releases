@@ -66,8 +66,8 @@ codice ufficiale. Se cambia l'OpenSSL dei file ufficiali (note di versione di cr
   incrociate cifrate verdi sui 3 sistemi. La prova del profilo Windows (`tests/e2e/profilo_windows.ps1`)
   ha trovato e fatto correggere 3 problemi; l'ultima correzione (permessi espliciti su NTUSER.DAT) va
   ancora verificata quando Actions riparte (minuti GitHub esauriti il 22/12).
-- Pubblicazione: ogni modifica a `sorgente/` su `main` fa partire `compila.yml`, che mette i file in `v<versione>/`
-  (wolmuti.com li scarica da lì, secondo la sua configurazione).
+- Pubblicazione: `compila.yml` su `main` mette i file in `v<versione>/` una sola volta per versione (wolmuti.com li
+  scarica da lì, secondo la sua configurazione). Per pubblicare una modifica si aumenta il numero di versione.
 - Sito: voce «universal-migration-tool» in Bacheca › Software wolmuti › Impostazioni; pagine
   /it/wolmuti-migration-tool/ e /en/wolmuti-migration-tool-en/ (e -fr, -pt, -es) (shortcode `wolmuti_download`).
 - **Da provare su macchine reali**: parte dominio (su VM con dominio di prova), installazione
