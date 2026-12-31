@@ -149,6 +149,11 @@ jobs:
       - name: Cartella della versione con licenza e impronte
         run: |
           V=$(python3 -c "import sys;sys.path.insert(0,'sorgente');import umt;print(umt.__version__)")
+          # una versione pubblicata non si modifica (policy 21): le impronte sul sito devono restare vere
+          if ls "v$V"/WolmutiMigrationTool_* > /dev/null 2>&1; then
+            echo "::notice::La versione $V è già pubblicata: i file restano quelli. Per pubblicare serve un numero nuovo."
+            exit 0
+          fi
           mkdir -p "v$V"
           cp arrivati/* "v$V/"
           python3 sorgente/tools/file_versione.py "v$V"
